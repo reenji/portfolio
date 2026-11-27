@@ -6,6 +6,7 @@ import {
   allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
 } from './smoke/helpers.mjs';
 import checkCopy from './smoke/copy.mjs';
+import checkFonts from './smoke/fonts.mjs';
 import checkInline from './smoke/inline.mjs';
 import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
@@ -68,19 +69,7 @@ const anchors = checkLinks();
 
 checkInline();
 
-// --- Fonts --------------------------------------------------------------------------------------
-
-const stylesheets = [...new Set(allHtml.flatMap(([, html]) => [...html.matchAll(/<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)">/g)].map((match) => match[1])))];
-assert.ok(stylesheets.length > 0, 'Pages link bundled stylesheets');
-const css = stylesheets.map((href) => read(join(root, href.slice(1)))).join('\n');
-// What CSS loads: url() targets other than data: URIs (whose SVG may name its xmlns), and @import.
-const loaded = [...css.matchAll(/url\(\s*["']?(?!data:)([^"')]+)/g)].map((match) => match[1]);
-assert.deepEqual(loaded.filter((url) => /^(https?:)?\/\//.test(url)), [], 'Stylesheets load nothing from other sites');
-assert.doesNotMatch(css, /@import/, 'Stylesheets import nothing');
-const fonts = [...css.matchAll(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g)].map((match) => match[1]);
-assert.ok(fonts.some((url) => url.includes('/geist-latin')) && fonts.some((url) => url.includes('/geist-mono-latin')), 'Geist and Geist Mono are served by the site');
-for (const url of fonts) assert.ok(existsSync(join(root, url.slice(1))), `Font file exists: ${url}`);
-for (const license of ['OFL-Geist.txt', 'OFL-Geist-Mono.txt']) assert.ok(existsSync(join(root, 'fonts', license)), `Font license ships with the site: ${license}`);
+checkFonts();
 
 // --- 404, sitemap and robots --------------------------------------------------------------------
 
