@@ -56,4 +56,17 @@ export default async function theme({ base, open, desktop }) {
   await chooser.locator('[data-theme-toggle]').click();
   assert.equal(await chooser.getAttribute('html', 'data-theme'), null, 'The button turns the light theme off again');
   assert.equal(await chooser.evaluate(() => localStorage.getItem('tema')), 'escuro', 'Turning it off is saved too');
+
+  // With storage blocked (private windows, strict settings) the button still switches the theme,
+  // without a script error.
+  const blocked = await open(desktop);
+  const blockedErrors = [];
+  blocked.on('pageerror', (error) => blockedErrors.push(error.message));
+  await blocked.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Storage is blocked', 'SecurityError'); } });
+  });
+  await blocked.goto(`${base}/`);
+  await blocked.locator('[data-theme-toggle]').click();
+  assert.equal(await blocked.getAttribute('html', 'data-theme'), 'claro', 'The button switches the theme with storage blocked');
+  assert.deepEqual(blockedErrors, [], 'Blocked storage raises no script error');
 }
