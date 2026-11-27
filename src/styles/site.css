@@ -74,6 +74,8 @@ body::after {
 /* The commit iris */
 .hero-eye { grid-column: 6 / span 7; margin: 0; }
 .iris-eye { width: 100%; height: auto; overflow: visible; }
+/* The eye draws in the ink colour (currentColor); the glints on the pupil take the page colour. */
+.iris-glint { fill: var(--bg); }
 .iris-look { transition: transform .7s var(--ease); }
 .iris-blink { transform-box: fill-box; transform-origin: center; }
 .iris-eye.is-blinking .iris-blink { animation: blink .36s ease-in-out; }
