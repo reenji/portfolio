@@ -20,4 +20,20 @@ export default async function theme({ base, open, desktop }) {
     return { background: body.backgroundColor, text: body.color };
   });
   assert.deepEqual(light, { background: 'rgb(250, 250, 248)', text: 'rgb(23, 23, 23)' }, 'data-theme="claro" turns the page #FAFAF8 with #171717 text');
+
+  // A saved light theme is applied before the body exists, so the page never flashes black. The
+  // page script runs after parsing, so only the inline script in the head can do this.
+  const saved = await open(desktop);
+  await saved.addInitScript(() => {
+    try { localStorage.setItem('tema', 'claro'); } catch {}
+    new MutationObserver((_, observer) => {
+      if (!document.body) return;
+      window.themeAtBody = document.documentElement.dataset.theme ?? null;
+      observer.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  for (const path of ['/', '/en/']) {
+    await saved.goto(base + path);
+    assert.equal(await saved.evaluate(() => window.themeAtBody), 'claro', `A saved light theme is set before the body on ${path}`);
+  }
 }
