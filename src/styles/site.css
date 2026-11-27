@@ -1,24 +1,7 @@
-/* Portfolio styles. Order: tokens, base, navigation, hero and iris, sections, project pages,
-   contact, 404, narrow screens, motion. No inline styles anywhere: the CSP forbids them, so
-   delays come from data attributes and per-letter indexes are set from script (CSSOM). */
-
-:root {
-  color-scheme: light;
-  --bg: #fafaf8;
-  --ink: #171717;
-  /* #858585 has 3.5:1 contrast on --bg: large text and lines only. Small secondary text uses
-     --muted-text (4.9:1). */
-  --muted: #858585;
-  --muted-text: #6e6e6e;
-  --line: #eaeaea;
-  --faint: #d2d2d0;
-  --dark-muted: #9a9a9a;
-  --dark-line: #2e2e2e;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --pad: clamp(20px, 5vw, 72px);
-  --ease: cubic-bezier(.2, .7, .1, 1);
-}
+/* Portfolio styles. Order: base, navigation, hero and iris, sections, project pages, contact,
+   404, narrow screens, motion. The tokens live in tokens.css. No inline styles anywhere: the CSP
+   forbids them, so delays come from data attributes and per-letter indexes are set from script
+   (CSSOM). */
 
 /* ---------- base ---------- */
 * { box-sizing: border-box; }

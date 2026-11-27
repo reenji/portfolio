@@ -1,0 +1,25 @@
+/* Colour, type and layout tokens. The dark theme is the default: the owner's palette inverted,
+   on a true black, because the pupil and the black hole are the page itself. Emphasis is inverse
+   video, like a terminal's selection; there is no accent colour. */
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --ink: #fafaf8;
+  /* #858585 on black is 5.7:1, enough for small secondary text. */
+  --muted: #858585;
+  --trace: #858585;
+  --line: #2b2b2b;
+  --select-bg: #eaeaea;
+  --select-ink: #000000;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+
+  /* Older names still used by site.css, until its rules move onto the tokens above. */
+  --muted-text: var(--muted);
+  --faint: var(--trace);
+  --dark-muted: var(--muted);
+  --dark-line: var(--line);
+}
