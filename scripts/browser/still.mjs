@@ -12,7 +12,9 @@ export default async function still({ base, open, desktop }) {
         }
         return true;
       };
-      const ink = (element) => getComputedStyle(element).color === 'rgb(23, 23, 23)';
+      // Lit text is the page's own ink, whatever the theme.
+      const pageInk = getComputedStyle(document.body).color;
+      const ink = (element) => getComputedStyle(element).color === pageInk;
       const words = [...document.querySelectorAll('.about-text .w')];
       return {
         name: opaque(document.querySelector('.name')) && [...document.querySelectorAll('.name .ch')].every((ch) => getComputedStyle(ch).transform === 'none'),
