@@ -26,7 +26,7 @@ body::after {
 }
 
 .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: transform .5s var(--ease), background-color .3s ease; }
-.btn:hover { background: #333; transform: translateY(-2px); }
+.btn:hover { background: var(--select-bg); color: var(--select-ink); transform: translateY(-2px); }
 .link { font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 6px; transition: text-decoration-color .3s ease; }
 .link:hover { text-decoration-color: currentColor; }
 
