@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
 } from './smoke/helpers.mjs';
+import checkCopy from './smoke/copy.mjs';
 import checkPages from './smoke/pages.mjs';
 
 // Checks the built site in dist/: both languages, metadata, links, copy and project parity,
@@ -12,14 +13,7 @@ import checkPages from './smoke/pages.mjs';
 
 // --- Copy and projects --------------------------------------------------------------------------
 
-function keyPaths(value, prefix = '') {
-  if (Array.isArray(value)) return value.flatMap((item, index) => keyPaths(item, `${prefix}[${index}]`));
-  if (value !== null && typeof value === 'object') {
-    return Object.entries(value).flatMap(([key, item]) => keyPaths(item, prefix ? `${prefix}.${key}` : key));
-  }
-  return [prefix];
-}
-assert.deepEqual(keyPaths(site.locales['pt-BR']).sort(), keyPaths(site.locales.en).sort(), 'Portuguese and English copy have the same keys and list entries');
+checkCopy();
 
 assert.ok(slugs.length > 0, 'There is at least one project');
 assert.deepEqual(projectFiles('en'), projectFiles('pt-br'), 'Every project exists in both languages');
@@ -30,12 +24,7 @@ checkPages();
 
 for (const { lang, prefix, folder } of locales) {
   const home = page(lang, '/').html;
-  const ui = site.locales[lang];
   const homeText = text(home);
-  for (const id of ['trabalhos', 'sobre', 'contato']) assert.match(home, new RegExp(`\\bid="${id}"`), `${lang} home has #${id}`);
-  for (const copy of [site.person.name, ui.hero.role, ui.hero.intro, ui.about.text, ui.works.title, ui.skills.title]) {
-    assert.ok(homeText.includes(copy), `${lang} home shows: ${copy}`);
-  }
 
   const svg = home.match(/<svg\b[^>]*\bdata-iris\b[^>]*>/)?.[0];
   assert.ok(svg, `${lang} home draws the iris`);
