@@ -35,7 +35,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 
 ---
 
-### Tarefa 1: íris como buraco negro e números no painel
+### Task 1: íris como buraco negro e números no painel
 
 **Arquivos:**
 - Criar: `src/components/desk/PanelNumbers.astro`, `src/scripts/panel.js`, `scripts/smoke/panel.mjs` e `scripts/browser/panel.mjs`.
@@ -60,7 +60,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `test: expect the panel iris not to sweep again right after the intro` — falha: a varredura repete.
 - [ ] `feat: skip the iris sweep when the intro has just shown it`
 
-### Tarefa 2: barras de commits por semana
+### Task 2: barras de commits por semana
 
 **Arquivos:**
 - Criar: `src/lib/weekly.js`, `tests/unit/weekly.test.mjs` e `src/components/desk/WeekBars.astro`.
@@ -82,7 +82,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: English label and bar titles`
 - [ ] `style: bars in the trace colour, the current week in ink`
 
-### Tarefa 3: roda de projetos
+### Task 3: roda de projetos
 
 **Arquivos:**
 - Criar: `src/lib/wheel.js`, `tests/unit/wheel.test.mjs`, `src/components/desk/{Wheel,MiniIris}.astro`, `src/scripts/wheel.js` e `src/styles/wheel.css`.
@@ -136,7 +136,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `test: expect no wheel below 900 px` — falha: a roda aparece.
 - [ ] `style: hide the wheel below 900 px`
 
-### Tarefa 4: barra de status
+### Task 4: barra de status
 
 **Arquivos:**
 - Criar: `src/components/desk/StatusBar.astro`, `src/scripts/status.js`, `src/styles/status.css`, `scripts/smoke/status.mjs` e `scripts/browser/status.mjs`.
@@ -165,7 +165,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `test: expect no key hints on touch screens` — falha: as dicas aparecem.
 - [ ] `feat: hide the key hints without a fine pointer`
 
-### Tarefa 5: teclado e mouse desenhados
+### Task 5: teclado e mouse desenhados
 
 **Arquivos:**
 - Criar: `src/lib/keyboard.js`, `tests/unit/keyboard.test.mjs`, `src/components/desk/InputHud.astro`, `src/scripts/hud.js` e `src/styles/hud.css`.
@@ -202,7 +202,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: keyboard and mouse only with a fine pointer on the desk`
 - [ ] `style: keyboard and mouse in the light theme`
 
-### Tarefa 6: documentação
+### Task 6: documentação
 
 - [ ] `docs: README sections for the wheel, the status bar and the drawn keyboard and mouse`
 - [ ] `docs: TODO marks feat 3 and its checks`

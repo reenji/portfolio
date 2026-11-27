@@ -36,7 +36,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 
 ---
 
-### Tarefa 1: pontos do rosto
+### Task 1: pontos do rosto
 
 **Arquivos:**
 - Criar: `src/lib/face-points.js` e `tests/unit/face-points.test.mjs`.
@@ -58,7 +58,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `test: normalise coordinates to 0 to 1 with three decimals`
 - [ ] `feat: normalise coordinates`
 
-### Tarefa 2: script do rosto
+### Task 2: script do rosto
 
 **Arquivos:**
 - Criar: `scripts/build-face.mjs`, `tests/unit/build-face.test.mjs`, `src/data/rosto.json` e `public/rosto.svg`.
@@ -89,7 +89,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: face points from the owner's photo` — o commit leva o `rosto.json` e o `rosto.svg` gerados.
 - [ ] `fix: tune the crop so the cigarette and the hand stay out` — muda as constantes, regenera os arquivos e confere o SVG olhando.
 
-### Tarefa 3: componente do rosto
+### Task 3: componente do rosto
 
 **Arquivos:**
 - Criar: `src/components/desk/Face.astro`, `src/styles/face.css` e `scripts/smoke/face.mjs`.
@@ -107,7 +107,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `style: face inside the panel row from 900 to 1199 px`
 - [ ] `style: smaller face above the transcript on phones`
 
-### Tarefa 4: desenho no canvas
+### Task 4: desenho no canvas
 
 **Arquivos:**
 - Criar: `src/scripts/face.js` e `scripts/browser/face.mjs`.
@@ -140,7 +140,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `test: expect fewer points drawn on phones` — falha: mesma quantidade.
 - [ ] `feat: draw every other point on phones`
 
-### Tarefa 5: olho com moldura e leituras
+### Task 5: olho com moldura e leituras
 
 **Arquivos:**
 - Mudar: `src/scripts/face.js`, `src/styles/face.css`, `src/site.json` e `scripts/browser/face.mjs`.
@@ -165,7 +165,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: announce the face state`
 - [ ] `feat: blink the eye frame when the cursor enters it`
 
-### Tarefa 6: abertura, o editor
+### Task 6: abertura, o editor
 
 **Arquivos:**
 - Criar: `src/components/desk/Intro.astro`, `src/styles/intro.css` e `scripts/smoke/intro.mjs`.
@@ -183,7 +183,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: command line for :!node iris.js`
 - [ ] `style: intro over the desk`
 
-### Tarefa 7: sequência, pulo e sessão
+### Task 7: sequência, pulo e sessão
 
 **Arquivos:**
 - Criar: `src/lib/intro.js`, `tests/unit/intro.test.mjs`, `src/scripts/intro.js` e `scripts/browser/intro.mjs`.
@@ -223,7 +223,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: inert desk during the intro and focus handoff`
 - [ ] `style: shorter editor and smaller type on phones`
 
-### Tarefa 8: documentação
+### Task 8: documentação
 
 - [ ] `docs: README sections for the face script and the intro`
 - [ ] `docs: assets-src README with the crop and how to regenerate the face`
