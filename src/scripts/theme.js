@@ -8,7 +8,13 @@ const STORAGE_KEY = 'tema';
 
 export function setupTheme() {
   const buttons = document.querySelectorAll('[data-theme-toggle]');
-  const sync = () => buttons.forEach((button) => button.setAttribute('aria-pressed', String(root.dataset.theme === 'claro')));
+  const chrome = document.querySelector('meta[name="theme-color"]');
+  // The button's state and the browser's own chrome (theme-color) follow the theme.
+  const sync = () => {
+    const light = root.dataset.theme === 'claro';
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(light)));
+    chrome?.setAttribute('content', light ? '#fafaf8' : '#000000');
+  };
   sync();
   buttons.forEach((button) => button.addEventListener('click', () => {
     const theme = root.dataset.theme === 'claro' ? 'escuro' : 'claro';
