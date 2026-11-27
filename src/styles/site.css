@@ -256,6 +256,8 @@ body::after {
 
 /* ---------- print and save as PDF: the whole page, still, dark on white ---------- */
 @media print {
+  /* Paper is white whatever the theme on screen: print with the light tokens. */
+  :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
   .nav, .skip-link, .preview, .wordmark, body::after, .js .marquee-toggle { display: none; }
   .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
   .about-text .w { color: var(--ink); transition: none; }
