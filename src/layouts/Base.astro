@@ -65,8 +65,10 @@ const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Marks the page before the first paint so the opening can start hidden; allowed by its hash in the CSP. -->
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <!-- Before the first paint: marks the page so the opening can start hidden, and applies a saved
+         light theme so the page never flashes black. Allowed by its hash in the CSP; if it changes,
+         update the hash in public/_headers, docker/nginx.conf and scripts/validate-security-headers.mjs. -->
+    <script is:inline>document.documentElement.classList.add("js");try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.theme="claro"}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">{ui.a11y.skipLink}</a>
