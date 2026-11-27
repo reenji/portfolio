@@ -7,6 +7,7 @@ import {
 import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
 import project from './browser/project.mjs';
+import still from './browser/still.mjs';
 
 // Runs the built pages in a real browser: the smoke test reads HTML, this one runs the scripts.
 assert.ok(existsSync(join(root, 'index.html')), 'Run npm run build before test:browser');
@@ -24,28 +25,7 @@ try {
 
   await project(ctx);
 
-  // With reduced motion, or without JavaScript, everything is there at once.
-  for (const [label, options] of [['reduced motion', { reducedMotion: 'reduce' }], ['no JavaScript', { javaScriptEnabled: false }]]) {
-    const still = await open({ ...desktop, ...options });
-    await still.goto(`${base}/`);
-    const shown = await still.evaluate(() => {
-      const opaque = (element) => {
-        for (let node = element; node instanceof Element; node = node.parentElement) {
-          if (Number(getComputedStyle(node).opacity) < 1) return false;
-        }
-        return true;
-      };
-      const ink = (element) => getComputedStyle(element).color === 'rgb(23, 23, 23)';
-      const words = [...document.querySelectorAll('.about-text .w')];
-      return {
-        name: opaque(document.querySelector('.name')) && [...document.querySelectorAll('.name .ch')].every((ch) => getComputedStyle(ch).transform === 'none'),
-        intro: opaque(document.querySelector('.intro')),
-        works: [...document.querySelectorAll('.work')].every(opaque),
-        about: words.length ? words.every(ink) : ink(document.querySelector('.about-text')),
-      };
-    });
-    assert.deepEqual(shown, { name: true, intro: true, works: true, about: true }, `With ${label} the name, the work and the about text show at once`);
-  }
+  await still(ctx);
 
   // "Ver trabalhos" lands on the work with the technology band out of sight, not parked under the
   // fixed navigation.
