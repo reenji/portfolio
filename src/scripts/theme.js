@@ -15,7 +15,11 @@ export function setupTheme() {
     if (theme === 'claro') root.dataset.theme = 'claro';
     else delete root.dataset.theme;
     sync();
-    localStorage.setItem(STORAGE_KEY, theme);
+    // Storage can be blocked (private windows, strict settings): the theme still switches, it is
+    // just not remembered.
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {}
     document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme } }));
   }));
 }
