@@ -6,6 +6,7 @@ import {
 } from './browser/harness.mjs';
 import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
+import notFound from './browser/notfound.mjs';
 import opening from './browser/opening.mjs';
 import phone from './browser/phone.mjs';
 import print from './browser/print.mjs';
@@ -22,7 +23,6 @@ const { browser, errors, open } = await startBrowser();
 const ctx = { base, open, overflowPast, site, slugs, desktop };
 
 try {
-  const page = await open(desktop);
   await language(ctx);
   await opening(ctx);
 
@@ -36,13 +36,7 @@ try {
 
   await phone(ctx);
 
-  // Unknown routes get the 404 page, in English under /en/.
-  const missing = await page.goto(`${base}/rota-inexistente/`);
-  assert.equal(missing.status(), 404, 'Unknown routes answer 404');
-  assert.equal(await page.locator('[data-not-found]').count(), 1, 'Unknown routes show the custom 404 page');
-  await page.goto(`${base}/en/rota-inexistente/`);
-  assert.equal((await page.textContent('h1')).trim(), site.locales.en.notFound.title, 'English unknown routes show the English 404 copy');
-  assert.equal(await page.getAttribute('html', 'lang'), 'en', 'The English 404 page declares English');
+  await notFound(ctx);
 
   // What the owner changes next must not break the layout: a longer name, a hyphenated title.
   stressCopy = buildStressCopy();
