@@ -158,17 +158,17 @@ body::after {
 .log-text { margin: 2px 0 0; }
 
 /* ---------- contact: a dark block with the name across the bottom ---------- */
-.contact { position: relative; overflow: hidden; padding: clamp(112px, 14vw, 200px) var(--pad) 0; background: var(--ink); color: var(--bg); }
+.contact { position: relative; overflow: hidden; padding: clamp(112px, 14vw, 200px) var(--pad) 0; border-top: 1px solid var(--line); color: var(--ink); }
 .contact-title { margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(56px, 10vw, 168px); font-weight: 600; line-height: .9; letter-spacing: -.06em; }
-.contact-main { display: inline-block; margin-bottom: clamp(48px, 6vw, 80px); color: var(--muted); font-size: clamp(24px, 3.4vw, 54px); font-weight: 500; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: #444; text-decoration-thickness: 2px; text-underline-offset: .16em; overflow-wrap: anywhere; transition: color .3s ease, text-decoration-color .3s ease; }
-.contact-main:hover { color: var(--bg); text-decoration-color: var(--bg); }
+.contact-main { display: inline-block; margin-bottom: clamp(48px, 6vw, 80px); color: var(--muted); font-size: clamp(24px, 3.4vw, 54px); font-weight: 500; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .16em; overflow-wrap: anywhere; transition: color .3s ease, text-decoration-color .3s ease; }
+.contact-main:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .contact-links { max-width: 760px; margin: 0; padding: 0; list-style: none; }
 .contact-links li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .contact-links li:last-child { border-bottom: 1px solid var(--line); }
 .contact-links span { color: var(--muted); }
-.contact-links .link { text-decoration-color: #555; }
-.wordmark { margin: clamp(72px, 10vw, 140px) 0 0 -.03em; color: #232323; font-size: 31vw; font-weight: 700; line-height: .74; letter-spacing: -.075em; white-space: nowrap; user-select: none; }
-.legal { position: absolute; inset: auto var(--pad) 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: #8f8f8f; font-size: 14px; }
+.contact-links .link { text-decoration-color: var(--trace); }
+.wordmark { margin: clamp(72px, 10vw, 140px) 0 0 -.03em; color: var(--line); font-size: 31vw; font-weight: 700; line-height: .74; letter-spacing: -.075em; white-space: nowrap; user-select: none; }
+.legal { position: absolute; inset: auto var(--pad) 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--muted); font-size: 14px; }
 
 /* ---------- 404 ---------- */
 .not-found { display: grid; align-content: center; justify-items: start; min-height: 100svh; padding: 96px var(--pad); }
