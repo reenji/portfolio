@@ -1,7 +1,10 @@
 // Page behaviour for every page: mobile menu, language choice, the English 404, and the motion
 // of the approved prototype. Nothing here is needed to read the page: without this script, or
 // with reduced motion, everything is shown at once. Values set at run time go through CSSOM
-// (element.style), which the CSP allows; the markup itself carries no inline styles.
+// (element.style), which the CSP allows; the markup itself carries no inline styles. The areas
+// of the new desk live in their own modules, imported here into one bundled script.
+
+import { setupTheme } from './theme.js';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -258,6 +261,7 @@ function setupPreview() {
 }
 
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
+setupTheme();
 setupMenu();
 setupLanguage();
 setupMarquee();
