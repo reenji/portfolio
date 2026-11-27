@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
+} from './smoke/helpers.mjs';
 
 // Checks the built site in dist/: both languages, metadata, links, copy and project parity,
 // the iris, the CSP and the fonts. Run `npm run build` first.
-const root = resolve('dist');
-assert.ok(existsSync(join(root, 'index.html')), 'Run npm run build before test:smoke');
-const read = (path) => readFileSync(path, 'utf8');
-const site = JSON.parse(read(resolve('src', 'site.json')));
 
 // --- Copy and projects --------------------------------------------------------------------------
 
@@ -21,46 +20,11 @@ function keyPaths(value, prefix = '') {
 }
 assert.deepEqual(keyPaths(site.locales['pt-BR']).sort(), keyPaths(site.locales.en).sort(), 'Portuguese and English copy have the same keys and list entries');
 
-const locales = [
-  { lang: 'pt-BR', prefix: '', folder: 'pt-br', ogLocale: 'pt_BR' },
-  { lang: 'en', prefix: '/en', folder: 'en', ogLocale: 'en_US' },
-];
-const projectFiles = (folder) => readdirSync(resolve('src', 'content', 'projects', folder)).filter((file) => file.endsWith('.md')).sort();
-const slugs = projectFiles('pt-br').map((file) => file.slice(0, -3));
 assert.ok(slugs.length > 0, 'There is at least one project');
 assert.deepEqual(projectFiles('en'), projectFiles('pt-br'), 'Every project exists in both languages');
 
-// The front matter fields the pages depend on, read without a YAML parser.
-function frontMatter(folder, slug) {
-  const head = read(resolve('src', 'content', 'projects', folder, `${slug}.md`)).match(/^---\n([\s\S]*?)\n---/)[1];
-  const field = (name) => head.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^"(.*)"$/, '$1');
-  return { title: field('title'), summary: field('summary'), cover: field('cover'), coverAlt: field('coverAlt'), hasHistory: /^history:\s*\n\s+-/m.test(head) };
-}
-
 // --- Generated pages ----------------------------------------------------------------------------
 
-function decodeHtml(value) {
-  const entities = { amp: '&', quot: '"', lt: '<', gt: '>', apos: "'", '#39': "'", '#x27': "'" };
-  return value.replace(/&(amp|quot|lt|gt|apos|#39|#x27);/g, (_, entity) => entities[entity]);
-}
-function attribute(html, tagPattern, name) {
-  const value = html.match(tagPattern)?.[0]?.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
-  return value === undefined ? null : decodeHtml(value);
-}
-const text = (html) => decodeHtml(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
-
-const routes = ['/', ...slugs.map((slug) => `/projetos/${slug}/`)];
-const pages = locales.flatMap((locale) => routes.map((route) => {
-  const path = `${locale.prefix}${route}`;
-  const file = join(root, path.slice(1), 'index.html');
-  assert.ok(existsSync(file), `Build output includes ${path}`);
-  return { ...locale, route, path, html: read(file) };
-}));
-const page = (lang, route) => pages.find((entry) => entry.lang === lang && entry.route === route);
-const notFound = read(join(root, '404.html'));
-const allHtml = [...pages.map(({ path, html }) => [path, html]), ['/404.html', notFound]];
-
-let origin = null;
 for (const entry of pages) {
   const { html, lang, path, route } = entry;
   assert.match(html, new RegExp(`<html lang="${lang}"`), `${path} declares its language`);
@@ -71,7 +35,6 @@ for (const entry of pages) {
   const canonical = attribute(html, /<link\b[^>]*rel="canonical"[^>]*>/, 'href');
   assert.ok(canonical, `${path} has a canonical URL`);
   const url = new URL(canonical);
-  origin ??= url.origin;
   assert.equal(url.origin, origin, 'All pages use one canonical origin');
   assert.equal(url.pathname + url.search + url.hash, path, `${path} canonical points to itself`);
   assert.equal(attribute(html, /<meta\b[^>]*property="og:url"[^>]*>/, 'content'), canonical, `${path} Open Graph URL matches the canonical`);
