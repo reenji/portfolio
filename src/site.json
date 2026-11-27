@@ -20,6 +20,9 @@
         "menuClose": "Fechar menu",
         "language": "Idioma"
       },
+      "theme": {
+        "light": "Tema claro"
+      },
       "nav": {
         "works": "Trabalhos",
         "about": "Sobre",
