@@ -6,6 +6,7 @@ import {
   allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
 } from './smoke/helpers.mjs';
 import checkCopy from './smoke/copy.mjs';
+import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
 
 // Checks the built site in dist/: both languages, metadata, links, copy and project parity,
@@ -62,39 +63,16 @@ for (const { lang, folder } of locales) {
   }
 }
 
-// --- Links, contact, inline code ----------------------------------------------------------------
+const anchors = checkLinks();
 
-const ids = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-let anchors = 0;
-for (const entry of pages) {
-  for (const match of entry.html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
-    const href = decodeHtml(match[1]);
-    if (/^(https?:|mailto:|tel:)/.test(href)) continue;
-    const [pathname, fragment] = href.split('#');
-    if (!pathname) {
-      assert.ok(ids(entry.html).has(fragment), `${entry.path} anchor target exists: ${href}`);
-      anchors += 1;
-      continue;
-    }
-    const target = pathname.endsWith('/') ? join(root, pathname.slice(1), 'index.html') : join(root, pathname.slice(1));
-    assert.ok(target.startsWith(root) && existsSync(target), `${entry.path} links to an existing page: ${href}`);
-    if (fragment) assert.ok(ids(read(target)).has(fragment), `${entry.path} links to an existing section: ${href}`);
-    if (pathname.endsWith('/') && !/\bdata-lang="/.test(match[0])) {
-      assert.equal(pathname.startsWith('/en/'), entry.lang === 'en', `${entry.path} links stay in its language: ${href}`);
-    }
-  }
-}
-assert.ok(anchors > 0, 'At least one in-page anchor was checked');
+// --- Inline code ------------------------------------------------------------------------------
 
 const headers = read(join(root, '_headers'));
 const csp = headers.match(/Content-Security-Policy: (.+)/)?.[1] || '';
 assert.doesNotMatch(csp, /'unsafe-inline'/, 'The CSP allows no inline code');
 const bootstraps = new Set();
 for (const [path, html] of allHtml) {
-  assert.doesNotMatch(html, /\shref=""/, `${path} has no empty link`);
   assert.doesNotMatch(html, /<style\b|\sstyle="/, `${path} has no inline styles`);
-  if (!site.person.email) assert.doesNotMatch(html, /mailto:/, `${path} shows no email link while none is set`);
-  if (!site.person.linkedin) assert.doesNotMatch(html, /linkedin\.com/, `${path} shows no LinkedIn link while none is set`);
   assert.match(html, /<script type="module" src="\/_astro\/[^"]+\.js"><\/script>/, `${path} loads the bundled script`);
   const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
   assert.equal(inline.length, 1, `${path} has exactly one inline script`);
