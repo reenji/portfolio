@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
 } from './smoke/helpers.mjs';
+import checkPages from './smoke/pages.mjs';
 
 // Checks the built site in dist/: both languages, metadata, links, copy and project parity,
 // the iris, the CSP and the fonts. Run `npm run build` first.
@@ -23,37 +24,7 @@ assert.deepEqual(keyPaths(site.locales['pt-BR']).sort(), keyPaths(site.locales.e
 assert.ok(slugs.length > 0, 'There is at least one project');
 assert.deepEqual(projectFiles('en'), projectFiles('pt-br'), 'Every project exists in both languages');
 
-// --- Generated pages ----------------------------------------------------------------------------
-
-for (const entry of pages) {
-  const { html, lang, path, route } = entry;
-  assert.match(html, new RegExp(`<html lang="${lang}"`), `${path} declares its language`);
-  assert.ok(html.match(/<title>([^<]+)<\/title>/)?.[1].trim(), `${path} has a title`);
-  assert.ok(attribute(html, /<meta name="description"[^>]*>/, 'content'), `${path} has a description`);
-  assert.equal(attribute(html, /<meta property="og:locale"[^>]*>/, 'content'), entry.ogLocale, `${path} Open Graph locale matches the page`);
-
-  const canonical = attribute(html, /<link\b[^>]*rel="canonical"[^>]*>/, 'href');
-  assert.ok(canonical, `${path} has a canonical URL`);
-  const url = new URL(canonical);
-  assert.equal(url.origin, origin, 'All pages use one canonical origin');
-  assert.equal(url.pathname + url.search + url.hash, path, `${path} canonical points to itself`);
-  assert.equal(attribute(html, /<meta\b[^>]*property="og:url"[^>]*>/, 'content'), canonical, `${path} Open Graph URL matches the canonical`);
-  const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((match) => [match[1], match[2]]));
-  assert.deepEqual(alternates, { 'pt-BR': `${origin}${route}`, en: `${origin}/en${route}`, 'x-default': `${origin}/en${route}` }, `${path} lists both languages with hreflang`);
-  const image = attribute(html, /<meta property="og:image"[^>]*>/, 'content');
-  assert.ok(image && existsSync(join(root, new URL(image).pathname.slice(1))), `${path} share image exists: ${image}`);
-
-  assert.match(html, /<a class="skip-link" href="#conteudo">/, `${path} has a skip link`);
-  assert.match(html, /\bid="conteudo"/, `${path} has the skip link target`);
-  assert.match(html, /<button\b(?=[^>]*\bdata-menu-toggle\b)(?=[^>]*\baria-controls="menu")[^>]*>/, `${path} has the mobile menu button`);
-  assert.match(html, /\bid="menu"/, `${path} has the menu the button controls`);
-  assert.match(html, /\bid="contato"/, `${path} ends with the contact section`);
-  for (const other of locales) {
-    const link = html.match(new RegExp(`<a[^>]*href="${other.prefix}${route}"[^>]*data-lang="${other.lang}"[^>]*>`))?.[0];
-    assert.ok(link, `${path} links to its ${other.lang} version`);
-    assert.equal(link.includes('aria-current="true"'), other.lang === lang, `${path} marks only its own language as current`);
-  }
-}
+checkPages();
 
 // --- Home ---------------------------------------------------------------------------------------
 
@@ -159,11 +130,6 @@ for (const url of fonts) assert.ok(existsSync(join(root, url.slice(1))), `Font f
 for (const license of ['OFL-Geist.txt', 'OFL-Geist-Mono.txt']) assert.ok(existsSync(join(root, 'fonts', license)), `Font license ships with the site: ${license}`);
 
 // --- 404, sitemap and robots --------------------------------------------------------------------
-
-assert.match(notFound, /<meta name="robots" content="noindex,nofollow"/, 'The not-found page is not indexed');
-assert.equal(attribute(notFound, /<link\b[^>]*rel="canonical"[^>]*>/, 'href'), null, 'The not-found page has no canonical URL');
-assert.ok(text(notFound).includes(site.locales['pt-BR'].notFound.title), 'The not-found page shows Portuguese copy without JavaScript');
-assert.equal(attribute(notFound, /<[^>]*\bdata-not-found\b[^>]*>/, 'data-title-en'), site.locales.en.notFound.title, 'The not-found page carries the English title');
 
 const sitemap = read(join(root, 'sitemap.xml'));
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, location]) => location).sort();
