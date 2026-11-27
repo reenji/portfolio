@@ -6,6 +6,7 @@ import {
 } from './browser/harness.mjs';
 import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
+import project from './browser/project.mjs';
 
 // Runs the built pages in a real browser: the smoke test reads HTML, this one runs the scripts.
 assert.ok(existsSync(join(root, 'index.html')), 'Run npm run build before test:browser');
@@ -21,29 +22,7 @@ try {
   await language(ctx);
   await opening(ctx);
 
-  // A project page names itself, lists its history, and its sections appear once scrolled to.
-  await page.goto(`${base}/projetos/jarvis/`);
-  assert.equal(await page.getByRole('heading', { level: 1, name: 'Jarvis' }).count(), 1, 'The Jarvis page is headed by its title');
-  assert.ok(await page.locator('#historico li').count() > 0, 'The Jarvis page lists its history');
-  await page.locator('#historico').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('#historico .case-body')).opacity === '1', null, { timeout: 4000 });
-
-  // A case study much taller than the screen still appears when it is reached.
-  const longRead = await open(desktop);
-  await longRead.addInitScript(() => {
-    new MutationObserver((_, observer) => {
-      const body = document.querySelector('.case-body');
-      if (!body) return;
-      const filler = document.createElement('div');
-      filler.style.height = '9000px';
-      body.append(filler);
-      observer.disconnect();
-    }).observe(document, { childList: true, subtree: true });
-  });
-  await longRead.goto(`${base}/projetos/jarvis/`);
-  await longRead.evaluate(() => document.querySelector('.case-body').scrollIntoView());
-  await longRead.waitForFunction(() => getComputedStyle(document.querySelector('.case-body')).opacity === '1', null, { timeout: 4000 })
-    .catch(() => assert.fail('A case study taller than the screen never appears'));
+  await project(ctx);
 
   // With reduced motion, or without JavaScript, everything is there at once.
   for (const [label, options] of [['reduced motion', { reducedMotion: 'reduce' }], ['no JavaScript', { javaScriptEnabled: false }]]) {
