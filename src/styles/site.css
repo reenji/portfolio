@@ -43,6 +43,10 @@ body::after {
 .lang a { opacity: .6; transition: opacity .3s ease; }
 .lang a:hover, .lang a[aria-current="true"] { opacity: 1; }
 .lang a[aria-current="true"] { font-weight: 500; }
+/* The theme button: a half-filled circle. It needs the page script, so it hides without it. */
+.theme-toggle { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -8px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .72; transition: opacity .3s ease; }
+.theme-toggle:hover, .theme-toggle[aria-pressed="true"] { opacity: 1; }
+html:not(.js) .theme-toggle { display: none; }
 .nav-toggle { display: none; }
 
 /* ---------- hero ---------- */
