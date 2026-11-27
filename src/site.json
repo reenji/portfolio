@@ -100,6 +100,9 @@
         "menuClose": "Close menu",
         "language": "Language"
       },
+      "theme": {
+        "light": "Light theme"
+      },
       "nav": {
         "works": "Work",
         "about": "About",
