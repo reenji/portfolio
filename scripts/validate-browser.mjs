@@ -7,6 +7,7 @@ import {
 import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
+import print from './browser/print.mjs';
 import project from './browser/project.mjs';
 import still from './browser/still.mjs';
 
@@ -30,34 +31,7 @@ try {
 
   await landing(ctx);
 
-  // Printing, or saving as PDF, gives the whole page, parts not yet scrolled to included. Browsers
-  // leave dark backgrounds out of print by default, so the contact text has to print dark.
-  const printed = await open(desktop);
-  await printed.goto(`${base}/`);
-  await printed.waitForFunction(() => document.documentElement.classList.contains('is-ready'));
-  await printed.emulateMedia({ media: 'print' });
-  const inPrint = await printed.evaluate(() => {
-    const opaque = (element) => {
-      for (let node = element; node instanceof Element; node = node.parentElement) {
-        if (Number(getComputedStyle(node).opacity) < 1) return false;
-      }
-      return true;
-    };
-    const ink = (element) => getComputedStyle(element).color === 'rgb(23, 23, 23)';
-    return {
-      works: [...document.querySelectorAll('.work')].every(opaque),
-      skills: [...document.querySelectorAll('.skill')].every(opaque),
-      about: [...document.querySelectorAll('.about-text .w')].every(ink),
-      contact: opaque(document.querySelector('.contact-title')) && ink(document.querySelector('.contact-title')) && ink(document.querySelector('.contact-main')),
-      button: ink(document.querySelector('.hero .btn')),
-      controls: getComputedStyle(document.querySelector('.marquee-toggle')).display === 'none',
-    };
-  });
-  assert.deepEqual(
-    inPrint,
-    { works: true, skills: true, about: true, contact: true, button: true, controls: true },
-    'Printing shows the work, the skills, the whole about text, a dark contact and button, and no pause button',
-  );
+  await print(ctx);
 
   // A 390 px phone: no sideways scroll, and a menu that opens and closes.
   const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
