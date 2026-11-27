@@ -69,4 +69,15 @@ export default async function theme({ base, open, desktop }) {
   await blocked.locator('[data-theme-toggle]').click();
   assert.equal(await blocked.getAttribute('html', 'data-theme'), 'claro', 'The button switches the theme with storage blocked');
   assert.deepEqual(blockedErrors, [], 'Blocked storage raises no script error');
+
+  // The browser's own chrome follows the theme: theme-color is black on the dark theme and
+  // #FAFAF8 on the light one, on a switch and on a load with the light theme saved.
+  const chrome = await open(desktop);
+  const themeColor = () => chrome.getAttribute('meta[name="theme-color"]', 'content');
+  await chrome.goto(`${base}/`);
+  assert.equal(await themeColor(), '#000000', 'theme-color is black on the dark theme');
+  await chrome.locator('[data-theme-toggle]').click();
+  assert.equal(await themeColor(), '#fafaf8', 'theme-color follows the switch to the light theme');
+  await chrome.reload();
+  assert.equal(await themeColor(), '#fafaf8', 'theme-color follows a saved light theme on load');
 }
