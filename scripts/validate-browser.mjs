@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import {
   STRESS_NAME, buildStressCopy, desktop, overflowPast, removeStressCopy, root, runInCopy, serve, site, slugs, startBrowser,
 } from './browser/harness.mjs';
+import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
 
 // Runs the built pages in a real browser: the smoke test reads HTML, this one runs the scripts.
@@ -17,18 +18,8 @@ const ctx = { base, open, overflowPast, site, slugs, desktop };
 
 try {
   const page = await open(desktop);
-  for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
-    await page.goto(base + path);
-    assert.equal(await page.getAttribute('html', 'lang'), lang, `${path} renders in ${lang}`);
-  }
-
+  await language(ctx);
   await opening(ctx);
-
-  // Choosing English is remembered for the locale middleware.
-  await page.goto(`${base}/`);
-  await Promise.all([page.waitForURL(`${base}/en/`), page.click('[data-lang="en"]')]);
-  const cookie = (await page.context().cookies()).find(({ name }) => name === 'site-locale');
-  assert.equal(cookie?.value, 'en', 'The language choice is saved in site-locale');
 
   // A project page names itself, lists its history, and its sections appear once scrolled to.
   await page.goto(`${base}/projetos/jarvis/`);
