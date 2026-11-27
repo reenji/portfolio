@@ -36,4 +36,24 @@ export default async function theme({ base, open, desktop }) {
     await saved.goto(base + path);
     assert.equal(await saved.evaluate(() => window.themeAtBody), 'claro', `A saved light theme is set before the body on ${path}`);
   }
+
+  // The theme button switches the theme, remembers it, and the choice survives a reload and a
+  // language switch.
+  const chooser = await open(desktop);
+  await chooser.goto(`${base}/`);
+  const button = chooser.locator('[data-theme-toggle]');
+  assert.equal(await button.count(), 1, 'The page has a theme button');
+  assert.equal(await button.getAttribute('aria-pressed'), 'false', 'The light theme starts off');
+  await button.click();
+  assert.equal(await chooser.getAttribute('html', 'data-theme'), 'claro', 'The button turns on the light theme');
+  assert.equal(await button.getAttribute('aria-pressed'), 'true', 'The button shows the light theme is on');
+  assert.equal(await chooser.evaluate(() => localStorage.getItem('tema')), 'claro', 'The choice is saved');
+  await chooser.reload();
+  assert.equal(await chooser.getAttribute('html', 'data-theme'), 'claro', 'The light theme survives a reload');
+  assert.equal(await chooser.locator('[data-theme-toggle]').getAttribute('aria-pressed'), 'true', 'After a reload the button still shows the light theme is on');
+  await Promise.all([chooser.waitForURL(`${base}/en/`), chooser.click('[data-lang="en"]')]);
+  assert.equal(await chooser.getAttribute('html', 'data-theme'), 'claro', 'The light theme survives a language switch');
+  await chooser.locator('[data-theme-toggle]').click();
+  assert.equal(await chooser.getAttribute('html', 'data-theme'), null, 'The button turns the light theme off again');
+  assert.equal(await chooser.evaluate(() => localStorage.getItem('tema')), 'escuro', 'Turning it off is saved too');
 }
