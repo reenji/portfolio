@@ -7,6 +7,7 @@ import {
 import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
+import phone from './browser/phone.mjs';
 import print from './browser/print.mjs';
 import project from './browser/project.mjs';
 import still from './browser/still.mjs';
@@ -33,30 +34,7 @@ try {
 
   await print(ctx);
 
-  // A 390 px phone: no sideways scroll, and a menu that opens and closes.
-  const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  // The check has to be able to fail: a 600 px block must count as overflow.
-  await phone.goto(`${base}/`);
-  await phone.evaluate(() => {
-    const block = document.createElement('div');
-    block.style.width = '600px';
-    block.style.height = '10px';
-    document.body.append(block);
-  });
-  assert.ok(await overflowPast(phone, 390) > 0, 'The overflow check catches a 600 px block');
-  for (const route of ['/', ...slugs.map((slug) => `/projetos/${slug}/`), '/en/']) {
-    await phone.goto(base + route);
-    const overflow = await overflowPast(phone, 390);
-    assert.ok(overflow <= 0, `${route} fits a 390 px screen (${overflow}px too wide)`);
-  }
-  await phone.goto(`${base}/`);
-  const toggle = phone.locator('[data-menu-toggle]');
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'The menu starts closed');
-  await toggle.click();
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'The button opens the menu');
-  assert.ok(await phone.locator('#menu a[href="#contato"]').isVisible(), 'The open menu shows its links');
-  await phone.keyboard.press('Escape');
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Escape closes the menu');
+  await phone(ctx);
 
   // Unknown routes get the 404 page, in English under /en/.
   const missing = await page.goto(`${base}/rota-inexistente/`);
