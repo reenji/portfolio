@@ -8,6 +8,7 @@ import {
 import checkCopy from './smoke/copy.mjs';
 import checkFonts from './smoke/fonts.mjs';
 import checkInline from './smoke/inline.mjs';
+import checkIris from './smoke/iris.mjs';
 import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
 
@@ -23,20 +24,13 @@ assert.deepEqual(projectFiles('en'), projectFiles('pt-br'), 'Every project exist
 
 checkPages();
 
+checkIris();
+
 // --- Home ---------------------------------------------------------------------------------------
 
 for (const { lang, prefix, folder } of locales) {
   const home = page(lang, '/').html;
   const homeText = text(home);
-
-  const svg = home.match(/<svg\b[^>]*\bdata-iris\b[^>]*>/)?.[0];
-  assert.ok(svg, `${lang} home draws the iris`);
-  const commits = Number(attribute(svg, /<svg\b[^>]*>/, 'data-commits'));
-  const changes = Number(attribute(svg, /<svg\b[^>]*>/, 'data-changes'));
-  assert.ok(commits > 0 && changes >= commits, `${lang} iris has commits (${commits}) and changes (${changes})`);
-  assert.equal(Number(home.match(/\bdata-count="(\d+)"[^>]*>(\d+)</)?.[2]), commits, `${lang} caption counts the commits the iris draws`);
-  const strokes = [...home.matchAll(/<path data-tone="\d+" d="([^"]+)"/g)].reduce((total, [, d]) => total + (d.match(/M/g) || []).length, 0);
-  assert.equal(strokes, changes, `${lang} iris draws one stroke per changed file`);
 
   for (const slug of slugs) {
     const project = frontMatter(folder, slug);
