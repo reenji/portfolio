@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import {
   STRESS_NAME, buildStressCopy, desktop, overflowPast, removeStressCopy, root, runInCopy, serve, site, slugs, startBrowser,
 } from './browser/harness.mjs';
+import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
 import opening from './browser/opening.mjs';
 import project from './browser/project.mjs';
@@ -27,19 +28,7 @@ try {
 
   await still(ctx);
 
-  // "Ver trabalhos" lands on the work with the technology band out of sight, not parked under the
-  // fixed navigation.
-  for (const [label, options] of [['desktop', desktop], ['phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }]]) {
-    const landing = await open(options);
-    await landing.goto(`${base}/`);
-    await landing.click('.hero .btn');
-    await landing.waitForFunction(() => {
-      const band = document.querySelector('[data-marquee]').getBoundingClientRect();
-      const title = document.querySelector('#trabalhos-title').getBoundingClientRect();
-      const nav = document.querySelector('[data-nav]').getBoundingClientRect();
-      return band.bottom <= 0 && title.top >= nav.bottom;
-    }, null, { timeout: 4000 }).catch(() => assert.fail(`"Ver trabalhos" leaves the technology band under the navigation (${label})`));
-  }
+  await landing(ctx);
 
   // Printing, or saving as PDF, gives the whole page, parts not yet scrolled to included. Browsers
   // leave dark backgrounds out of print by default, so the contact text has to print dark.
