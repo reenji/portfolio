@@ -6,6 +6,7 @@ import {
   allHtml, attribute, decodeHtml, frontMatter, locales, notFound, origin, page, pages, projectFiles, read, root, routes, site, slugs, text,
 } from './smoke/helpers.mjs';
 import checkCopy from './smoke/copy.mjs';
+import checkInline from './smoke/inline.mjs';
 import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
 
@@ -65,22 +66,7 @@ for (const { lang, folder } of locales) {
 
 const anchors = checkLinks();
 
-// --- Inline code ------------------------------------------------------------------------------
-
-const headers = read(join(root, '_headers'));
-const csp = headers.match(/Content-Security-Policy: (.+)/)?.[1] || '';
-assert.doesNotMatch(csp, /'unsafe-inline'/, 'The CSP allows no inline code');
-const bootstraps = new Set();
-for (const [path, html] of allHtml) {
-  assert.doesNotMatch(html, /<style\b|\sstyle="/, `${path} has no inline styles`);
-  assert.match(html, /<script type="module" src="\/_astro\/[^"]+\.js"><\/script>/, `${path} loads the bundled script`);
-  const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
-  assert.equal(inline.length, 1, `${path} has exactly one inline script`);
-  const hash = `'sha256-${createHash('sha256').update(inline[0]).digest('base64')}'`;
-  assert.ok(csp.includes(hash), `${path} inline script is allowed by its hash in the CSP: ${hash}`);
-  bootstraps.add(inline[0]);
-}
-assert.equal(bootstraps.size, 1, 'Every page runs the same bootstrap script');
+checkInline();
 
 // --- Fonts --------------------------------------------------------------------------------------
 
