@@ -261,4 +261,15 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   await page.keyboard.press('End');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await cursorColumn(), 5, 'The cursor follows the arrow keys');
+
+  // The prompt shows when it has the focus: a ring in the trace colour (3:1 or more on both
+  // themes) and the block cursor, which is not drawn while the focus is elsewhere.
+  await page.goto(`${base}/`);
+  const state = () => page.evaluate(() => {
+    const prompt = getComputedStyle(document.querySelector('.prompt'));
+    return { ring: prompt.outlineStyle !== 'none' ? prompt.outlineColor : 'none', cursor: getComputedStyle(document.querySelector('.prompt-cursor')).visibility };
+  });
+  assert.deepEqual(await state(), { ring: 'none', cursor: 'hidden' }, 'An unfocused prompt draws no cursor');
+  await page.focus('#prompt-input');
+  assert.deepEqual(await state(), { ring: 'rgb(133, 133, 133)', cursor: 'visible' }, 'A focused prompt has a visible ring and the cursor');
 }
