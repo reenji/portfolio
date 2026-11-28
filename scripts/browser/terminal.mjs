@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 // The answers the terminal shows, in order.
 const shown = (page) => page.evaluate(() => [...document.querySelectorAll('#terminal .cmd')].filter((section) => !section.hidden && section.getBoundingClientRect().height > 0).map((section) => section.dataset.cmd));
 
+// Types a command at the prompt and presses Enter.
+const run = async (page, input) => {
+  await page.fill('#prompt-input', input);
+  await page.press('#prompt-input', 'Enter');
+};
+
 // The terminal's prompt and what it runs.
 export default async function terminal({ base, open, site, desktop }) {
   const page = await open(desktop);
@@ -65,4 +71,16 @@ export default async function terminal({ base, open, site, desktop }) {
     const title = document.querySelector('#cmd-cat-jarvis-title').getBoundingClientRect();
     return title.top >= area.top - 1 && title.bottom <= area.bottom + 1;
   }), 'The linked answer is scrolled into view');
+
+  // Enter runs what was typed: its answer moves to the end of the transcript, and the field
+  // empties for the next command.
+  await page.goto(`${base}/`);
+  await run(page, 'stack');
+  await page.waitForFunction(() => document.querySelector('#terminal .transcript > .cmd:last-of-type')?.dataset.cmd === 'stack' && !document.querySelector('#cmd-stack').hidden, null, { timeout: 3000 })
+    .catch(() => assert.fail('Enter runs stack'));
+  assert.equal(await page.inputValue('#prompt-input'), '', 'The field empties after a command');
+  await run(page, 'sobre');
+  await page.waitForFunction(() => document.querySelector('#terminal .transcript > .cmd:last-of-type')?.dataset.cmd === 'whoami', null, { timeout: 3000 })
+    .catch(() => assert.fail('Enter runs sobre, moving whoami to the end'));
+  assert.deepEqual(await shown(page), ['fetch', 'links', 'stack', 'whoami'], 'Each command moves its answer to the end');
 }
