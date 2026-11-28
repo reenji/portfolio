@@ -105,4 +105,15 @@ export default async function terminal({ base, open, site, desktop }) {
     const section = document.querySelector('#cmd-stack');
     return { typing: section.classList.contains('is-typing'), shown: !section.hidden && getComputedStyle(section.querySelector('.stack-part')).visibility === 'visible' };
   }), { typing: false, shown: true }, 'With reduced motion the answer shows at once, untyped');
+
+  // The rest of the desk follows the terminal through events: terminal:state says when it types
+  // and when it is idle again (the status bar and the face read it).
+  await page.goto(`${base}/`);
+  await page.evaluate(() => {
+    window.states = [];
+    document.addEventListener('terminal:state', (event) => window.states.push(event.detail.state));
+  });
+  await run(page, 'stack');
+  await page.waitForFunction(() => window.states.at(-1) === 'idle', null, { timeout: 2000 }).catch(() => {});
+  assert.deepEqual(await page.evaluate(() => window.states), ['typing', 'idle'], 'A command makes the terminal type, then idle');
 }
