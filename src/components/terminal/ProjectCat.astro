@@ -14,14 +14,14 @@ const id = `cat-${slug}`;
 <section class="cmd" id={`cmd-${id}`} data-cmd={id} aria-labelledby={`cmd-${id}-title`}>
   <CmdLine id={id} input={`cat projetos/${slug}.md`} />
   <p class="cat-summary">{data.summary}</p>
-  <dl class="facts">
-    <div class="fact" data-key="year">
+  <dl class="cat-facts">
+    <div class="cat-fact" data-key="year">
       <dt>{labels.year}</dt>
       <dd>{data.year}</dd>
     </div>
     {
       data.status && (
-        <div class="fact" data-key="status">
+        <div class="cat-fact" data-key="status">
           <dt>{labels.status}</dt>
           <dd>{data.status}</dd>
         </div>
@@ -29,7 +29,7 @@ const id = `cat-${slug}`;
     }
     {
       data.stack.length > 0 && (
-        <div class="fact" data-key="stack">
+        <div class="cat-fact" data-key="stack">
           <dt>{labels.stack}</dt>
           <dd><span translate="no">{data.stack.join(", ")}</span></dd>
         </div>
@@ -37,7 +37,7 @@ const id = `cat-${slug}`;
     }
     {
       data.links.length > 0 && (
-        <div class="fact" data-key="links">
+        <div class="cat-fact" data-key="links">
           <dt>{labels.links}</dt>
           <dd>
             {data.links.map(({ label, href }) => <a class="link" href={href}>{label}</a>)}

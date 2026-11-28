@@ -17,11 +17,14 @@
 .whoami-intro, .whoami-about { max-width: 64ch; margin: 0 0 12px; }
 .cmd-comment { margin: 20px 0 4px; color: var(--muted); }
 
-/* fetch: keys in the muted colour on the left, values in ink, every value on one column. */
-.fetch { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 24px; margin: 0; }
-.fetch-row { display: contents; }
-.fetch dt { color: var(--muted); }
-.fetch dd { margin: 0; }
+/* fetch and the project facts in cat: keys in the muted colour on the left, values in ink, every
+   value on one column. */
+.fetch, .cat-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 24px; margin: 0; }
+.fetch-row, .cat-fact { display: contents; }
+:is(.fetch, .cat-facts) dt { color: var(--muted); }
+:is(.fetch, .cat-facts) dd { margin: 0; }
+.cat-facts dd { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.cat-summary { max-width: 64ch; margin: 0 0 12px; }
 
 /* ls projetos/: one row per project, the folder name in ink and dotted, the title after it, then
    the summary and the year muted. On a phone each project shows its cover above its row. */

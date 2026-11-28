@@ -93,10 +93,10 @@ export default function checkTerminal() {
       const field = (name) => head.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1].trim();
       const { summary, hasHistory } = frontMatter(folder, slug);
       assert.ok(text(cat).includes(summary), `${lang} cat ${slug} prints the summary`);
-      const fact = (key) => cat.match(new RegExp(`<div class="fact" data-key="${key}">\\s*<dt>[^<]+</dt>\\s*<dd>([\\s\\S]*?)</dd>`))?.[1];
+      const fact = (key) => cat.match(new RegExp(`<div class="cat-fact" data-key="${key}">\\s*<dt>[^<]+</dt>\\s*<dd>([\\s\\S]*?)</dd>`))?.[1];
       assert.equal(text(fact('year') ?? '').trim(), field('year'), `${lang} cat ${slug} gives the year`);
       for (const key of ['year', 'status', 'stack', 'links']) {
-        const label = cat.match(new RegExp(`<div class="fact" data-key="${key}">\\s*<dt>([^<]+)</dt>`))?.[1];
+        const label = cat.match(new RegExp(`<div class="cat-fact" data-key="${key}">\\s*<dt>([^<]+)</dt>`))?.[1];
         if (label) assert.equal(decodeHtml(label), site.locales[lang].terminal.cat[key], `${lang} cat labels ${key}`);
       }
       if (field('status')) assert.equal(text(fact('status') ?? '').trim(), field('status'), `${lang} cat ${slug} gives the status`);

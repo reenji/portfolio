@@ -10,6 +10,13 @@ export default async function answers({ base, open, desktop }) {
     const fetch = await page.evaluate(() => [...document.querySelectorAll('#cmd-fetch .fetch-row')].map((row) => ({ key: row.querySelector('dt').getBoundingClientRect().toJSON(), value: row.querySelector('dd').getBoundingClientRect().toJSON() })));
     assert.equal(new Set(fetch.map(({ value }) => Math.round(value.left))).size, 1, `fetch values line up at ${label} px`);
     assert.ok(fetch.every(({ key, value }) => value.left > key.left && Math.abs(value.top - key.top) < 2), `fetch keys and values share a row at ${label} px`);
+    // cat: the project facts line up the same way, one column of values per project.
+    const facts = await page.evaluate(() => [...document.querySelectorAll('section[data-cmd^="cat-"] .cat-facts')].map((list) => [...list.querySelectorAll('.cat-fact')].map((row) => {
+      const key = row.querySelector('dt').getBoundingClientRect();
+      const value = row.querySelector('dd').getBoundingClientRect();
+      return { left: Math.round(value.left), row: value.left > key.right && Math.abs(value.top - key.top) < 2 };
+    })));
+    assert.ok(facts.length > 0 && facts.every((rows) => new Set(rows.map(({ left }) => left)).size === 1 && rows.every(({ row }) => row)), `cat facts line up as keys and values at ${label} px`);
     // ls projetos/: the covers show only on phones, where there is no wheel to show them, and fit
     // the column there.
     const covers = await page.evaluate(() => [...document.querySelectorAll('#cmd-projetos .ls-cover')].map((image) => ({ shown: image.getBoundingClientRect().width > 0, right: image.getBoundingClientRect().right, column: image.closest('.ls').getBoundingClientRect().right })));
