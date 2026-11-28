@@ -131,4 +131,15 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     { id: 'cat-jarvis', path: '~/projetos/jarvis', position: { index: 2, total } },
     { id: 'fetch', path: '~', position: null },
   ], 'desk:shown names the answer, its path and its place on the wheel');
+
+  // Up and down walk back and forth through the commands typed, as in a shell.
+  await page.goto(`${base}/`);
+  await run(page, 'stack');
+  await run(page, 'whoami');
+  const walk = [];
+  for (const key of ['ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown']) {
+    await page.press('#prompt-input', key);
+    walk.push(await page.inputValue('#prompt-input'));
+  }
+  assert.deepEqual(walk, ['whoami', 'stack', 'stack', 'whoami', ''], 'Up and down walk the prompt history');
 }
