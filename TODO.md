@@ -2,6 +2,22 @@
 
 Um item só aparece como feito quando há evidência: um teste que rodou, com data, ou um commit no repositório.
 
+## Terminal, feat 1 (fundação, painel e terminal), verificado em 28/11/2026
+
+Plano: `docs/superpowers/plans/2026-11-27-terminal-01-fundacao-painel-e-terminal.md`.
+
+- [x] Tema escuro como padrão e tema claro salvo no navegador, aplicado antes da primeira pintura; botão na barra do topo e `:tema` no terminal. Testado em `scripts/browser/theme.mjs` e `terminal.mjs`.
+- [x] Geist Mono no corpo (15 px no computador, 14 px no celular), Geist Sans só no nome e nos títulos de projeto, escala `--t-1` a `--t-6` e a fonte mono pré-carregada (`type.mjs`, `smoke/fonts.mjs`).
+- [x] Barra do topo com nome, GitHub, idiomas e tema numa linha de 1440 a 320 px, com alvos de 44 px no toque (`topbar.mjs`). O menu antigo saiu.
+- [x] Área de trabalho em grade: uma tela a partir de 900 px, sem a coluna do rosto até 1199 px, uma coluna rolável abaixo de 900 px; o terminal rola por dentro e recebe foco (`desk.mjs`).
+- [x] Interpretador de comandos com apelidos, `:`, maiúsculas e espaços, e completar com Tab (`tests/unit/commands.test.mjs`); números do `fetch` e grupos do `stack` (`stats.test.mjs`, `stack.test.mjs`).
+- [x] Todas as respostas no HTML nos dois idiomas (`smoke/terminal.mjs`), com o layout conferido em 1440 e 390 px (`answers.mjs`). A transcrição substituiu o topo antigo, a faixa de tecnologias, a lista de trabalhos, "Sobre mim", as skills e o rodapé de contato.
+- [x] Prompt com cursor em bloco que para de piscar em 5 s, digitação de até 0,6 s (nenhuma com movimento reduzido), histórico, Tab, `clear`, `lang`, linhas de erro, links do `help`, atalho `:` e eventos `terminal:state`, `desk:shown` e `desk:run` (`terminal.mjs`).
+- [x] Impressão: a transcrição inteira, escura no papel branco, sem a barra do topo nem o prompt (`print.mjs`).
+- [x] `npm run check`, `build`, `test:smoke`, `test:browser`, `test:unit`, `test:locale` e `test:headers` passam no ambiente de desenvolvimento.
+- [ ] Revisões do fim da feat (branch e interface).
+- [ ] CI do GitHub nos commits da feat.
+
 ## Verificado em 27/11/2026
 
 - [x] O build gera a página inicial e as páginas dos três projetos em português e inglês, mais a 404, o sitemap e o robots.
@@ -10,7 +26,7 @@ Um item só aparece como feito quando há evidência: um teste que rodou, com da
 - [x] A íris é desenhada do `git log` no build e da cópia em `src/data/iris.json` quando não há histórico.
 - [x] Com movimento reduzido ou sem JavaScript, a página aparece inteira. Num celular de 390 px não há rolagem lateral; essa checagem foi corrigida para conseguir falhar.
 - [x] Um nome mais longo ("Maximiliano Vasconcelos") e um título com hífen ("OLHOS-DE-DEUS") cabem em 390, 320 e 1280 px e no cartão de compartilhamento. O teste no navegador monta uma cópia do site com eles.
-- [x] Imprimir ou salvar como PDF mostra a página inteira, com o contato em tinta escura.
+- [x] Imprimir ou salvar como PDF mostra a página inteira, com o contato em tinta escura. (O rodapé de contato saiu na feat 1 do terminal; veja acima.)
 - [x] Revisão de segurança e revisão do branch inteiro feitas. O que elas acharam de importante foi corrigido, cada correção com um teste que falhava antes.
 
 ## Depende de você
