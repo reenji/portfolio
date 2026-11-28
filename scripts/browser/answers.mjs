@@ -6,6 +6,8 @@ export default async function answers({ base, open, desktop }) {
   for (const [label, options] of widths) {
     const page = await open(options);
     await page.goto(`${base}/`);
+    // On the desk some answers wait for their command; measure them all.
+    await page.evaluate(() => document.querySelectorAll('#terminal .cmd[hidden]').forEach((section) => { section.hidden = false; }));
     // fetch: keys in one column, values in the next, every value starting at the same x.
     const fetch = await page.evaluate(() => [...document.querySelectorAll('#cmd-fetch .fetch-row')].map((row) => ({ key: row.querySelector('dt').getBoundingClientRect().toJSON(), value: row.querySelector('dd').getBoundingClientRect().toJSON() })));
     assert.equal(new Set(fetch.map(({ value }) => Math.round(value.left))).size, 1, `fetch values line up at ${label} px`);

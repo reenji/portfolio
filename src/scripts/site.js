@@ -4,6 +4,7 @@
 // (element.style), which the CSP allows; the markup itself carries no inline styles. The areas
 // of the new desk live in their own modules, imported here into one bundled script.
 
+import { setupTerminal } from './terminal.js';
 import { setupTheme } from './theme.js';
 
 const root = document.documentElement;
@@ -148,6 +149,7 @@ function setupReveal() {
 
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
+setupTerminal();
 setupLanguage();
 setupNotFound();
 splitTitles();
