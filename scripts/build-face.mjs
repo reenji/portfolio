@@ -5,6 +5,7 @@
 //
 // buildFace({ input, json, svg, crop, eye, step, threshold }) → Promise<{ points: number }>
 import { existsSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { facePoints } from '../src/lib/face-points.js';
 
@@ -23,7 +24,7 @@ const stillSvg = (width, height, points, step) => {
 };
 
 export async function buildFace({ input, json, svg, crop, eye, step, threshold }) {
-  if (!existsSync(input)) throw new Error(`The photo is missing: ${input}. It is not in the repository's history for the site; see assets-src/README.md.`);
+  if (!existsSync(input)) throw new Error(`The photo is missing: ${input}. See assets-src/README.md for where it goes.`);
   const image = sharp(input);
   const { width, height } = await image.metadata();
   const box = {
@@ -37,4 +38,21 @@ export async function buildFace({ input, json, svg, crop, eye, step, threshold }
   writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, eye: eye ? inCrop(eye, crop) : null, points })}\n`);
   writeFileSync(svg, stillSvg(info.width, info.height, points, step));
   return { points: points.length };
+}
+
+// npm run rosto: the owner's photo in, the points and the still face out. The crop and the eye are
+// fractions of the photo, set by looking at it: the head above the mouth, without the hand.
+export const DEFAULTS = {
+  input: 'assets-src/rosto/foto.webp',
+  json: 'src/data/rosto.json',
+  svg: 'public/rosto.svg',
+  crop: { left: 0.42, top: 0.02, width: 0.4, height: 0.29 },
+  eye: { x: 0.585, y: 0.248, r: 0.03 },
+  step: 8,
+  threshold: 40,
+};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { points } = await buildFace(DEFAULTS);
+  console.log(`${DEFAULTS.json} and ${DEFAULTS.svg}: ${points} points.`);
 }
