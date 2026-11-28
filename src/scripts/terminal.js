@@ -236,6 +236,11 @@ export function setupTerminal() {
   // Crossing 900 px starts over in the other layout's starting state.
   matchMedia(DESK).addEventListener('change', reset);
   // A link to an answer, shared or from a project page, shows it.
-  const linked = byId.get(decodeURIComponent(location.hash).replace(/^#cmd-/, ''));
+  // A malformed escape in the hash is ignored, not thrown: the rest of the page script must run.
+  let hash = location.hash;
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {}
+  const linked = byId.get(hash.replace(/^#cmd-/, ''));
   if (linked) show(linked);
 }
