@@ -311,4 +311,12 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.deepEqual(await parts(), ['tools'], 'stack --tools shows only the tool groups');
   await run(page, 'stack');
   assert.deepEqual(await parts(), ['languages', 'tools'], 'stack shows both parts');
+
+  // A link with a broken escape is ignored, and the rest of the page script still runs.
+  const broken = await open(desktop);
+  const errors = [];
+  broken.on('pageerror', (error) => errors.push(error.message));
+  await broken.goto(`${base}/#cmd-%E0`);
+  await broken.waitForFunction(() => document.documentElement.classList.contains('is-ready'), null, { timeout: 3000 }).catch(() => {});
+  assert.deepEqual([errors, await broken.evaluate(() => document.documentElement.classList.contains('is-ready'))], [[], true], 'A malformed link breaks nothing');
 }
