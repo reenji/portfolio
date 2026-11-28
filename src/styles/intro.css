@@ -36,3 +36,4 @@
 /* The commit iris opens out of the eye: from a point to its full size, strokes radiating. */
 .intro-iris { width: min(80vw, 720px); height: auto; overflow: visible; opacity: 0; transform: scale(.2); transition: transform .8s cubic-bezier(.2, .7, .1, 1), opacity .4s ease; }
 .intro-iris.is-open { opacity: 1; transform: none; }
+.intro-iris.is-settling { transition: transform .5s cubic-bezier(.6, 0, .2, 1); }

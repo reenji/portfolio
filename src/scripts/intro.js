@@ -88,7 +88,21 @@ export function setupIntro() {
       stage.append(iris);
       requestAnimationFrame(() => iris.classList.add('is-open'));
     },
-    desk: () => intro.classList.add('is-leaving'),
+    // The desk appears: the opening fades out while its iris moves onto the panel's, so the
+    // iris seems to settle in its place.
+    desk: () => {
+      const iris = stage.querySelector('.intro-iris');
+      const target = document.querySelector('.panel [data-iris]')?.getBoundingClientRect();
+      if (iris && target?.width) {
+        const box = iris.getBoundingClientRect();
+        const scale = target.width / box.width;
+        const dx = target.left + target.width / 2 - (box.left + box.width / 2);
+        const dy = target.top + target.height / 2 - (box.top + box.height / 2);
+        iris.classList.add('is-settling');
+        iris.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      }
+      intro.classList.add('is-leaving');
+    },
   };
 
   const end = () => {
