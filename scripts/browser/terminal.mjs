@@ -272,4 +272,20 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.deepEqual(await state(), { ring: 'none', cursor: 'hidden' }, 'An unfocused prompt draws no cursor');
   await page.focus('#prompt-input');
   assert.deepEqual(await state(), { ring: 'rgb(133, 133, 133)', cursor: 'visible' }, 'A focused prompt has a visible ring and the cursor');
+
+  // On the desk the prompt is always in sight inside the terminal area: on load, and after a long
+  // answer has scrolled the transcript.
+  for (const [label, options] of [['1440', desktop], ['1024', { viewport: { width: 1024, height: 768 } }]]) {
+    const target = await open(options);
+    await target.goto(`${base}/`);
+    const inSight = () => target.evaluate(() => {
+      const area = document.querySelector('#terminal').getBoundingClientRect();
+      const prompt = document.querySelector('[data-prompt]').getBoundingClientRect();
+      return prompt.top >= area.top && prompt.bottom <= area.bottom + 1;
+    });
+    assert.ok(await inSight(), `The prompt is in sight on load at ${label} px`);
+    await run(target, `cat ${slugs[0]}`);
+    await target.waitForTimeout(800);
+    assert.ok(await inSight(), `The prompt stays in sight after a long answer at ${label} px`);
+  }
 }
