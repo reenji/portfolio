@@ -24,3 +24,11 @@
 /* ---------- the desk: a grid of named areas on the home ---------- */
 .desk { display: grid; grid-template-areas: "topbar" "wheel" "panel" "terminal" "face" "status" "hud"; }
 .terminal { grid-area: terminal; min-width: 0; }
+
+/* From 1200 px: one screen. The wheel on the left, the panel over the terminal, the face on the
+   right, the status bar and the drawn keyboard and mouse below. The top bar is fixed over its
+   row; the terminal scrolls inside its area. */
+@media (min-width: 1200px) {
+  .desk { grid-template-areas: "topbar topbar topbar" "wheel panel face" "wheel terminal face" "status status status" "hud hud hud"; grid-template-columns: 220px minmax(0, 1fr) 320px; grid-template-rows: 48px auto minmax(0, 1fr) auto auto; height: 100svh; }
+  .desk .terminal { overflow-y: auto; overscroll-behavior: contain; }
+}
