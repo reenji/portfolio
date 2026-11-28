@@ -42,3 +42,11 @@
   .ls { gap: 24px; }
   .ls-cover { display: block; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 8px; object-fit: cover; border: 1px solid var(--line); }
 }
+
+/* stack: each part under its comment, the groups in as many columns as fit, titles in ink and the
+   items muted, one per line. */
+.stack-part + .stack-part { margin-top: 8px; }
+.stack-part[data-part="tools"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
+.stack-part[data-part="tools"] > .cmd-comment { grid-column: 1 / -1; margin-bottom: -8px; }
+.stack-group h3 { margin: 0 0 4px; font: 500 var(--t-2)/1.6 var(--mono); }
+.stack-group ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }

@@ -17,6 +17,11 @@ export default async function answers({ base, open, desktop }) {
       return { left: Math.round(value.left), row: value.left > key.right && Math.abs(value.top - key.top) < 2 };
     })));
     assert.ok(facts.length > 0 && facts.every((rows) => new Set(rows.map(({ left }) => left)).size === 1 && rows.every(({ row }) => row)), `cat facts line up as keys and values at ${label} px`);
+    // stack: the tool groups side by side in columns on the desk, and never wider than the column.
+    const groups = await page.evaluate(() => [...document.querySelectorAll('#cmd-stack [data-part="tools"] .stack-group')].map((group) => group.getBoundingClientRect().toJSON()));
+    const columns = new Set(groups.map(({ left }) => Math.round(left))).size;
+    if (label === '1440') assert.ok(columns >= 3, `stack shows its groups in columns at ${label} px (${columns})`);
+    assert.ok(groups.every(({ right }) => right <= (label === '1440' ? 1440 : 390)), `stack groups fit the screen at ${label} px`);
     // ls projetos/: the covers show only on phones, where there is no wheel to show them, and fit
     // the column there.
     const covers = await page.evaluate(() => [...document.querySelectorAll('#cmd-projetos .ls-cover')].map((image) => ({ shown: image.getBoundingClientRect().width > 0, right: image.getBoundingClientRect().right, column: image.closest('.ls').getBoundingClientRect().right })));
