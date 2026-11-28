@@ -62,10 +62,10 @@ export const COMMANDS = [
   },
 ];
 
-// Reads one command. The first word picks the command; the rest is its argument. A colon in front,
-// as in an editor (":tema claro"), is ignored.
+// Reads one command. The first word picks the command; the rest is its argument. Capitals and extra
+// spaces do not matter, and a colon in front, as in an editor (":tema claro"), is ignored.
 export function parseCommand(input, slugs) {
-  const [word, ...rest] = input.replace(/^:/, '').split(' ');
+  const [word, ...rest] = input.trim().toLowerCase().replace(/^:/, '').split(/\s+/);
   const text = rest.join(' ');
   const command = COMMANDS.find(({ words }) => words.includes(word));
   if (!command) return { error: 'unknown', word };
