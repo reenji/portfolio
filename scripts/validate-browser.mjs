@@ -12,6 +12,7 @@ import print from './browser/print.mjs';
 import project from './browser/project.mjs';
 import still from './browser/still.mjs';
 import stress from './browser/stress.mjs';
+import terminal from './browser/terminal.mjs';
 import theme from './browser/theme.mjs';
 import topbar from './browser/topbar.mjs';
 import type from './browser/type.mjs';
@@ -31,6 +32,7 @@ try {
   await topbar(ctx);
   await desk(ctx);
   await answers(ctx);
+  await terminal(ctx);
   await language(ctx);
   await opening(ctx);
   await project(ctx);
