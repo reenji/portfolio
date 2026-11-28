@@ -99,3 +99,11 @@ test('a prefix completes to the command words it starts, in both languages', () 
   assert.deepEqual(complete('TE', slugs), ['tema']);
   assert.deepEqual(complete('xyz', slugs), []);
 });
+
+test('after cat, a prefix completes to the project slugs and files it starts', () => {
+  assert.deepEqual(complete('cat j', slugs), ['cat jarvis']);
+  assert.deepEqual(complete('cat ', slugs), ['cat argus', 'cat jarvis', 'cat rokid']);
+  assert.deepEqual(complete('Cat  R', slugs), ['cat rokid']);
+  assert.deepEqual(complete('cat projetos/a', slugs), ['cat projetos/argus.md']);
+  assert.deepEqual(complete('cat x', slugs), []);
+});
