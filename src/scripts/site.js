@@ -5,6 +5,7 @@
 // of the new desk live in their own modules, imported here into one bundled script.
 
 import { setupFace } from './face.js';
+import { setupIntro } from './intro.js';
 import { setupTerminal } from './terminal.js';
 import { setupTheme } from './theme.js';
 
@@ -152,6 +153,7 @@ function setupReveal() {
 setupTheme();
 setupTerminal();
 setupFace();
+setupIntro();
 setupLanguage();
 setupNotFound();
 splitTitles();
