@@ -38,7 +38,7 @@ export function setupFace() {
     context.textBaseline = 'middle';
     context.fillStyle = '#fafaf8';
     face.points.forEach(([x, y, b], index) => {
-      context.globalAlpha = 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
+      context.globalAlpha = still ? 1 : 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
       context.fillText(RAMP[b], x * width, y * height);
     });
     context.globalAlpha = 1;
@@ -49,7 +49,9 @@ export function setupFace() {
   let last = 0;
   let onScreen = true;
   let running = 0;
-  const seen = () => onScreen && document.visibilityState !== 'hidden';
+  // With reduced motion it is drawn once and stays still.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = () => !still && onScreen && document.visibilityState !== 'hidden';
   const frame = (time) => {
     running = 0;
     if (!seen()) return;
