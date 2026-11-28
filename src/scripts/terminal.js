@@ -43,9 +43,10 @@ export function setupTerminal() {
 
   // Shows an answer at the end of the transcript, its command line in view, and tells the rest of
   // the desk (desk:shown) which one it is, its path and its place on the wheel.
+  // On a phone the session is the page: the answer stays in its place and the page scrolls to it.
   const show = (section) => {
     section.hidden = false;
-    transcript.append(section);
+    if (matchMedia(DESK).matches) transcript.append(section);
     section.scrollIntoView({ block: 'start' });
     const id = section.dataset.cmd;
     const index = wheel.indexOf(id);
@@ -214,6 +215,8 @@ export function setupTerminal() {
   });
 
   reset();
+  // Crossing 900 px starts over in the other layout's starting state.
+  matchMedia(DESK).addEventListener('change', reset);
   // A link to an answer, shared or from a project page, shows it.
   const linked = byId.get(decodeURIComponent(location.hash).replace(/^#cmd-/, ''));
   if (linked) show(linked);

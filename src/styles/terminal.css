@@ -95,3 +95,9 @@ html:not(.js) .prompt { display: none; }
 .cmd-error { margin: 0; color: var(--muted); }
 .cmd-error a { color: var(--ink); text-decoration: underline dotted var(--trace); text-underline-offset: 4px; }
 .cmd-error code { font: inherit; }
+
+/* An answer scrolled to lands clear of the top bar (fixed, 56 px on a phone). */
+.cmd, .cmd-echo { scroll-margin-top: 72px; }
+@media (min-width: 900px) {
+  .cmd, .cmd-echo { scroll-margin-top: 16px; }
+}
