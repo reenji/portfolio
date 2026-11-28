@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { attribute, decodeHtml, locales, page, read, site, slugs, text } from './helpers.mjs';
+import { attribute, decodeHtml, frontMatter, locales, page, read, site, slugs, text } from './helpers.mjs';
 
 // One command's output on the home: section.cmd#cmd-<id>, up to its closing tag.
 export function command(html, id) {
@@ -66,6 +66,16 @@ export default function checkTerminal() {
     for (const key of ['commits', 'changes', 'first', 'last', 'projects', 'releases']) {
       const label = fetch.match(new RegExp(`<div class="fetch-row" data-key="${key}">\\s*<dt>([^<]+)</dt>`))?.[1];
       assert.equal(decodeHtml(label ?? ''), site.locales[lang].fetch[key], `${lang} fetch labels ${key}`);
+    }
+  }
+
+  // ls projetos/: every project, by its title, linking to its page in the same language.
+  for (const { lang, prefix, folder } of locales) {
+    const listing = command(page(lang, '/').html, 'projetos');
+    for (const slug of slugs) {
+      const link = listing.match(new RegExp(`<a\\b[^>]*href="${prefix}/projetos/${slug}/"[^>]*>([\\s\\S]*?)</a>`))?.[1];
+      assert.ok(link, `${lang} project listing links to ${slug}`);
+      assert.ok(text(link).includes(frontMatter(folder, slug).title), `${lang} project listing names ${slug} by its title`);
     }
   }
 }
