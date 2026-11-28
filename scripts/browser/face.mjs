@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+
+// What the face canvas holds: how many pixels are drawn, and a fingerprint of the picture.
+export const picture = (page) => page.evaluate(() => {
+  const canvas = document.querySelector('[data-face-canvas]');
+  const { width, height } = canvas;
+  if (!width || !height) return { inked: 0, print: '' };
+  const data = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+  let inked = 0;
+  let print = 0;
+  for (let index = 3; index < data.length; index += 4) {
+    if (data[index] > 0) inked += 1;
+    print = (print * 31 + data[index]) % 1000000007;
+  }
+  return { inked, print: `${width}x${height}:${print}` };
+});
+
+// The face drawn in characters on its canvas, by the page script.
+export default async function face({ base, open, desktop }) {
+  const page = await open(desktop);
+  await page.goto(`${base}/`);
+  await page.waitForFunction(() => document.querySelector('.face')?.classList.contains('is-drawn'), null, { timeout: 3000 }).catch(() => {});
+  assert.ok((await picture(page)).inked > 1000, 'The canvas draws the face after load');
+}
