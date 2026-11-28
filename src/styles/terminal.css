@@ -84,3 +84,8 @@ html:not(.js) .prompt { display: none; }
   .prompt-cursor { animation: cursor-blink 1s steps(1, end) 5; }
 }
 @keyframes cursor-blink { 50% { opacity: 0; } }
+
+/* A command being typed: its line drawn up to --typed characters (the script counts them up), and
+   the answer held back until the line is done. */
+.is-typing .cmd-input { display: inline-block; max-width: calc(var(--typed, 0) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.is-typing > :not(.cmd-line) { visibility: hidden; }

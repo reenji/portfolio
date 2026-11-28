@@ -6,6 +6,9 @@ import { parseCommand } from '../lib/commands.js';
 // elsewhere on the desk.
 
 const DESK = '(min-width: 900px)';
+// The command line types itself in at this pace, and never takes longer than TYPE_MAX.
+const TYPE_STEP = 35;
+const TYPE_MAX = 600;
 // The answers the desk starts with, in this order.
 const START = ['whoami', 'fetch', 'links'];
 
@@ -34,6 +37,29 @@ export function setupTerminal() {
     section.scrollIntoView({ block: 'start' });
   };
 
+  // Types the command line in before the answer shows. The whole text is in the page all along;
+  // only how much of it is drawn grows (--typed, in characters, read by terminal.css).
+  const typing = new WeakMap();
+  const type = (section) => {
+    const line = section.querySelector('.cmd-input');
+    const length = line.textContent.length;
+    const duration = Math.min(TYPE_MAX, length * TYPE_STEP);
+    cancelAnimationFrame(typing.get(section));
+    section.classList.add('is-typing');
+    const start = performance.now();
+    const frame = (now) => {
+      const typed = Math.min(length, Math.ceil(((now - start) / duration) * length));
+      line.style.setProperty('--typed', String(typed));
+      if (typed < length) {
+        typing.set(section, requestAnimationFrame(frame));
+        return;
+      }
+      section.classList.remove('is-typing');
+      line.style.removeProperty('--typed');
+    };
+    typing.set(section, requestAnimationFrame(frame));
+  };
+
   // The answer each command shows: its section, or none for the commands that act instead.
   const answerFor = ({ id, arg }) => byId.get(id === 'cat' ? `cat-${arg}` : id);
 
@@ -41,7 +67,9 @@ export function setupTerminal() {
   const run = (text) => {
     const command = parseCommand(text, slugs);
     const section = 'id' in command ? answerFor(command) : null;
-    if (section) show(section);
+    if (!section) return;
+    show(section);
+    type(section);
   };
 
   form?.addEventListener('submit', (event) => {
