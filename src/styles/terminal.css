@@ -78,3 +78,9 @@ html:not(.js) .prompt { display: none; }
 .prompt-cursor { position: absolute; top: .15em; left: 0; width: 1ch; height: 1.2em; background: var(--ink); translate: calc(var(--col, 0) * 1ch) 0; pointer-events: none; }
 /* Focus shows on the line itself, since the field has no box. */
 .prompt:focus-within { outline: 1px solid var(--line); outline-offset: 4px; }
+
+/* The cursor blinks five times, then stays lit: a blink that never stops distracts. */
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-cursor { animation: cursor-blink 1s steps(1, end) 5; }
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
