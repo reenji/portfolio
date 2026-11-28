@@ -39,4 +39,16 @@ export default async function desk({ base, open, desktop }) {
   assert.equal(column.areas, areas(['topbar', 'face', 'panel', 'terminal', 'status']), 'The desk is one column at 390 px');
   assert.ok(column.height > column.view.height, 'The desk scrolls with the page at 390 px');
   assert.equal(await phone.evaluate(() => getComputedStyle(document.querySelector('#terminal')).overflowY), 'visible', 'The terminal does not scroll inside at 390 px');
+
+  // At 1440 px the terminal scrolls inside its area, and the keyboard can reach and scroll it.
+  await wide.goto(`${base}/`);
+  const region = await wide.evaluate(() => {
+    const terminal = document.querySelector('#terminal');
+    return { role: terminal.getAttribute('role'), tabindex: terminal.getAttribute('tabindex'), labelledby: terminal.getAttribute('aria-labelledby'), title: document.getElementById(terminal.getAttribute('aria-labelledby'))?.id ?? null, overflow: terminal.scrollHeight > terminal.clientHeight };
+  });
+  assert.deepEqual(region, { role: 'region', tabindex: '0', labelledby: 'terminal-title', title: 'terminal-title', overflow: true }, 'The terminal is a labelled, focusable region that scrolls inside');
+  await wide.focus('#terminal');
+  await wide.keyboard.press('PageDown');
+  await wide.waitForFunction(() => document.querySelector('#terminal').scrollTop > 0, null, { timeout: 2000 }).catch(() => assert.fail('PageDown scrolls the focused terminal'));
+  assert.equal(await wide.evaluate(() => scrollY), 0, 'The page itself does not scroll at 1440 px');
 }
