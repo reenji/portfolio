@@ -1,5 +1,6 @@
 ---
 import Iris from "../../components/Iris.astro";
+import Face from "../../components/desk/Face.astro";
 import Fetch from "../../components/terminal/Fetch.astro";
 import Help from "../../components/terminal/Help.astro";
 import Links from "../../components/terminal/Links.astro";
@@ -28,6 +29,9 @@ const projects = await projectsFor(lang);
     <h2 class="sr-only" id="panel-title">{ui.desk.panel}</h2>
     <Iris lang={lang} />
   </section>
+
+  <!-- The face, in its own column on the wide desk. -->
+  <Face />
 
   <!-- The terminal area: the transcript of the answers, in the order a visitor would type them. -->
   <!-- A scroll region from 900 px, so it takes keyboard focus (tabindex) and has a name. -->

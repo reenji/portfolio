@@ -1,0 +1,21 @@
+---
+import face from "../../data/rosto.json";
+import { person } from "../../i18n/copy";
+
+// The face area: the owner's face drawn in points (src/data/rosto.json, from npm run rosto). The
+// page script draws it on the canvas; until then, and without the script, the still face shows.
+// The eye frame sits over the eye in the face's own coordinates, so it scales with it.
+const { w, h, eye } = face;
+---
+
+<figure class="face" data-region="face">
+  <div class="face-stage">
+    <img class="face-still" src="/rosto.svg" alt={person.name} width={w} height={h} decoding="async" />
+    <canvas data-face-canvas aria-hidden="true"></canvas>
+    <div class="face-hud" aria-hidden="true">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet">
+        {eye && <rect class="face-eye" x={(eye.x - eye.r) * w} y={eye.y * h - eye.r * w} width={eye.r * 2 * w} height={eye.r * 2 * w} fill="none" />}
+      </svg>
+    </div>
+  </div>
+</figure>
