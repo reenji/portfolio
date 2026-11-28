@@ -64,3 +64,13 @@ test('the theme command asks for a theme and reports one it does not have', () =
   assert.deepEqual(parse(':theme'), { error: 'missing-arg', word: 'theme' });
   assert.deepEqual(parse('tema azul'), { error: 'bad-arg', word: 'azul' });
 });
+
+test('lang switches to English or Portuguese, named by the site locale', () => {
+  assert.deepEqual(parse('lang en'), { id: 'lang', arg: 'en' });
+  assert.deepEqual(parse('lang pt'), { id: 'lang', arg: 'pt-BR' });
+});
+
+test('lang reports any other language, and asks for one when none is given', () => {
+  assert.deepEqual(parse('lang fr'), { error: 'bad-arg', word: 'fr' });
+  assert.deepEqual(parse('lang'), { error: 'missing-arg', word: 'lang' });
+});
