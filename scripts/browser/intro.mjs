@@ -38,4 +38,15 @@ export default async function intro({ base, open, desktop }) {
   await touch.waitForTimeout(400);
   await touch.touchscreen.tap(200, 400);
   assert.equal(await touch.evaluate(() => document.querySelector('[data-intro]').hidden), true, 'A tap skips the opening');
+
+  // A skip button shows during the opening, takes the keyboard's focus and ends it.
+  const keyboard = await open(desktop, { intro: true });
+  await keyboard.goto(`${base}/`);
+  await keyboard.waitForTimeout(300);
+  const button = keyboard.locator('button[data-intro-skip]');
+  assert.ok(await button.isVisible(), 'The opening has a visible skip button');
+  await button.focus();
+  assert.equal(await keyboard.evaluate(() => document.activeElement?.matches('[data-intro-skip]')), true, 'The skip button takes the focus');
+  await keyboard.keyboard.press('Enter');
+  assert.deepEqual(await keyboard.evaluate(() => [document.querySelector('[data-intro]').hidden, document.querySelector('[data-intro-skip]').hidden]), [true, true], 'The skip button ends the opening and goes with it');
 }
