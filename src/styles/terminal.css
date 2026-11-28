@@ -89,3 +89,9 @@ html:not(.js) .prompt { display: none; }
    the answer held back until the line is done. */
 .is-typing .cmd-input { display: inline-block; max-width: calc(var(--typed, 0) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; }
 .is-typing > :not(.cmd-line) { visibility: hidden; }
+
+/* A command that did not run: its line, then the error, muted, with help as a dotted link. */
+.cmd-echo { margin: 0 0 32px; }
+.cmd-error { margin: 0; color: var(--muted); }
+.cmd-error a { color: var(--ink); text-decoration: underline dotted var(--trace); text-underline-offset: 4px; }
+.cmd-error code { font: inherit; }

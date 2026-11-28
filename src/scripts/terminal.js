@@ -11,6 +11,13 @@ const REDUCE = '(prefers-reduced-motion: reduce)';
 // The command line types itself in at this pace, and never takes longer than TYPE_MAX.
 const TYPE_STEP = 35;
 const TYPE_MAX = 600;
+// The error lines, until the page gives them in its language (data-error-* on the prompt). {word}
+// is what was typed wrong; {help} becomes a link that runs help.
+const ERRORS = {
+  unknown: 'command not found: {word}. Type {help} to see the commands.',
+  'missing-arg': '{word}: missing argument. Type {help} to see how to use it.',
+  'bad-arg': 'invalid argument: {word}. Type {help} to see the options.',
+};
 // The answers the desk starts with, in this order.
 const START = ['whoami', 'fetch', 'links'];
 
@@ -82,9 +89,49 @@ export function setupTerminal() {
   // The answer each command shows: its section, or none for the commands that act instead.
   const answerFor = ({ id, arg }) => byId.get(id === 'cat' ? `cat-${arg}` : id);
 
+  // Prints a command that did not run: its line, as typed, and an error under it with help one
+  // click away. Built from text nodes: what was typed is never read as HTML.
+  const prompt = transcript.querySelector('.cmd-prompt')?.textContent ?? '';
+  const templates = { unknown: form?.dataset.errorUnknown, 'missing-arg': form?.dataset.errorMissing, 'bad-arg': form?.dataset.errorBad };
+  const printError = (text, { error, word }) => {
+    const block = document.createElement('div');
+    block.className = 'cmd-echo';
+    const line = document.createElement('p');
+    line.className = 'cmd-line';
+    const promptText = document.createElement('span');
+    promptText.className = 'cmd-prompt';
+    promptText.textContent = prompt;
+    const typed = document.createElement('code');
+    typed.className = 'cmd-input';
+    typed.textContent = text.trim();
+    line.append(promptText, ' ', typed);
+    const message = document.createElement('p');
+    message.className = 'cmd-error';
+    message.setAttribute('role', 'status');
+    const template = templates[error] || ERRORS[error];
+    template.split(/(\{word\}|\{help\})/).forEach((part) => {
+      if (part === '{word}') message.append(word);
+      else if (part === '{help}') {
+        const help = document.createElement('a');
+        help.href = '#cmd-help';
+        help.dataset.run = 'help';
+        const code = document.createElement('code');
+        code.textContent = 'help';
+        help.append(code);
+        message.append(help);
+      } else if (part) message.append(part);
+    });
+    block.append(line, message);
+    transcript.append(block);
+    block.scrollIntoView({ block: 'end' });
+  };
+
   // The commands that act instead of showing an answer.
   const actions = {
-    clear: () => sections.forEach((section) => { section.hidden = true; }),
+    clear: () => {
+      sections.forEach((section) => { section.hidden = true; });
+      transcript.querySelectorAll('.cmd-echo').forEach((block) => block.remove());
+    },
     tema: (theme) => setTheme(theme),
     // The same link as the top bar's language choice, so the choice is remembered the same way.
     lang: (locale) => document.querySelector(`[data-topbar] [data-lang="${locale}"]`)?.click(),
@@ -97,7 +144,11 @@ export function setupTerminal() {
       actions[command.id](command.arg);
       return;
     }
-    const section = 'id' in command ? answerFor(command) : null;
+    if ('error' in command) {
+      printError(text, command);
+      return;
+    }
+    const section = answerFor(command);
     if (!section) return;
     show(section);
     if (matchMedia(REDUCE).matches) announce('idle');
