@@ -125,16 +125,26 @@ export function setupIntro() {
   };
   const skips = [['keydown', skipOnKey], ['pointerdown', () => end()], ['wheel', () => end()], ['touchstart', () => end()]];
 
+  // While it plays, everything behind it is inert: the keyboard reaches only the skip button.
+  // The overlay and the button move to the end of the body, outside what turns inert.
+  const behind = () => [...document.body.children].filter((element) => element !== intro && element !== skip && element.tagName !== 'SCRIPT');
+
   const end = () => {
+    const playing = !intro.hidden;
     timers.forEach(clearTimeout);
+    behind().forEach((element) => { element.inert = false; });
     skips.forEach(([type, listener]) => removeEventListener(type, listener, true));
     stage.replaceChildren();
     if (skip) skip.hidden = true;
     intro.hidden = true;
     intro.classList.remove('is-leaving');
     delete intro.dataset.step;
+    // The focus goes to the terminal, where the visitor carries on.
+    if (playing) document.querySelector('#terminal')?.focus({ preventScroll: true });
   };
 
+  document.body.append(intro, ...(skip ? [skip] : []));
+  behind().forEach((element) => { element.inert = true; });
   intro.hidden = false;
   if (skip) {
     skip.hidden = false;
