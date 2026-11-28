@@ -30,6 +30,15 @@ const ink = (page) => page.evaluate(() => {
   return count ? sum / count / 3 : null;
 });
 
+// The dashed line from the eye to the cursor: its ends, and the eye frame's centre.
+const line = (page) => page.evaluate(() => {
+  const element = document.querySelector('svg.face-line line');
+  const eye = document.querySelector('.face-eye').getBoundingClientRect();
+  if (!element || getComputedStyle(element.ownerSVGElement).display === 'none') return null;
+  const at = (name) => Number(element.getAttribute(name));
+  return { from: [at('x1'), at('y1')], to: [at('x2'), at('y2')], eye: [eye.left + eye.width / 2, eye.top + eye.height / 2], dashed: getComputedStyle(element).strokeDasharray !== 'none' };
+});
+
 // Whether the still face shows, and the page's script errors.
 const fallback = async (open, desktop, url, init) => {
   const page = await open(desktop);
@@ -182,4 +191,12 @@ export default async function face({ base, open, desktop }) {
   await page.mouse.move(1080, 90);
   await page.waitForTimeout(100);
   assert.deepEqual(await readouts(), { x: '0.75', y: '0.10' }, 'The readouts follow the cursor');
+
+  // On the desk a dashed line runs from the eye to the cursor.
+  await page.goto(`${base}/`);
+  await page.mouse.move(400, 600);
+  await page.waitForTimeout(100);
+  const drawn = await line(page);
+  assert.ok(drawn, 'A line runs from the eye to the cursor');
+  assert.ok(drawn.dashed && Math.hypot(drawn.to[0] - 400, drawn.to[1] - 600) < 2 && Math.hypot(drawn.from[0] - drawn.eye[0], drawn.from[1] - drawn.eye[1]) < 2, 'The dashed line joins the eye and the cursor');
 }
