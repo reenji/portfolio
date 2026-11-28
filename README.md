@@ -85,6 +85,14 @@ Maiúsculas e espaços extras não importam. Um comando desconhecido, ou um argu
 
 O interpretador fica em [`src/lib/commands.js`](./src/lib/commands.js) e não sabe nada da página. Quem mostra as respostas é [`src/scripts/terminal.js`](./src/scripts/terminal.js), que também avisa o resto da área de trabalho pelos eventos `terminal:state` (digitando ou parado) e `desk:shown` (a resposta na tela, o caminho e a posição na roda), e roda comandos que chegam por `desk:run`.
 
+## O rosto e a abertura
+
+O rosto da coluna da direita é desenhado com pontos tirados de uma foto do dono do portfólio. A foto fica em `assets-src/rosto/foto.webp` e nunca vai para o site: só o `npm run rosto` a lê, com o `sharp`, e grava os pontos em [`src/data/rosto.json`](./src/data/rosto.json) e o rosto parado em [`public/rosto.svg`](./public/rosto.svg). O recorte, a posição do olho e os limites de brilho ficam em `DEFAULTS`, em [`scripts/build-face.mjs`](./scripts/build-face.mjs); veja [`assets-src/README.md`](./assets-src/README.md).
+
+Na página, [`src/scripts/face.js`](./src/scripts/face.js) desenha cada ponto como um caractere, mais denso onde o ponto é mais claro, na cor do texto do tema. O rosto "respira" devagar, para fora da tela ou numa aba escondida, e fica parado com movimento reduzido. Sobre o olho há uma moldura que pisca quando o cursor entra nela, leituras da posição do cursor e, com mouse, uma linha tracejada do olho até o cursor. O evento `face:state` (`tracking`, `blinking` ou `still`) avisa o resto da área de trabalho. Sem JavaScript, ou se o canvas falhar, aparece o `rosto.svg`.
+
+Na primeira visita da sessão roda a abertura (até 4 s): um editor com o `src/lib/iris.js` deste repositório, o comando `:!node iris.js`, os pontos do rosto chegando, um zoom no olho, o olho virando a íris de commits e a área de trabalho. Os passos e os tempos estão em [`src/lib/intro.js`](./src/lib/intro.js). Qualquer tecla, clique, toque ou rolagem pula a abertura, e há um botão "Pular a abertura". Ela não roda com movimento reduzido, sem JavaScript, nem quando se chega por um link para uma resposta do terminal (`/#cmd-…`). A sessão é lembrada em `sessionStorage['intro-vista']`.
+
 ## Idiomas
 
 Cada página é gerada nos dois idiomas, já com `lang`, título, Open Graph, canonical e `hreflang`. As rotas por idioma ficam em [`src/i18n/paths.ts`](./src/i18n/paths.ts).
