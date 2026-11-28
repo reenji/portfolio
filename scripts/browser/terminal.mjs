@@ -116,4 +116,19 @@ export default async function terminal({ base, open, site, desktop }) {
   await run(page, 'stack');
   await page.waitForFunction(() => window.states.at(-1) === 'idle', null, { timeout: 2000 }).catch(() => {});
   assert.deepEqual(await page.evaluate(() => window.states), ['typing', 'idle'], 'A command makes the terminal type, then idle');
+
+  // desk:shown says which answer is on screen: its id, a path like a shell's working directory,
+  // and, for the answers the wheel holds, its place among them (the status bar shows [2/6]).
+  await page.goto(`${base}/`);
+  await page.evaluate(() => {
+    window.shownEvents = [];
+    document.addEventListener('desk:shown', (event) => window.shownEvents.push(event.detail));
+  });
+  await run(page, 'cat jarvis');
+  await run(page, 'fetch');
+  const total = 3 + 3; // whoami, the three projects, stack and links
+  assert.deepEqual(await page.evaluate(() => window.shownEvents), [
+    { id: 'cat-jarvis', path: '~/projetos/jarvis', position: { index: 2, total } },
+    { id: 'fetch', path: '~', position: null },
+  ], 'desk:shown names the answer, its path and its place on the wheel');
 }
