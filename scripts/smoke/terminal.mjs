@@ -63,5 +63,10 @@ export default function checkTerminal() {
       return total + (head.match(/\bversion:\s*\S/g) ?? []).length;
     }, 0);
     assert.equal(Number(value('releases')), releases, `${lang} fetch counts the published versions in the project files`);
+    if (lang === 'en') continue;
+    for (const key of ['commits', 'changes', 'first', 'last', 'projects', 'releases']) {
+      const label = fetch.match(new RegExp(`<div class="fetch-row" data-key="${key}">\\s*<dt>([^<]+)</dt>`))?.[1];
+      assert.equal(decodeHtml(label ?? ''), site.locales[lang].fetch[key], `${lang} fetch labels ${key}`);
+    }
   }
 }

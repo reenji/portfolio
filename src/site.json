@@ -25,6 +25,14 @@
           "about": "sobre mim"
         }
       },
+      "fetch": {
+        "commits": "commits",
+        "changes": "alterações",
+        "first": "primeiro commit",
+        "last": "último commit",
+        "projects": "projetos",
+        "releases": "versões publicadas"
+      },
       "desk": {
         "terminal": "Sessão do terminal",
         "panel": "Painel de commits"

@@ -1,6 +1,6 @@
 ---
 import CmdLine from "./CmdLine.astro";
-import { person } from "../../i18n/copy";
+import { copyFor, person } from "../../i18n/copy";
 import type { Locale } from "../../i18n/paths";
 import type { Project } from "../../lib/projects";
 import { siteIris } from "../../lib/site-iris.js";
@@ -9,10 +9,11 @@ import { fetchStats } from "../../lib/stats.js";
 // fetch: the numbers behind the site, like neofetch. The git numbers come from the history behind
 // the iris; the projects and their published versions from the project files. Nothing made up.
 const { lang, projects } = Astro.props as { lang: Locale; projects: Project[] };
+const ui = copyFor(lang);
 const stats = fetchStats(siteIris, projects);
 const format = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const date = (iso: string | null) => (iso ? format.format(new Date(`${iso}T00:00:00Z`)) : "");
-const rows: { key: string; value: string; datetime?: string }[] = [
+const rows: { key: keyof typeof ui.fetch; value: string; datetime?: string }[] = [
   { key: "commits", value: String(stats.commits) },
   { key: "changes", value: String(stats.changes) },
   { key: "first", value: date(stats.first), datetime: stats.first ?? undefined },
@@ -28,7 +29,7 @@ const rows: { key: string; value: string; datetime?: string }[] = [
     {
       rows.map(({ key, value, datetime }) => (
         <div class="fetch-row" data-key={key}>
-          <dt>{key}</dt>
+          <dt>{ui.fetch[key]}</dt>
           <dd>{datetime ? <time datetime={datetime}>{value}</time> : value}</dd>
         </div>
       ))
