@@ -1,4 +1,4 @@
-/* Portfolio styles. Order: base, language and theme, hero and iris, sections, project pages,
+/* Portfolio styles. Order: base, language and theme, name fitting, the iris, project pages,
    404, narrow screens, motion. The tokens live in tokens.css. No inline styles anywhere: the CSP
    forbids them, so delays come from data attributes and per-letter indexes are set from script
    (CSSOM). */
@@ -14,7 +14,7 @@ img, svg { display: block; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { text-wrap: balance; }
 /* Geist Sans only for the name and the project titles; everything else reads in mono. */
-.topbar-name, .name, .whoami-name, .case-title { font-family: var(--sans); }
+.topbar-name, .whoami-name, .case-title { font-family: var(--sans); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--select-bg); color: var(--select-ink); }
@@ -45,16 +45,9 @@ body::after {
 .theme-toggle:hover, .theme-toggle[aria-pressed="true"] { opacity: 1; }
 html:not(.js) .theme-toggle { display: none; }
 
-/* ---------- hero ---------- */
-.hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; min-height: 100svh; padding: 112px var(--pad) 72px; }
-.hero-text { grid-column: 1 / span 5; }
-.status { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px; color: var(--muted); font: 400 var(--t-1) var(--mono); }
-.status i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
-.name { margin-bottom: 22px; font-size: clamp(72px, 11vw, 176px); font-weight: 600; line-height: .84; letter-spacing: -.06em; }
-/* A name longer than the six letters the hero was drawn for: data-fit (set at build time from its
-   longest word, see src/lib/fit.js) caps the size so that word fits the column. */
-.hero-text { container-type: inline-size; }
-.name[data-fit] { font-size: min(clamp(72px, 11vw, 176px), calc(190cqi / var(--fit))); }
+/* ---------- name fitting ---------- */
+/* A name longer than the six letters whoami was drawn for: data-fit (set at build time from its
+   longest word, see src/lib/fit.js) caps the size so that word fits the column (terminal.css). */
 [data-fit="8"] { --fit: 8; }
 [data-fit="10"] { --fit: 10; }
 [data-fit="12"] { --fit: 12; }
@@ -62,9 +55,6 @@ html:not(.js) .theme-toggle { display: none; }
 [data-fit="16"] { --fit: 16; }
 [data-fit="20"] { --fit: 20; }
 [data-fit="24"] { --fit: 24; }
-.role { margin-bottom: 18px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
-.intro { max-width: 42ch; margin-bottom: 34px; color: var(--ink); font-size: clamp(16px, 1.25vw, 19px); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
 
 /* Titles split into letters by script; each letter rises out of its own mask. */
 .split .word { display: inline-block; white-space: nowrap; }
@@ -72,7 +62,7 @@ html:not(.js) .theme-toggle { display: none; }
 .split .ch { display: inline-block; }
 
 /* The commit iris */
-.hero-eye { grid-column: 6 / span 7; margin: 0; }
+.hero-eye { margin: 0; }
 .iris-eye { width: 100%; height: auto; overflow: visible; }
 /* The eye draws in the ink colour (currentColor); the glints on the pupil take the page colour. */
 .iris-glint { fill: var(--bg); }
@@ -82,24 +72,6 @@ html:not(.js) .theme-toggle { display: none; }
 @keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(.03); } }
 .eye-caption { max-width: 50ch; margin: 6px auto 0; color: var(--muted); text-align: center; font: 400 var(--t-1)/1.6 var(--mono); }
 .eye-caption b { color: var(--ink); font-weight: 500; }
-
-/* ---------- sections ---------- */
-.section { padding: clamp(96px, 12vw, 176px) var(--pad); }
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(36px, 5vw, 64px); }
-.h2 { margin: 0; font-size: clamp(38px, 5.2vw, 76px); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
-.note, .label { margin: 0; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
-.label { margin-bottom: 28px; }
-
-
-/* About: the text lights up word by word as it scrolls into view */
-.about-text { max-width: 30ch; margin: 0; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.16; letter-spacing: -.035em; }
-
-.skills-section { padding-top: 0; }
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px 24px; }
-.skill { padding-top: 16px; border-top: 1px solid var(--line); }
-.skill h3 { margin: 0 0 14px; color: var(--muted); font-size: 14px; font-weight: 500; }
-.skill ul { margin: 0; padding: 0; list-style: none; }
-.skill li { padding: 3px 0; }
 
 /* ---------- project pages ---------- */
 .case { padding: 120px var(--pad) clamp(80px, 10vw, 140px); }
@@ -145,9 +117,6 @@ html:not(.js) .theme-toggle { display: none; }
 }
 
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; row-gap: 28px; min-height: auto; padding-top: 104px; }
-  .hero > * { grid-column: 1 / -1; }
-  .hero-eye { order: -1; }
   .case-section { grid-template-columns: 1fr; }
   .case-section > * { grid-column: 1 / -1; }
 }
@@ -160,19 +129,12 @@ html:not(.js) .theme-toggle { display: none; }
 [data-intro="3"] { --d: .85s; }
 [data-intro="4"] { --d: .95s; }
 [data-intro="5"] { --d: 1.2s; }
-.skills > .skill:nth-child(2) { --d: .08s; }
-.skills > .skill:nth-child(3) { --d: .16s; }
-.skills > .skill:nth-child(4) { --d: .24s; }
-.skills > .skill:nth-child(5) { --d: .32s; }
-.skills > .skill:nth-child(n+6) { --d: .4s; }
 
-@keyframes ping { 0% { transform: scale(1); opacity: .45; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
 /* Shows the opening anyway if the page script never runs (it sets .is-ready first thing). */
 @keyframes appear { to { opacity: 1; transform: none; stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Three pulses and it rests: moving content must not run on for more than a few seconds. */
-  .status i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ink); animation: ping 2.6s var(--ease) 3; }
 
   .js .split .ch { transform: translateY(112%); }
   .js.is-ready .split .ch { transform: none; transition: transform 1.15s var(--ease) calc(.2s + var(--i, 0) * .065s); }
