@@ -41,12 +41,15 @@ export function setupTerminal() {
   // Types the command line in before the answer shows. The whole text is in the page all along;
   // only how much of it is drawn grows (--typed, in characters, read by terminal.css).
   const typing = new WeakMap();
+  // Tells the rest of the desk (status bar, face) when the terminal types and when it is idle.
+  const announce = (state) => document.dispatchEvent(new CustomEvent('terminal:state', { detail: { state } }));
   const type = (section) => {
     const line = section.querySelector('.cmd-input');
     const length = line.textContent.length;
     const duration = Math.min(TYPE_MAX, length * TYPE_STEP);
     cancelAnimationFrame(typing.get(section));
     section.classList.add('is-typing');
+    announce('typing');
     const start = performance.now();
     const frame = (now) => {
       const typed = Math.min(length, Math.ceil(((now - start) / duration) * length));
@@ -57,6 +60,7 @@ export function setupTerminal() {
       }
       section.classList.remove('is-typing');
       line.style.removeProperty('--typed');
+      announce('idle');
     };
     typing.set(section, requestAnimationFrame(frame));
   };
@@ -70,7 +74,8 @@ export function setupTerminal() {
     const section = 'id' in command ? answerFor(command) : null;
     if (!section) return;
     show(section);
-    if (!matchMedia(REDUCE).matches) type(section);
+    if (matchMedia(REDUCE).matches) announce('idle');
+    else type(section);
   };
 
   form?.addEventListener('submit', (event) => {
