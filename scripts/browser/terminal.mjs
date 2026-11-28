@@ -10,7 +10,7 @@ const run = async (page, input) => {
 };
 
 // The terminal's prompt and what it runs.
-export default async function terminal({ base, open, site, desktop }) {
+export default async function terminal({ base, open, site, slugs, desktop }) {
   const page = await open(desktop);
 
   // A labelled prompt closes the terminal area, after the transcript.
@@ -126,7 +126,7 @@ export default async function terminal({ base, open, site, desktop }) {
   });
   await run(page, 'cat jarvis');
   await run(page, 'fetch');
-  const total = 3 + 3; // whoami, the three projects, stack and links
+  const total = slugs.length + 3; // whoami, one per project, stack and links
   assert.deepEqual(await page.evaluate(() => window.shownEvents), [
     { id: 'cat-jarvis', path: '~/projetos/jarvis', position: { index: 2, total } },
     { id: 'fetch', path: '~', position: null },

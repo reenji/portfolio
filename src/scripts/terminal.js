@@ -31,11 +31,24 @@ export function setupTerminal() {
     const order = desk ? [...START.map((id) => byId.get(id)), ...sections.filter((section) => !START.includes(section.dataset.cmd))] : sections;
     transcript.append(...order.filter(Boolean));
   };
-  // Shows an answer at the end of the transcript, its command line in view.
+  // The answers the wheel holds, in its order: whoami, one per project, stack and links.
+  const wheel = ['whoami', ...slugs.map((slug) => `cat-${slug}`), 'stack', 'links'];
+  // Where each answer lives, like a shell's working directory.
+  const pathOf = (id) => {
+    if (id.startsWith('cat-')) return `~/projetos/${id.slice(4)}`;
+    return { projetos: '~/projetos', stack: '~/stack', links: '~/links' }[id] ?? '~';
+  };
+
+  // Shows an answer at the end of the transcript, its command line in view, and tells the rest of
+  // the desk (desk:shown) which one it is, its path and its place on the wheel.
   const show = (section) => {
     section.hidden = false;
     transcript.append(section);
     section.scrollIntoView({ block: 'start' });
+    const id = section.dataset.cmd;
+    const index = wheel.indexOf(id);
+    const position = index < 0 ? null : { index: index + 1, total: wheel.length };
+    document.dispatchEvent(new CustomEvent('desk:shown', { detail: { id, path: pathOf(id), position } }));
   };
 
   // Types the command line in before the answer shows. The whole text is in the page all along;
