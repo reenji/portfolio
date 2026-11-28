@@ -245,4 +245,20 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     return title.top >= 56 && title.top < innerHeight / 2;
   }, null, { timeout: 3000 }).catch(() => assert.fail('A command on a phone scrolls to its answer, clear of the top bar'));
   assert.deepEqual(await shown(phone), order, 'A command on a phone leaves the answers in order');
+
+  // The block cursor stands on the caret: after the text typed, and back at the start on Home.
+  await page.goto(`${base}/`);
+  const cursorColumn = () => page.evaluate(() => {
+    const input = document.querySelector('#prompt-input').getBoundingClientRect();
+    const cursor = document.querySelector('.prompt-cursor').getBoundingClientRect();
+    return Math.round((cursor.left - input.left) / cursor.width);
+  });
+  await page.focus('#prompt-input');
+  await page.keyboard.type('whoami');
+  assert.equal(await cursorColumn(), 6, 'The cursor follows the text typed');
+  await page.keyboard.press('Home');
+  assert.equal(await cursorColumn(), 0, 'The cursor follows the caret back to the start');
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await cursorColumn(), 5, 'The cursor follows the arrow keys');
 }
