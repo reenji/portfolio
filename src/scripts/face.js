@@ -13,7 +13,8 @@ const FRAME_MS = 66;
 export function setupFace() {
   const figure = document.querySelector('.face');
   const canvas = figure?.querySelector('[data-face-canvas]');
-  if (!canvas) return;
+  // Without points (an empty or broken face file) there is nothing to draw: the still face stays.
+  if (!canvas || !Array.isArray(face?.points) || !face.points.length) return;
   // A canvas that cannot draw (disabled, out of memory, blocked) leaves the still face.
   let context = null;
   try {

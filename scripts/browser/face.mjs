@@ -85,4 +85,18 @@ export default async function face({ base, open, desktop }) {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   assert.deepEqual(blind, { shown: true, drawn: false, errors: [] }, 'Without a canvas the still face stays, with no error');
+
+  // A face file without points (or a broken one) leaves the still face too.
+  await page.route('**/*.js', async (route) => {
+    const response = await route.fetch();
+    // The bundle holds the face file as a minified object literal: points:[[…]]}.
+    const body = (await response.text()).replace(/points:\[\[[^]*?\]\]\}/, 'points:[]}');
+    await route.fulfill({ response, body });
+  });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`${base}/`);
+  await page.waitForTimeout(300);
+  assert.deepEqual([await page.evaluate(() => document.querySelector('.face').classList.contains('is-drawn')), errors], [false, []], 'Without points the still face stays, with no error');
+  await page.unroute('**/*.js');
 }
