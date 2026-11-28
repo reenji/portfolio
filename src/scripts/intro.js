@@ -9,7 +9,20 @@ export function setupIntro() {
   if (!intro) return;
   const timers = [];
   // What each step does besides marking itself; filled in step by step.
+  const typed = intro.querySelector('.intro-typed');
   const actions = {
+    // The command types itself in over its step, a character at a time; its whole text is there
+    // from the start (--typed, in characters, read by intro.css).
+    command: ({ duration }) => {
+      const length = typed.textContent.length;
+      const start = performance.now();
+      const frame = (now) => {
+        const count = Math.min(length, Math.ceil(((now - start) / (duration * 0.8)) * length));
+        typed.style.setProperty('--typed', String(count));
+        if (count < length && !intro.hidden) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    },
     desk: () => intro.classList.add('is-leaving'),
   };
 

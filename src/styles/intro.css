@@ -19,3 +19,8 @@
 .intro-position { margin-left: auto; }
 .intro-command { margin: 0; padding: 0 1ch; min-height: 1.6em; }
 .intro-typed { font: inherit; }
+
+/* The command types itself in during its step (--typed characters, from the script), with a block
+   cursor after it. Before its step the line is empty. */
+.intro-typed { display: inline-block; max-width: calc(var(--typed, 0) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.intro[data-step="command"] .intro-command::after { content: ""; display: inline-block; width: 1ch; height: 1.2em; vertical-align: text-bottom; background: var(--ink); }
