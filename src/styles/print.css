@@ -21,3 +21,9 @@
   .cmd-line { break-after: avoid; }
   .ls-cover { display: none; }
 }
+
+/* Every answer prints, also those still waiting for their command on the desk. */
+@media print {
+  .cmd[hidden] { display: block; }
+  .prompt { display: none; }
+}
