@@ -50,3 +50,8 @@
 .stack-part[data-part="tools"] > .cmd-comment { grid-column: 1 / -1; margin-bottom: -8px; }
 .stack-group h3 { margin: 0 0 4px; font: 500 var(--t-2)/1.6 var(--mono); }
 .stack-group ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+
+/* ls links/: the contacts in one row that wraps, the label muted before each dotted link. */
+.links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
+.link-key { margin-right: 12px; color: var(--muted); }
+.links .link { font: inherit; }

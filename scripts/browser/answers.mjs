@@ -22,6 +22,12 @@ export default async function answers({ base, open, desktop }) {
     const columns = new Set(groups.map(({ left }) => Math.round(left))).size;
     if (label === '1440') assert.ok(columns >= 3, `stack shows its groups in columns at ${label} px (${columns})`);
     assert.ok(groups.every(({ right }) => right <= (label === '1440' ? 1440 : 390)), `stack groups fit the screen at ${label} px`);
+    // ls links/: the contacts in one row that wraps, each link with a dotted underline.
+    const links = await page.evaluate(() => {
+      const list = getComputedStyle(document.querySelector('#cmd-links .links'));
+      return { display: list.display, wrap: list.flexWrap, bullets: list.listStyleType, dotted: [...document.querySelectorAll('#cmd-links a')].every((link) => getComputedStyle(link).textDecorationStyle === 'dotted') };
+    });
+    assert.deepEqual(links, { display: 'flex', wrap: 'wrap', bullets: 'none', dotted: true }, `ls links/ is one row of dotted links at ${label} px`);
     // ls projetos/: the covers show only on phones, where there is no wheel to show them, and fit
     // the column there.
     const covers = await page.evaluate(() => [...document.querySelectorAll('#cmd-projetos .ls-cover')].map((image) => ({ shown: image.getBoundingClientRect().width > 0, right: image.getBoundingClientRect().right, column: image.closest('.ls').getBoundingClientRect().right })));
