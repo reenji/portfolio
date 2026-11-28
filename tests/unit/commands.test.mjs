@@ -40,3 +40,12 @@ test('cat reports a project it does not have, and asks for one when none is give
   assert.deepEqual(parse('cat projetos/netflix.md'), { error: 'bad-arg', word: 'projetos/netflix.md' });
   assert.deepEqual(parse('cat'), { error: 'missing-arg', word: 'cat' });
 });
+
+test('stack shows everything, or one group by its flag in either language', () => {
+  assert.deepEqual(parse('stack'), { id: 'stack' });
+  assert.deepEqual(parse('stack --linguagens'), { id: 'stack', arg: 'languages' });
+  assert.deepEqual(parse('stack --languages'), { id: 'stack', arg: 'languages' });
+  assert.deepEqual(parse('stack --ferramentas'), { id: 'stack', arg: 'tools' });
+  assert.deepEqual(parse('stack --tools'), { id: 'stack', arg: 'tools' });
+  assert.deepEqual(parse('stack --tudo'), { error: 'bad-arg', word: '--tudo' });
+});
