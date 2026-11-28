@@ -71,4 +71,12 @@ export default async function intro({ base, open, desktop }) {
   const over = await ended(blocked);
   assert.deepEqual([over, errors], [true, []], 'With session storage blocked the opening ends without an error');
   assert.equal(await blocked.evaluate(() => document.documentElement.classList.contains('is-ready')), true, 'With session storage blocked the rest of the page runs');
+
+  // No opening with reduced motion, nor on arriving by a link to one of the terminal's answers.
+  for (const [label, options, path] of [['with reduced motion', { ...desktop, reducedMotion: 'reduce' }, '/'], ['on a link to an answer', desktop, '/#cmd-stack']]) {
+    const target = await open(options, { intro: true });
+    await target.goto(base + path);
+    await target.waitForTimeout(200);
+    assert.equal(await target.evaluate(() => document.querySelector('[data-intro]').hidden), true, `No opening ${label}`);
+  }
 }
