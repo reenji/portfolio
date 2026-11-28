@@ -85,4 +85,12 @@ export default async function desk({ base, open, site, desktop }) {
     if (label !== '390') assert.ok(box.panel <= box.height / 3, `The panel takes at most a third of the screen at ${label} px (${Math.round(box.panel)} of ${box.height})`);
     else assert.ok(box.left >= 16 && box.right >= 16, `The iris keeps the 16 px gutter at ${label} px`);
   }
+
+  // One screen means one screen: nothing in the terminal (a hidden label included) may stretch the
+  // page past the window.
+  for (const [label, target] of [['1440', wide], ['1024', medium]]) {
+    await target.goto(`${base}/`);
+    const page = await target.evaluate(() => ({ height: document.documentElement.scrollHeight, view: innerHeight }));
+    assert.ok(page.height <= page.view, `The desk page does not scroll at ${label} px (${page.height} of ${page.view})`);
+  }
 }
