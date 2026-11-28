@@ -155,4 +155,12 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.deepEqual(await tab('cat j'), { value: 'cat jarvis', focus: 'prompt-input' }, 'Tab completes a project after cat');
   assert.deepEqual(await tab('cl'), { value: 'clear', focus: 'prompt-input' }, 'Tab completes a command among several that start alike');
   assert.deepEqual(await tab('co'), { value: 'conta', focus: 'prompt-input' }, 'Tab completes what several commands share');
+
+  // clear empties the desk's transcript; the next command starts a fresh one.
+  await page.goto(`${base}/`);
+  await run(page, 'limpar');
+  assert.deepEqual(await shown(page), [], 'clear empties the transcript');
+  await run(page, 'whoami');
+  await page.waitForFunction(() => !document.querySelector('#cmd-whoami').hidden);
+  assert.deepEqual(await shown(page), ['whoami'], 'After clear the next answer starts a fresh transcript');
 }
