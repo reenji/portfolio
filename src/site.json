@@ -108,6 +108,11 @@
       "theme": {
         "light": "Light theme"
       },
+      "topbar": {
+        "label": "Shortcuts",
+        "home": ", back to the start",
+        "github": ", GitHub profile"
+      },
       "nav": {
         "works": "Work",
         "about": "About",

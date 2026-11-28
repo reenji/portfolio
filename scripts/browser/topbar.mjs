@@ -11,7 +11,7 @@ export default async function topbar({ base, open, site, desktop }) {
       const bar = page.locator('header.topbar[data-topbar]');
       assert.equal(await bar.count(), 1, `${path} has one top bar at ${label} px`);
       assert.equal(await bar.locator('a.topbar-name').getAttribute('href'), home, `${path} name links to its home at ${label} px`);
-      assert.equal((await bar.locator('a.topbar-name').innerText()).trim(), site.person.name, `${path} top bar shows the name`);
+      assert.equal(await bar.locator('a.topbar-name [translate="no"]').textContent(), site.person.name, `${path} top bar shows the name`);
       assert.equal(await bar.locator('a.topbar-github').getAttribute('href'), site.person.github, `${path} top bar links to GitHub`);
       assert.equal(await bar.locator('.lang a').count(), 2, `${path} top bar offers both languages`);
       assert.equal(await bar.locator('[data-theme-toggle]').count(), 1, `${path} top bar has the theme button`);
@@ -34,11 +34,11 @@ export default async function topbar({ base, open, site, desktop }) {
 
   // Screen readers hear what each control does, in the page's language, after its visible text.
   const reader = await open(desktop);
-  for (const [path, lang] of [['/', 'pt-BR']]) {
+  for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
     const ui = site.locales[lang].topbar;
     await reader.goto(base + path);
     assert.equal(await reader.getAttribute('.topbar-tools', 'aria-label'), ui.label, `${lang} top bar tools are named`);
-    assert.equal((await reader.locator('.topbar-name').innerText()).trim(), site.person.name, `${lang} name link shows only the name`);
+    assert.equal(await reader.locator('.topbar-name [translate="no"]').textContent(), site.person.name, `${lang} name link shows the name`);
     assert.equal(await reader.locator('.topbar-name .sr-only').textContent(), ui.home, `${lang} name link says it leads home`);
     assert.equal(await reader.locator('.topbar-github .sr-only').textContent(), ui.github, `${lang} GitHub link says where it leads`);
   }
