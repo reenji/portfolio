@@ -4,7 +4,7 @@
 // (npm run rosto).
 //
 // buildFace({ input, json, svg, crop, eye, step, threshold }) → Promise<{ points: number }>
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { facePoints } from '../src/lib/face-points.js';
 
@@ -23,6 +23,7 @@ const stillSvg = (width, height, points, step) => {
 };
 
 export async function buildFace({ input, json, svg, crop, eye, step, threshold }) {
+  if (!existsSync(input)) throw new Error(`The photo is missing: ${input}. It is not in the repository's history for the site; see assets-src/README.md.`);
   const image = sharp(input);
   const { width, height } = await image.metadata();
   const box = {
