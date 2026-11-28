@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 
+// The answers the terminal shows, in order.
+const shown = (page) => page.evaluate(() => [...document.querySelectorAll('#terminal .cmd')].filter((section) => !section.hidden && section.getBoundingClientRect().height > 0).map((section) => section.dataset.cmd));
+
 // The terminal's prompt and what it runs.
 export default async function terminal({ base, open, site, desktop }) {
   const page = await open(desktop);
@@ -47,4 +50,9 @@ export default async function terminal({ base, open, site, desktop }) {
   await page.waitForFunction(() => document.querySelector('.prompt-cursor').getAnimations().every((animation) => animation.playState !== 'running'), null, { timeout: 6500 })
     .catch(() => assert.fail('The cursor stops blinking after 5 s'));
   assert.ok(await page.evaluate(() => performance.now()) >= 4900, 'The cursor blinks for 5 s');
+
+  // On the desk the session starts with whoami, fetch and ls links/; the other answers wait for
+  // their command.
+  await page.goto(`${base}/`);
+  assert.deepEqual(await shown(page), ['whoami', 'fetch', 'links'], 'The desk starts with whoami, fetch and links');
 }
