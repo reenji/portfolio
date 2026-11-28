@@ -180,54 +180,6 @@ function setupScrub() {
   addEventListener('resize', schedule);
 }
 
-// The project preview follows the cursor over the work list. Only on screens with a cursor;
-// touch screens show the images inside the list instead.
-function setupPreview() {
-  const preview = document.querySelector('.preview');
-  const list = document.querySelector('.work-list');
-  if (!preview || !list || !matchMedia('(hover: hover)').matches) return;
-  const layers = [...preview.children];
-  let x = innerWidth / 2;
-  let y = innerHeight / 2;
-  let shownX = x;
-  let shownY = y;
-  let running = false;
-  const follow = () => {
-    shownX += (x - shownX) * (reduceMotion ? 1 : 0.14);
-    shownY += (y - shownY) * (reduceMotion ? 1 : 0.14);
-    preview.style.translate = `${shownX.toFixed(1)}px ${shownY.toFixed(1)}px`;
-    running = preview.classList.contains('is-on') && (Math.abs(x - shownX) > 0.5 || Math.abs(y - shownY) > 0.5);
-    if (running) requestAnimationFrame(follow);
-  };
-  const run = () => {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(follow);
-  };
-  const show = (row) => {
-    const index = Number(row.dataset.preview);
-    layers.forEach((layer, position) => layer.classList.toggle('is-active', position === index));
-    preview.classList.add('is-on');
-    run();
-  };
-  addEventListener('pointermove', (event) => {
-    x = event.clientX;
-    y = event.clientY;
-    if (preview.classList.contains('is-on')) run();
-  }, { passive: true });
-  list.querySelectorAll('.work').forEach((row) => {
-    row.addEventListener('pointerenter', () => show(row));
-    row.addEventListener('focus', () => {
-      const box = row.getBoundingClientRect();
-      x = shownX = box.right - box.width * 0.3;
-      y = shownY = box.top + box.height / 2;
-      show(row);
-    });
-    row.addEventListener('blur', () => preview.classList.remove('is-on'));
-  });
-  list.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
-}
-
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
 setupLanguage();
@@ -238,5 +190,4 @@ requestAnimationFrame(() => {
   root.classList.add('is-ready');
   setupIris();
   setupReveal();
-  setupPreview();
 });

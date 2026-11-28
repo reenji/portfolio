@@ -14,7 +14,7 @@ img, svg { display: block; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { text-wrap: balance; }
 /* Geist Sans only for the name and the project titles; everything else reads in mono. */
-.topbar-name, .name, .whoami-name, .work-title, .case-title { font-family: var(--sans); }
+.topbar-name, .name, .whoami-name, .case-title { font-family: var(--sans); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--select-bg); color: var(--select-ink); }
@@ -90,20 +90,6 @@ html:not(.js) .theme-toggle { display: none; }
 .note, .label { margin: 0; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .label { margin-bottom: 28px; }
 
-/* Selected work: big titles, with a preview that follows the cursor */
-.work-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.work { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) auto; gap: 10px 32px; align-items: center; padding: clamp(22px, 3vw, 38px) 0; border-top: 1px solid var(--line); }
-.work-title { font-size: clamp(40px, 6.4vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.055em; transition: transform .7s var(--ease), color .5s ease; }
-.work-desc { max-width: 34ch; color: var(--muted); font-size: 16px; line-height: 1.5; }
-.work-meta { display: grid; justify-items: end; gap: 2px; color: var(--muted); font: 400 var(--t-1)/1.5 var(--mono); white-space: nowrap; }
-.work:hover .work-title, .work:focus-visible .work-title { transform: translateX(clamp(12px, 1.6vw, 26px)); }
-.work-list:hover .work:not(:hover) .work-title { color: var(--trace); }
-.work-thumb { display: none; }
-.preview { position: fixed; top: 0; left: 0; z-index: 20; width: clamp(240px, 26vw, 400px); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--line); pointer-events: none; opacity: 0; scale: .82; transform: translate(-50%, -50%) rotate(-2deg); transition: opacity .35s ease, scale .6s var(--ease); }
-.preview.is-on { opacity: 1; scale: 1; }
-.preview > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
-.preview > .is-active { opacity: 1; }
-.preview-blank { display: grid; place-items: center; padding: 24px; color: var(--muted); font-size: clamp(28px, 3vw, 44px); font-weight: 600; letter-spacing: -.04em; text-align: center; }
 
 /* About: the text lights up word by word as it scrolls into view */
 .about-text { max-width: 30ch; margin: 0; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.16; letter-spacing: -.035em; }
@@ -177,14 +163,10 @@ html:not(.js) .theme-toggle { display: none; }
   .hero { grid-template-columns: 1fr; row-gap: 28px; min-height: auto; padding-top: 104px; }
   .hero > * { grid-column: 1 / -1; }
   .hero-eye { order: -1; }
-  .work { grid-template-columns: 1fr; }
-  .work-meta { justify-items: start; }
   .case-section { grid-template-columns: 1fr; }
   .case-section > * { grid-column: 1 / -1; }
 }
 @media (hover: none) {
-  .preview { display: none; }
-  .work-thumb { display: block; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 8px; border-radius: 8px; object-fit: cover; background: var(--line); }
 }
 
 /* ---------- motion, only for visitors who did not ask for less ---------- */
@@ -193,11 +175,11 @@ html:not(.js) .theme-toggle { display: none; }
 [data-intro="3"] { --d: .85s; }
 [data-intro="4"] { --d: .95s; }
 [data-intro="5"] { --d: 1.2s; }
-.work-list > li:nth-child(2), .skills > .skill:nth-child(2) { --d: .08s; }
-.work-list > li:nth-child(3), .skills > .skill:nth-child(3) { --d: .16s; }
-.work-list > li:nth-child(4), .skills > .skill:nth-child(4) { --d: .24s; }
-.work-list > li:nth-child(5), .skills > .skill:nth-child(5) { --d: .32s; }
-.work-list > li:nth-child(n+6), .skills > .skill:nth-child(n+6) { --d: .4s; }
+.skills > .skill:nth-child(2) { --d: .08s; }
+.skills > .skill:nth-child(3) { --d: .16s; }
+.skills > .skill:nth-child(4) { --d: .24s; }
+.skills > .skill:nth-child(5) { --d: .32s; }
+.skills > .skill:nth-child(n+6) { --d: .4s; }
 
 @keyframes ping { 0% { transform: scale(1); opacity: .45; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
 /* Shows the opening anyway if the page script never runs (it sets .is-ready first thing). */
@@ -239,7 +221,7 @@ html:not(.js) .theme-toggle { display: none; }
   :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
   .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
   .about-text .w { color: var(--ink); transition: none; }
-  .work, .skill, .log-row, #sobre, .contact { break-inside: avoid; }
+  .skill, .log-row, #sobre, .contact { break-inside: avoid; }
   h2 { break-after: avoid; }
   /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */
   .btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -251,4 +233,4 @@ html:not(.js) .theme-toggle { display: none; }
 
 /* Numbers keep their width while they count. The font shorthand resets this, so the counters
    are named here too, at the end of the file. */
-[data-count], .work-meta, .log-date { font-variant-numeric: tabular-nums; }
+[data-count], .log-date { font-variant-numeric: tabular-nums; }
