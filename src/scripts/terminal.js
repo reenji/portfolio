@@ -81,9 +81,18 @@ export function setupTerminal() {
   // The answer each command shows: its section, or none for the commands that act instead.
   const answerFor = ({ id, arg }) => byId.get(id === 'cat' ? `cat-${arg}` : id);
 
+  // The commands that act instead of showing an answer.
+  const actions = {
+    clear: () => sections.forEach((section) => { section.hidden = true; }),
+  };
+
   // Runs one command, typed or picked: its answer moves to the end of the transcript.
   const run = (text) => {
     const command = parseCommand(text, slugs);
+    if (command.id in actions) {
+      actions[command.id](command.arg);
+      return;
+    }
     const section = 'id' in command ? answerFor(command) : null;
     if (!section) return;
     show(section);
