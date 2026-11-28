@@ -14,7 +14,7 @@ img, svg { display: block; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { text-wrap: balance; }
 /* Geist Sans only for the name and the project titles; everything else reads in mono. */
-.nav-brand, .name, .work-title, .case-title { font-family: var(--sans); }
+.topbar-name, .name, .work-title, .case-title { font-family: var(--sans); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--select-bg); color: var(--select-ink); }
