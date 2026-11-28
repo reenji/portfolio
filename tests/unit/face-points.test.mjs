@@ -16,3 +16,10 @@ test('a grid of step pixels gives one point per cell, row by row', () => {
   const order = points.map(([x, y]) => [y, x]);
   assert.deepEqual(order, [...order].sort((a, b) => a[0] - b[0] || a[1] - b[1]));
 });
+
+test('each cell gives the average of its pixels, not just one of them', () => {
+  // A cell of 0, 100, 200 and 100 reads like a cell of four 100s.
+  const mixed = facePoints(Uint8Array.from([0, 100, 100, 200]), 2, 2, { step: 2, threshold: 0 });
+  const even = facePoints(Uint8Array.from([100, 100, 100, 100]), 2, 2, { step: 2, threshold: 0 });
+  assert.deepEqual(mixed, even);
+});
