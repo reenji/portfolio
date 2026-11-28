@@ -42,7 +42,6 @@ export default function checkTerminal() {
     const whoami = text(command(page(lang, '/').html, 'whoami'));
     for (const copy of [name, ui.hero.role, ui.hero.intro, ui.about.text]) assert.ok(whoami.includes(copy), `${lang} whoami prints: ${copy}`);
     // The "about me" text comes under a comment line, as in a shell script.
-    if (lang === 'en') continue;
     assert.ok(whoami.includes(`# ${ui.terminal.whoami.about} ${ui.about.text}`), `${lang} whoami puts the about text under its comment`);
   }
 }
