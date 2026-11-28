@@ -1,0 +1,20 @@
+---
+import CmdLine from "./CmdLine.astro";
+import { copyFor, person } from "../../i18n/copy";
+import type { Locale } from "../../i18n/paths";
+import { fitBucket } from "../../lib/fit.js";
+
+// whoami: the name, large, then the role, the introduction and the "about me" text.
+const { lang } = Astro.props as { lang: Locale };
+const ui = copyFor(lang);
+// The name was drawn for six letters; a longer one is sized by its longest word.
+const nameFit = fitBucket(person.name, 6);
+---
+
+<section class="cmd" id="cmd-whoami" data-cmd="whoami" aria-labelledby="cmd-whoami-title">
+  <CmdLine id="whoami" input="whoami" />
+  <p class="whoami-name" data-fit={nameFit} translate="no">{person.name}</p>
+  <p class="whoami-role">{ui.hero.role}</p>
+  <p class="whoami-intro">{ui.hero.intro}</p>
+  <p class="whoami-about">{ui.about.text}</p>
+</section>
