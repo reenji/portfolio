@@ -23,4 +23,11 @@ export default async function desk({ base, open, desktop }) {
     assert.equal(Math.round(grid.height), grid.view.height, `${path} desk is one screen tall at 1440 px`);
     assert.ok(grid.terminal.left > 0 && grid.terminal.right < grid.view.width && Math.abs((grid.terminal.left + grid.terminal.right) / 2 - grid.view.width / 2) < grid.view.width * 0.1, `${path} terminal is in the middle at 1440 px`);
   }
+
+  // From 900 to 1199 px the face column goes (the face moves into the panel); still one screen.
+  const medium = await open({ viewport: { width: 1024, height: 768 } });
+  await medium.goto(`${base}/`);
+  const mid = await layout(medium);
+  assert.equal(mid.areas, areas(['topbar topbar', 'wheel panel', 'wheel terminal', 'status status', 'hud hud']), 'The desk drops the face column at 1024 px');
+  assert.equal(Math.round(mid.height), mid.view.height, 'The desk is one screen tall at 1024 px');
 }
