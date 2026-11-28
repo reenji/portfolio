@@ -95,6 +95,12 @@ export default function checkTerminal() {
       assert.ok(text(cat).includes(summary), `${lang} cat ${slug} prints the summary`);
       const fact = (key) => cat.match(new RegExp(`<div class="fact" data-key="${key}">\\s*<dt>[^<]+</dt>\\s*<dd>([\\s\\S]*?)</dd>`))?.[1];
       assert.equal(text(fact('year') ?? '').trim(), field('year'), `${lang} cat ${slug} gives the year`);
+      if (lang === 'pt-BR') {
+        for (const key of ['year', 'status', 'stack', 'links']) {
+          const label = cat.match(new RegExp(`<div class="fact" data-key="${key}">\\s*<dt>([^<]+)</dt>`))?.[1];
+          if (label) assert.equal(decodeHtml(label), site.locales[lang].terminal.cat[key], `${lang} cat labels ${key}`);
+        }
+      }
       if (field('status')) assert.equal(text(fact('status') ?? '').trim(), field('status'), `${lang} cat ${slug} gives the status`);
       const stack = field('stack')?.replace(/^\[|\]$/g, '').split(',').map((item) => item.trim()) ?? [];
       for (const item of stack) assert.ok(text(fact('stack') ?? '').includes(item), `${lang} cat ${slug} lists ${item} in the stack`);

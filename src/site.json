@@ -27,6 +27,12 @@
         "projetos": {
           "count": "{n} projetos",
           "hint": "abra um com cat projetos/<nome>.md"
+        },
+        "cat": {
+          "year": "ano",
+          "status": "situação",
+          "stack": "stack",
+          "links": "links"
         }
       },
       "fetch": {

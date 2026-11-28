@@ -1,10 +1,12 @@
 ---
 import CmdLine from "./CmdLine.astro";
+import { copyFor } from "../../i18n/copy";
 import type { Locale } from "../../i18n/paths";
 import type { Project } from "../../lib/projects";
 
 // cat projetos/<slug>.md: the project's summary, then its facts as keys and values.
-const { project } = Astro.props as { lang: Locale; project: Project };
+const { lang, project } = Astro.props as { lang: Locale; project: Project };
+const labels = copyFor(lang).terminal.cat;
 const { slug, data } = project;
 const id = `cat-${slug}`;
 ---
@@ -14,13 +16,13 @@ const id = `cat-${slug}`;
   <p class="cat-summary">{data.summary}</p>
   <dl class="facts">
     <div class="fact" data-key="year">
-      <dt>year</dt>
+      <dt>{labels.year}</dt>
       <dd>{data.year}</dd>
     </div>
     {
       data.status && (
         <div class="fact" data-key="status">
-          <dt>status</dt>
+          <dt>{labels.status}</dt>
           <dd>{data.status}</dd>
         </div>
       )
@@ -28,7 +30,7 @@ const id = `cat-${slug}`;
     {
       data.stack.length > 0 && (
         <div class="fact" data-key="stack">
-          <dt>stack</dt>
+          <dt>{labels.stack}</dt>
           <dd><span translate="no">{data.stack.join(", ")}</span></dd>
         </div>
       )
@@ -36,7 +38,7 @@ const id = `cat-${slug}`;
     {
       data.links.length > 0 && (
         <div class="fact" data-key="links">
-          <dt>links</dt>
+          <dt>{labels.links}</dt>
           <dd>
             {data.links.map(({ label, href }) => <a class="link" href={href}>{label}</a>)}
           </dd>
