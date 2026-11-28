@@ -20,3 +20,12 @@ test('fetch shows the numbers, whatever name follows it', () => {
   assert.deepEqual(parse('fetch reenji'), { id: 'fetch' });
   assert.deepEqual(parse('fetch qualquer-coisa'), { id: 'fetch' });
 });
+
+test('the project listing has four spellings', () => {
+  for (const input of ['ls projetos/', 'ls projetos', 'projetos', 'projects']) assert.deepEqual(parse(input), { id: 'projetos' }, input);
+});
+
+test('ls needs a folder it knows', () => {
+  assert.deepEqual(parse('ls'), { error: 'missing-arg', word: 'ls' });
+  assert.deepEqual(parse('ls fotos/'), { error: 'bad-arg', word: 'fotos/' });
+});
