@@ -124,11 +124,11 @@ html:not(.js) .theme-toggle { display: none; }
 }
 
 /* ---------- motion, only for visitors who did not ask for less ---------- */
-[data-intro="1"] { --d: .2s; }
-[data-intro="2"] { --d: .75s; }
-[data-intro="3"] { --d: .85s; }
-[data-intro="4"] { --d: .95s; }
-[data-intro="5"] { --d: 1.2s; }
+[data-rise="1"] { --d: .2s; }
+[data-rise="2"] { --d: .75s; }
+[data-rise="3"] { --d: .85s; }
+[data-rise="4"] { --d: .95s; }
+[data-rise="5"] { --d: 1.2s; }
 
 /* Shows the opening anyway if the page script never runs (it sets .is-ready first thing). */
 @keyframes appear { to { opacity: 1; transform: none; stroke-dashoffset: 0; } }
@@ -138,8 +138,8 @@ html:not(.js) .theme-toggle { display: none; }
 
   .js .split .ch { transform: translateY(112%); }
   .js.is-ready .split .ch { transform: none; transition: transform 1.15s var(--ease) calc(.2s + var(--i, 0) * .065s); }
-  .js [data-intro] { opacity: 0; transform: translateY(16px); }
-  .js.is-ready [data-intro] { opacity: 1; transform: none; transition: opacity 1s var(--ease) var(--d, .7s), transform 1s var(--ease) var(--d, .7s); }
+  .js [data-rise] { opacity: 0; transform: translateY(16px); }
+  .js.is-ready [data-rise] { opacity: 1; transform: none; transition: opacity 1s var(--ease) var(--d, .7s), transform 1s var(--ease) var(--d, .7s); }
 
   .js .iris-outline { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .js.is-ready .iris-outline { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s var(--ease) .1s; }
@@ -147,7 +147,7 @@ html:not(.js) .theme-toggle { display: none; }
   .js .iris-eye path[data-tone].is-on { opacity: 1; }
   .js .iris-pupil { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: center; transition: transform 1s var(--ease), opacity .5s ease; }
   .js .iris-pupil.is-on { opacity: 1; transform: none; }
-  .js:not(.is-ready) :is([data-intro], .iris-eye path[data-tone], .iris-pupil, .iris-outline) { animation: appear 0s 3s forwards; }
+  .js:not(.is-ready) :is([data-rise], .iris-eye path[data-tone], .iris-pupil, .iris-outline) { animation: appear 0s 3s forwards; }
 
   /* Hidden only once the script runs, so a missing script never hides a section. */
   .js.is-ready [data-reveal] { opacity: 0; transform: translateY(26px); }
