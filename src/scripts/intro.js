@@ -13,16 +13,19 @@ const SEEN_KEY = 'intro-vista';
 export function setupIntro() {
   const intro = document.querySelector('[data-intro]');
   if (!intro) return;
+  // Once per session: the first visit of it, whatever it shows, counts, so the opening never drops
+  // into the middle of a visit. Storage can be blocked (private windows, strict settings): then
+  // it plays and ends as usual, just not remembered.
+  let seen = false;
+  try {
+    seen = Boolean(sessionStorage.getItem(SEEN_KEY));
+    sessionStorage.setItem(SEEN_KEY, '1');
+  } catch {}
+  if (seen) return;
   // Nothing moves for a visitor who asks for less motion: the desk at once.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // A link to one of the terminal's answers came for that answer: no opening in its way.
   if (location.hash.startsWith('#cmd-')) return;
-  // Once per session: a visitor who has seen it goes straight to the desk. Storage can be blocked
-  // (private windows, strict settings): then it plays and ends as usual, just not remembered.
-  try {
-    if (sessionStorage.getItem(SEEN_KEY)) return;
-    sessionStorage.setItem(SEEN_KEY, '1');
-  } catch {}
   const timers = [];
   // What each step does besides marking itself; filled in step by step.
   const typed = intro.querySelector('.intro-typed');
