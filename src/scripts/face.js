@@ -10,9 +10,21 @@ const RAMP = '.,:;-=+*#@';
 const BREATH_MS = 4000;
 const FRAME_MS = 66;
 
+// The readouts beside the eye: where the cursor is in the window, from 0 to 1.
+function setupReadouts(figure) {
+  const x = figure.querySelector('[data-readout="x"]');
+  const y = figure.querySelector('[data-readout="y"]');
+  if (!x || !y) return;
+  addEventListener('pointermove', (event) => {
+    x.textContent = (event.clientX / innerWidth).toFixed(2);
+    y.textContent = (event.clientY / innerHeight).toFixed(2);
+  }, { passive: true });
+}
+
 export function setupFace() {
   const figure = document.querySelector('.face');
   const canvas = figure?.querySelector('[data-face-canvas]');
+  if (figure) setupReadouts(figure);
   // Without points (an empty or broken face file) there is nothing to draw: the still face stays.
   if (!canvas || !Array.isArray(face?.points) || !face.points.length) return;
   // A canvas that cannot draw (disabled, out of memory, blocked) leaves the still face.
