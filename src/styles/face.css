@@ -1,0 +1,15 @@
+/* The face: the still image and the canvas on top of each other, the eye frame over both. The
+   canvas and the frame fill the stage the still image sizes. */
+.face { position: relative; min-width: 0; margin: 0; }
+.face-stage { position: relative; }
+.face-still, .face [data-face-canvas] { display: block; width: 100%; height: auto; }
+.face [data-face-canvas] { position: absolute; inset: 0; height: 100%; }
+.face-hud { position: absolute; inset: 0; pointer-events: none; }
+.face-hud svg { width: 100%; height: 100%; overflow: visible; }
+.face-eye { stroke: var(--trace); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.face-caption { margin-top: 8px; color: var(--muted); font-size: var(--t-1); }
+
+/* From 1200 px: its own column right of the terminal, the face at the top of it. */
+@media (min-width: 1200px) {
+  .face { grid-area: face; align-self: start; padding: 24px 24px 0; border-left: 1px solid var(--line); }
+}
