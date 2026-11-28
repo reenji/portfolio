@@ -90,6 +90,7 @@ export default async function intro({ base, open, desktop }) {
     await keys.keyboard.press('Tab');
     reached.push(await keys.evaluate(() => document.activeElement?.matches('[data-intro-skip]') ? 'skip' : document.activeElement?.tagName.toLowerCase()));
   }
+  assert.equal(reached[0], 'skip', 'The first Tab reaches the skip button');
   assert.ok(reached.every((name) => name === 'skip' || name === 'body'), `Only the skip button takes the focus during the opening (${reached})`);
   await keys.keyboard.press('Escape');
   assert.equal(await keys.evaluate(() => document.querySelector('#terminal').contains(document.activeElement)), true, 'After the opening the focus is in the terminal');
