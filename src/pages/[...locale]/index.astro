@@ -4,6 +4,7 @@ import CmdLine from "../../components/terminal/CmdLine.astro";
 import Fetch from "../../components/terminal/Fetch.astro";
 import ProjectCat from "../../components/terminal/ProjectCat.astro";
 import Projects from "../../components/terminal/Projects.astro";
+import Stack from "../../components/terminal/Stack.astro";
 import Whoami from "../../components/terminal/Whoami.astro";
 import Marquee from "../../components/Marquee.astro";
 import WorkList from "../../components/WorkList.astro";
@@ -25,7 +26,6 @@ const nameFit = fitBucket(person.name, 6);
 // The answers still to be written, in transcript order, with what each was typed as. Each one
 // becomes its own component.
 const commands: [string, string][] = [
-  ["stack", "stack"],
   ["links", "ls links/"],
   ["help", "help"],
 ];
@@ -88,6 +88,7 @@ const commands: [string, string][] = [
     <Fetch lang={lang} projects={projects} />
     <Projects lang={lang} projects={projects} />
     {projects.map((project) => <ProjectCat lang={lang} project={project} />)}
+    <Stack lang={lang} />
     {
       commands.map(([id, input]) => (
         <section class="cmd" id={`cmd-${id}`} data-cmd={id} aria-labelledby={`cmd-${id}-title`}>
