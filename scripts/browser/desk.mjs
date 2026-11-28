@@ -98,15 +98,17 @@ export default async function desk({ base, open, site, desktop }) {
   // row from 900 to 1199 px, and smaller above the panel on a phone. It never covers the iris.
   const place = (target) => target.evaluate(() => {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
-    return { face: box('.face'), terminal: box('#terminal'), panel: box('.panel'), iris: box('.panel [data-iris]'), view: innerWidth };
+    return { face: box('.face-stage'), terminal: box('#terminal'), panel: box('.panel'), iris: box('.panel [data-iris]'), caption: box('.eye-caption'), view: innerWidth };
   });
-  for (const [label, target] of [['1440', wide], ['1024', medium], ['390', phone]]) {
+  const edges = await open({ viewport: { width: 900, height: 700 } });
+  const wideEdge = await open({ viewport: { width: 1199, height: 800 } });
+  for (const [label, target] of [['1440', wide], ['1024', medium], ['900', edges], ['1199', wideEdge], ['390', phone]]) {
     await target.goto(`${base}/`);
-    const { face, terminal, panel, iris, view } = await place(target);
+    const { face, terminal, panel, iris, caption, view } = await place(target);
     const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-    assert.ok(face.width > 0 && face.right <= view && !overlaps(face, iris), `The face shows without covering the iris at ${label} px`);
+    assert.ok(face.width > 0 && face.right <= view && !overlaps(face, iris) && !overlaps(face, caption), `The face shows without covering the iris or its caption at ${label} px`);
     if (label === '1440') assert.ok(face.left >= terminal.right - 1, 'The face has its own column right of the terminal at 1440 px');
-    if (label === '1024') assert.ok(face.top >= panel.top - 1 && face.bottom <= panel.bottom + 1 && face.left > iris.right, 'The face sits in the panel row, right of the iris, at 1024 px');
+    if (['1024', '900', '1199'].includes(label)) assert.ok(face.top >= panel.top - 1 && face.bottom <= panel.bottom + 1 && face.left > iris.right, `The face sits in the panel row, right of the iris, at ${label} px`);
     if (label === '390') assert.ok(face.bottom <= panel.top + 1 && face.width <= 260, 'The face is smaller, above the panel, on a phone');
   }
 }
