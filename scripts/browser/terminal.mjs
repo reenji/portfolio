@@ -174,4 +174,22 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   await Promise.all([page.waitForURL(`${base}/en/`, { timeout: 5000 }), run(page, 'lang en')]);
   assert.equal(await page.getAttribute('html', 'lang'), 'en', 'lang en goes to the English page');
   assert.ok((await page.context().cookies()).some(({ name, value }) => name === 'site-locale' && value === 'en'), 'lang en remembers the choice like the language links');
+
+  // A command the terminal does not know prints its line and an error under it, last in the
+  // transcript, with help one click away. So do a missing or wrong argument.
+  await page.goto(`${base}/`);
+  const error = async (typed) => {
+    await run(page, typed);
+    return page.evaluate(() => {
+      const last = document.querySelector('#terminal .transcript').lastElementChild;
+      const message = last.querySelector('.cmd-error');
+      return { echo: last.querySelector('.cmd-input')?.textContent, message: message?.textContent ?? '', help: Boolean(message?.querySelector('a[data-run="help"][href="#cmd-help"]')) };
+    });
+  };
+  const unknown = await error('sudo rm -rf /');
+  assert.deepEqual([unknown.echo, unknown.message.includes('sudo'), unknown.help], ['sudo rm -rf /', true, true], 'An unknown command prints its line and an error that points to help');
+  const missing = await error('cat');
+  assert.deepEqual([missing.echo, missing.message.includes('cat'), missing.help], ['cat', true, true], 'A missing argument prints an error');
+  const bad = await error('lang fr');
+  assert.deepEqual([bad.echo, bad.message.includes('fr'), bad.help], ['lang fr', true, true], 'A wrong argument prints an error');
 }
