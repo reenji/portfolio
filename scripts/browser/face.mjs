@@ -237,4 +237,25 @@ export default async function face({ base, open, desktop }) {
   await page.mouse.move(centre[0], centre[1], { steps: 4 });
   const blinked = await page.waitForFunction(() => document.querySelector('.face-hud').classList.contains('is-blinking'), null, { timeout: 1000 }).then(() => true, () => false);
   assert.ok(blinked && (await page.evaluate(() => window.faceStates.includes('blinking'))), 'The eye frame blinks when the cursor enters it');
+
+  // The breathing is cheap: no style reads while it runs, and no drawing while the opening covers
+  // the face.
+  const quiet = await open(desktop);
+  await quiet.addInitScript(() => {
+    window.styleReads = 0;
+    const read = window.getComputedStyle;
+    window.getComputedStyle = function counted(...args) {
+      window.styleReads += 1;
+      return read.apply(this, args);
+    };
+  });
+  await quiet.goto(`${base}/`);
+  await quiet.waitForTimeout(500);
+  const before = await quiet.evaluate(() => window.styleReads);
+  await quiet.waitForTimeout(600);
+  assert.ok((await quiet.evaluate(() => window.styleReads)) - before <= 1, 'The breathing face reads no styles frame after frame');
+  const covered = await open(desktop, { intro: true });
+  await covered.goto(`${base}/`);
+  await covered.waitForTimeout(300);
+  assert.equal(await changes(covered), false, 'The face does not draw while the opening covers it');
 }
