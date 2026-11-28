@@ -8,9 +8,14 @@ import { INTRO_STEPS, introTotal } from '../lib/intro.js';
 // From the faintest point to the brightest, as on the desk.
 const RAMP = '.,:;-=+*#@';
 
+const SEEN_KEY = 'intro-vista';
+
 export function setupIntro() {
   const intro = document.querySelector('[data-intro]');
   if (!intro) return;
+  // Once per session: a visitor who has seen it goes straight to the desk.
+  if (sessionStorage.getItem(SEEN_KEY)) return;
+  sessionStorage.setItem(SEEN_KEY, '1');
   const timers = [];
   // What each step does besides marking itself; filled in step by step.
   const typed = intro.querySelector('.intro-typed');
