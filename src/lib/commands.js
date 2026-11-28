@@ -38,6 +38,7 @@ export const COMMANDS = [
     arg: (text) => (STACK_FLAGS[text] ? { id: 'stack', arg: STACK_FLAGS[text] } : { error: 'bad-arg', word: text }),
   },
   { id: 'links', words: ['links', 'contato', 'contact'] },
+  { id: 'clear', words: ['clear', 'limpar'] },
   {
     id: 'tema',
     words: ['tema', 'theme'],
