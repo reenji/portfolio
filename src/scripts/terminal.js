@@ -153,6 +153,8 @@ export function setupTerminal() {
     }
     const section = answerFor(command);
     if (!section) return;
+    // stack's flags show one part of it; a bare stack shows both.
+    if (command.id === 'stack') section.querySelectorAll('[data-part]').forEach((part) => { part.hidden = Boolean(command.arg) && part.dataset.part !== command.arg; });
     show(section);
     say((form?.dataset.shown ?? '').replace('{command}', text.trim()));
     if (matchMedia(REDUCE).matches) announce('idle');

@@ -24,6 +24,6 @@
 
 /* Every answer prints, also those still waiting for their command on the desk. */
 @media print {
-  .cmd[hidden] { display: block; }
+  .cmd[hidden], .stack-part[hidden] { display: block; }
   .prompt { display: none; }
 }
