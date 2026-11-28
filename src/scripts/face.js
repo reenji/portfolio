@@ -15,8 +15,11 @@ export function setupFace() {
   const draw = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    canvas.width = width;
-    canvas.height = height;
+    // Sharp on high-density screens: as many canvas pixels as device pixels, drawn in CSS pixels.
+    const ratio = devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
     // One character per point, about as wide as the gap between two points.
     const cell = (width / face.w) * 5;
     context.font = `${Math.max(4, cell * 1.4)}px "Geist Mono", monospace`;
