@@ -9,13 +9,15 @@ import checkIris from './smoke/iris.mjs';
 import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
 import checkProjects from './smoke/projects.mjs';
+import checkTerminal from './smoke/terminal.mjs';
 
 checkCopy();
 checkPages();
 checkIris();
 checkProjects();
+checkTerminal();
 const anchors = checkLinks();
 checkInline();
 checkFonts();
 
-console.log(`Site smoke tests passed: ${pages.length} pages in ${locales.length} languages, ${slugs.length} projects, ${anchors} in-page anchors, the iris, the CSP hash and the fonts.`);
+console.log(`Site smoke tests passed: ${pages.length} pages in ${locales.length} languages, ${slugs.length} projects, ${anchors} in-page anchors, the iris, the terminal's answers, the CSP hash and the fonts.`);
