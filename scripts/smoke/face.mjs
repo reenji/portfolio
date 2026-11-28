@@ -26,7 +26,6 @@ export default function checkFace() {
 
   // The readouts beside the eye are labelled in the page's language.
   for (const { lang } of locales) {
-    if (lang === 'en') continue;
     const label = page(lang, '/').html.match(/<span class="face-readout-label">([^<]*)<\/span>/)?.[1];
     assert.equal(decodeHtml(label ?? ''), site.locales[lang].face.pointer, `${lang} readouts are labelled`);
   }

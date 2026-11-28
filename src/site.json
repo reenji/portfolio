@@ -195,7 +195,8 @@
       },
       "face": {
         "alt": "reenji's face drawn in dots of light, from the forehead to the tip of the nose",
-        "caption": "the face, in dots taken from a photo"
+        "caption": "the face, in dots taken from a photo",
+        "pointer": "pointer"
       },
       "desk": {
         "terminal": "Terminal session",
