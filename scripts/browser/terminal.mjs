@@ -142,4 +142,17 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     walk.push(await page.inputValue('#prompt-input'));
   }
   assert.deepEqual(walk, ['whoami', 'stack', 'stack', 'whoami', ''], 'Up and down walk the prompt history');
+
+  // Tab completes a command or, after cat, a project, and keeps the focus in the field. Where
+  // several fit it completes what they share.
+  await page.goto(`${base}/`);
+  const tab = async (typed) => {
+    await page.fill('#prompt-input', typed);
+    await page.press('#prompt-input', 'Tab');
+    return { value: await page.inputValue('#prompt-input'), focus: await page.evaluate(() => document.activeElement?.id) };
+  };
+  assert.deepEqual(await tab('he'), { value: 'help', focus: 'prompt-input' }, 'Tab completes a command');
+  assert.deepEqual(await tab('cat j'), { value: 'cat jarvis', focus: 'prompt-input' }, 'Tab completes a project after cat');
+  assert.deepEqual(await tab('cl'), { value: 'clear', focus: 'prompt-input' }, 'Tab completes a command among several that start alike');
+  assert.deepEqual(await tab('co'), { value: 'conta', focus: 'prompt-input' }, 'Tab completes what several commands share');
 }
