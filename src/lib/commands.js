@@ -10,6 +10,8 @@ const FOLDERS = { projetos: 'projetos', links: 'links' };
 // stack shows one group with a flag, in either language.
 // The two themes, named in either language.
 const THEMES = { claro: 'claro', light: 'claro', escuro: 'escuro', dark: 'escuro' };
+// The site's two languages, as lang names them and as the site's locales do.
+const LANGUAGES = { en: 'en', pt: 'pt-BR' };
 const STACK_FLAGS = { '--linguagens': 'languages', '--languages': 'languages', '--ferramentas': 'tools', '--tools': 'tools' };
 
 // Each command, with the words that start it in both languages. A command that takes an argument
@@ -41,6 +43,12 @@ export const COMMANDS = [
     words: ['tema', 'theme'],
     needsArg: true,
     arg: (text) => (THEMES[text] ? { id: 'tema', arg: THEMES[text] } : { error: 'bad-arg', word: text }),
+  },
+  {
+    id: 'lang',
+    words: ['lang'],
+    needsArg: true,
+    arg: (text) => (LANGUAGES[text] ? { id: 'lang', arg: LANGUAGES[text] } : { error: 'bad-arg', word: text }),
   },
   {
     id: 'ls',
