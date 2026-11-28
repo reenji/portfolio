@@ -14,9 +14,9 @@ const ui = copyFor(lang);
 ---
 
 <header class="topbar" data-topbar>
-  <a class="topbar-name" href={localePath(lang, "/")} translate="no">{person.name}</a>
-  <nav class="topbar-tools" aria-label={ui.a11y.nav}>
-    <a class="topbar-github" href={person.github} translate="no">github</a>
+  <a class="topbar-name" href={localePath(lang, "/")}><span translate="no">{person.name}</span><span class="sr-only">{ui.topbar.home}</span></a>
+  <nav class="topbar-tools" aria-label={ui.topbar.label}>
+    <a class="topbar-github" href={person.github}><span translate="no">github</span><span class="sr-only">{ui.topbar.github}</span></a>
     <LanguageSwitcher lang={lang} path={path} />
     <!-- Its name stays "light theme"; aria-pressed says whether it is on. The page script sets it. -->
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">

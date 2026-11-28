@@ -23,6 +23,11 @@
       "theme": {
         "light": "Tema claro"
       },
+      "topbar": {
+        "label": "Atalhos",
+        "home": ", voltar ao início",
+        "github": ", perfil no GitHub"
+      },
       "nav": {
         "works": "Trabalhos",
         "about": "Sobre",
