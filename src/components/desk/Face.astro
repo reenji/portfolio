@@ -1,16 +1,19 @@
 ---
 import face from "../../data/rosto.json";
-import { person } from "../../i18n/copy";
+import { copyFor } from "../../i18n/copy";
+import type { Locale } from "../../i18n/paths";
 
 // The face area: the owner's face drawn in points (src/data/rosto.json, from npm run rosto). The
 // page script draws it on the canvas; until then, and without the script, the still face shows.
 // The eye frame sits over the eye in the face's own coordinates, so it scales with it.
+const { lang } = Astro.props as { lang: Locale };
+const copy = copyFor(lang).face;
 const { w, h, eye } = face;
 ---
 
 <figure class="face" data-region="face">
   <div class="face-stage">
-    <img class="face-still" src="/rosto.svg" alt={person.name} width={w} height={h} decoding="async" />
+    <img class="face-still" src="/rosto.svg" alt={copy.alt} width={w} height={h} decoding="async" />
     <canvas data-face-canvas aria-hidden="true"></canvas>
     <div class="face-hud" aria-hidden="true">
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet">
@@ -18,4 +21,5 @@ const { w, h, eye } = face;
       </svg>
     </div>
   </div>
+  <figcaption class="face-caption">{copy.caption}</figcaption>
 </figure>

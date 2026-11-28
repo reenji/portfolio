@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { attribute, locales, page, root } from './helpers.mjs';
+import { attribute, decodeHtml, locales, page, root, site } from './helpers.mjs';
 
 // The face area of the home: a canvas the script draws on, the still face for pages without it,
 // with its alt text, and the eye frame over the eye, hidden from screen readers.
@@ -16,6 +16,11 @@ export default function checkFace() {
     const still = figure.match(/<img\b[^>]*\bclass="face-still"[^>]*>/)?.[0];
     assert.equal(attribute(still ?? '', /<img\b[^>]*>/, 'src'), '/rosto.svg', `${lang} face has the still image`);
     assert.ok(attribute(still ?? '', /<img\b[^>]*>/, 'alt'), `${lang} still face has alt text`);
+    if (lang === 'pt-BR') {
+      const copy = site.locales[lang].face;
+      assert.equal(attribute(still, /<img\b[^>]*>/, 'alt'), copy.alt, `${lang} still face describes itself`);
+      assert.equal(decodeHtml(figure.match(/<figcaption class="face-caption">([\s\S]*?)<\/figcaption>/)?.[1] ?? '').trim(), copy.caption, `${lang} face has its caption`);
+    }
     assert.match(figure, /<div class="face-hud" aria-hidden="true">[\s\S]*class="face-eye"/, `${lang} face has the eye frame, hidden from screen readers`);
   }
 }
