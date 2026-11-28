@@ -16,5 +16,10 @@ export default function checkFonts() {
   const fonts = [...css.matchAll(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g)].map((match) => match[1]);
   assert.ok(fonts.some((url) => url.includes('/geist-latin')) && fonts.some((url) => url.includes('/geist-mono-latin')), 'Geist and Geist Mono are served by the site');
   for (const url of fonts) assert.ok(existsSync(join(root, url.slice(1))), `Font file exists: ${url}`);
+  // The body reads in mono, so the mono font is the one fetched before the first paint.
+  for (const [path, html] of allHtml) {
+    const preloads = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((match) => match[1]);
+    assert.deepEqual(preloads, ['/fonts/geist-mono-latin.woff2'], `${path} preloads the mono font only`);
+  }
   for (const license of ['OFL-Geist.txt', 'OFL-Geist-Mono.txt']) assert.ok(existsSync(join(root, 'fonts', license)), `Font license ships with the site: ${license}`);
 }
