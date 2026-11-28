@@ -68,7 +68,7 @@ export function parseCommand(input, slugs) {
   const [word, ...rest] = input.replace(/^:/, '').split(' ');
   const text = rest.join(' ');
   const command = COMMANDS.find(({ words }) => words.includes(word));
-  if (!command) return { error: 'unknown', word: input };
+  if (!command) return { error: 'unknown', word };
   if (!text) return command.needsArg ? { error: 'missing-arg', word } : { id: command.id };
   return command.arg ? command.arg(text, slugs) : { id: command.id };
 }
