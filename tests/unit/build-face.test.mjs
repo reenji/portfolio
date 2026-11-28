@@ -42,3 +42,14 @@ test('the crop leaves the bottom of the image out', async () => {
   assert.deepEqual([face.w, face.h], [40, 20]);
   assert.ok(face.points.every(([, , b]) => b < 9), 'No point of the white band is left');
 });
+
+test('the file gives the size and the eye in the crop, not in the photo', async () => {
+  const input = await plain('eye.png', 40, 40, 200);
+  const json = join(folder, 'eye.json');
+  // The eye at (0.5, 0.25) of the photo, radius 0.05 of its width; the crop is the left half
+  // shifted down by a quarter.
+  await buildFace({ input, json, svg: join(folder, 'eye.svg'), crop: { left: 0.25, top: 0.125, width: 0.5, height: 0.5 }, eye: { x: 0.5, y: 0.25, r: 0.05 }, step: 4, threshold: 0 });
+  const face = JSON.parse(readFileSync(json, 'utf8'));
+  assert.deepEqual([face.w, face.h], [20, 20]);
+  assert.deepEqual(face.eye, { x: 0.5, y: 0.25, r: 0.1 });
+});
