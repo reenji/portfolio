@@ -127,6 +127,10 @@
         "light": "Light theme"
       },
       "terminal": {
+        "prompt": {
+          "label": "Type a command",
+          "placeholder": "type help and press Enter"
+        },
         "whoami": {
           "about": "about me"
         },
