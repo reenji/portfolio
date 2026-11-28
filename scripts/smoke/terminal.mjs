@@ -139,4 +139,15 @@ export default function checkTerminal() {
       else assert.equal(row, undefined, `${lang} ls links/ leaves out the empty ${key}`);
     }
   }
+
+  // help: every command, those with an answer on the page as a link to it that the terminal can
+  // run (data-run); the theme, language and clear commands by name.
+  const runs = [['help', 'help'], ['whoami', 'whoami'], ['fetch', `fetch ${name}`], ['projetos', 'ls projetos/'], ['stack', 'stack'], ['links', 'ls links/']];
+  for (const { lang } of locales) {
+    const help = command(page(lang, '/').html, 'help');
+    for (const [id, input] of runs) {
+      assert.match(help, new RegExp(`<a\\b(?=[^>]*\\bdata-run="${input}")(?=[^>]*\\bhref="#cmd-${id}")[^>]*>`), `${lang} help links ${input} to its answer`);
+    }
+    for (const word of ['cat', 'tema', 'lang', 'clear']) assert.ok(text(help).includes(word), `${lang} help names ${word}`);
+  }
 }
