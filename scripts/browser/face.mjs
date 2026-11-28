@@ -36,4 +36,25 @@ export default async function face({ base, open, desktop }) {
   assert.equal(after.width, after.expected, 'The face redraws at its new size after a resize');
   assert.ok((await picture(page)).inked > 300, 'The redrawn face is drawn');
   await page.setViewportSize(desktop.viewport);
+
+  // The face breathes while it is seen, and stops drawing off screen and in a hidden tab.
+  const changes = async (target) => {
+    const before = (await picture(target)).print;
+    await target.waitForTimeout(400);
+    return (await picture(target)).print !== before;
+  };
+  await page.goto(`${base}/`);
+  assert.ok(await changes(page), 'The face breathes while it is seen');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.waitForTimeout(100);
+  assert.equal(await changes(page), false, 'The face stops drawing in a hidden tab');
+  const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await phone.goto(`${base}/`);
+  await phone.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await phone.waitForTimeout(200);
+  assert.equal(await changes(phone), false, 'The face stops drawing off screen');
 }
