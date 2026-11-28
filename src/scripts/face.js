@@ -94,6 +94,10 @@ export function setupFace() {
     context = canvas.getContext('2d');
   } catch {}
   if (!context) return;
+  // Read once, not every frame: the ink (again on a theme switch) and whether this is a phone
+  // (again on a resize).
+  let ink = getComputedStyle(figure).color;
+  let phone = matchMedia('(max-width: 899px)').matches;
   let width = 0;
   let height = 0;
 
@@ -116,9 +120,9 @@ export function setupFace() {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     // The page's ink: light on the dark theme, dark on the light one.
-    context.fillStyle = getComputedStyle(figure).color;
+    context.fillStyle = ink;
     // A phone draws every other point: half the work, on a face a third the size.
-    const every = matchMedia('(max-width: 899px)').matches ? 2 : 1;
+    const every = phone ? 2 : 1;
     face.points.forEach(([x, y, b], index) => {
       if (index % every) return;
       context.globalAlpha = still ? 1 : 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
@@ -134,7 +138,9 @@ export function setupFace() {
   let running = 0;
   // With reduced motion it is drawn once and stays still.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = () => !still && onScreen && document.visibilityState !== 'hidden';
+  // Nor while the opening covers it.
+  const intro = document.querySelector('[data-intro]');
+  const seen = () => !still && onScreen && document.visibilityState !== 'hidden' && (!intro || intro.hidden);
   const frame = (time) => {
     running = 0;
     if (!seen()) return;
@@ -157,9 +163,15 @@ export function setupFace() {
   }).observe(canvas);
   document.addEventListener('visibilitychange', play);
   // A theme switch changes the ink: draw again in the new one.
-  document.addEventListener('theme:change', () => draw(last));
+  document.addEventListener('theme:change', () => {
+    ink = getComputedStyle(figure).color;
+    draw(last);
+  });
+  // The opening ends: start breathing.
+  if (intro) new MutationObserver(play).observe(intro, { attributes: true, attributeFilter: ['hidden'] });
   // A new size (window, layout, rotation) redraws at that size.
   new ResizeObserver(() => {
+    phone = matchMedia('(max-width: 899px)').matches;
     fit();
     draw(last);
   }).observe(canvas);
