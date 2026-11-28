@@ -36,6 +36,7 @@ export default async function face({ base, open, desktop }) {
   await page.goto(`${base}/`);
   await page.waitForFunction(() => document.querySelector('.face')?.classList.contains('is-drawn'), null, { timeout: 3000 }).catch(() => {});
   assert.ok((await picture(page)).inked > 1000, 'The canvas draws the face after load');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.face-still')).visibility), 'hidden', 'Once drawn, the canvas replaces the still face');
 
   // A new size redraws the face at that size, sharp: as many canvas pixels as device pixels.
   const sized = () => page.evaluate(() => {

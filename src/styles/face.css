@@ -26,3 +26,6 @@
   .face { grid-area: face; justify-self: center; width: min(240px, 100%); padding: 16px 16px 0; }
   .face-caption { text-align: center; }
 }
+
+/* Once the canvas has drawn, it replaces the still face, which keeps its place for the size. */
+.face.is-drawn .face-still { visibility: hidden; }
