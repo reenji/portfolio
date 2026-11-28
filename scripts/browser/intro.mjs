@@ -31,7 +31,9 @@ export default async function intro({ base, open, desktop }) {
     await target.goto(`${base}/`);
     await target.waitForTimeout(400);
     await act(target);
-    assert.equal(await target.evaluate(() => document.querySelector('[data-intro]').hidden), true, `A ${label} skips the opening`);
+    // A wheel event reaches the page a moment after Playwright sends it.
+    const skipped = await target.waitForFunction(() => document.querySelector('[data-intro]').hidden, null, { timeout: 500 }).then(() => true, () => false);
+    assert.ok(skipped, `A ${label} skips the opening`);
   }
   const touch = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, { intro: true });
   await touch.goto(`${base}/`);

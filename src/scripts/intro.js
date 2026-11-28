@@ -14,6 +14,7 @@ export function setupIntro() {
   const timers = [];
   // What each step does besides marking itself; filled in step by step.
   const typed = intro.querySelector('.intro-typed');
+  const skip = document.querySelector('[data-intro-skip]');
   const stage = intro.querySelector('.intro-stage');
 
   // The face's points fly in from all over the window and settle into the face, centred on the
@@ -116,12 +117,17 @@ export function setupIntro() {
     timers.forEach(clearTimeout);
     skips.forEach(([type, listener]) => removeEventListener(type, listener, true));
     stage.replaceChildren();
+    if (skip) skip.hidden = true;
     intro.hidden = true;
     intro.classList.remove('is-leaving');
     delete intro.dataset.step;
   };
 
   intro.hidden = false;
+  if (skip) {
+    skip.hidden = false;
+    skip.addEventListener('click', () => end());
+  }
   skips.forEach(([type, listener]) => addEventListener(type, listener, { capture: true, passive: true }));
   for (const step of INTRO_STEPS) {
     timers.push(setTimeout(() => {
