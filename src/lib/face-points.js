@@ -5,6 +5,7 @@
 // facePoints(gray: Uint8Array, width, height, { step, threshold }) → [x, y, b][]
 //   x, y: 0 to 1, three decimals; b: brightness bucket, 0 to 9.
 export function facePoints(gray, width, height, { step, threshold }) {
+  const round = (value) => Math.round(value * 1000) / 1000;
   const points = [];
   for (let top = 0; top + step <= height; top += step) {
     for (let left = 0; left + step <= width; left += step) {
@@ -12,7 +13,7 @@ export function facePoints(gray, width, height, { step, threshold }) {
       for (let y = top; y < top + step; y += 1) for (let x = left; x < left + step; x += 1) sum += gray[y * width + x];
       const brightness = sum / (step * step);
       if (brightness < threshold) continue;
-      points.push([left + step / 2, top + step / 2, Math.min(9, Math.floor((brightness * 10) / 256))]);
+      points.push([round((left + step / 2) / width), round((top + step / 2) / height), Math.min(9, Math.floor((brightness * 10) / 256))]);
     }
   }
   return points;
