@@ -20,3 +20,9 @@
   .face { grid-area: panel; justify-self: end; align-self: center; width: min(30%, 200px); margin-right: 24px; }
   .face-caption { display: none; }
 }
+
+/* On a phone the face opens the session, smaller, centred above the panel. */
+@media (max-width: 899px) {
+  .face { grid-area: face; justify-self: center; width: min(240px, 100%); padding: 16px 16px 0; }
+  .face-caption { text-align: center; }
+}
