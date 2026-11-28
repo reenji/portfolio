@@ -1,6 +1,6 @@
 # Portfólio
 
-Site pessoal estático feito com Astro, em português na raiz e em inglês sob `/en/`. A página inicial tem o topo com a íris de commits, uma faixa de tecnologias, os trabalhos selecionados, "Sobre mim", skills e ferramentas e o contato. Cada projeto tem uma página própria com ficha, imagem, texto e histórico.
+Site pessoal estático feito com Astro, em português na raiz e em inglês sob `/en/`. A página inicial é uma área de trabalho: a barra do topo, o painel com a íris de commits e um terminal com as respostas de cada comando (quem eu sou, os números do Git, os projetos, as skills, os contatos). Cada projeto tem uma página própria com ficha, imagem, texto e histórico.
 
 Até 27/11/2026 este repositório guardava o site e o backend do Argus. Eles continuam no histórico do Git: o último estado do Argus é o commit `a68a5a3`.
 
@@ -48,6 +48,33 @@ O olho do topo é desenhado com o histórico do Git deste repositório ([`src/li
 
 O build lê o `git log` direto, então a íris ganha traços a cada commit. Onde o histórico completo não existe (clone raso ou a imagem Docker, que não leva o `.git`), o build usa a cópia salva em [`src/data/iris.json`](./src/data/iris.json). Atualize essa cópia de vez em quando com `npm run iris`. O CI busca o histórico completo.
 
+## Temas
+
+O tema escuro é o padrão: fundo preto, texto `#FAFAF8`. O claro é a paleta anterior do site, com fundo `#FAFAF8`, e fica em `html[data-theme="claro"]`. As cores dos dois estão em [`src/styles/tokens.css`](./src/styles/tokens.css).
+
+O botão de meia-lua na barra do topo troca o tema, e o comando `:tema claro` (ou `:tema escuro`) faz o mesmo no terminal. A escolha fica salva no navegador (`localStorage.tema`) e vale na próxima visita e no outro idioma. O script inline do `<head>` aplica o tema salvo antes da primeira pintura, então a página não pisca em preto. Na impressão o papel é sempre branco, com o tema claro.
+
+## O terminal
+
+Todas as respostas do terminal já estão no HTML, cada uma numa seção com o título da linha de comando (`reenji@dev ~ › whoami`). Sem JavaScript elas aparecem uma embaixo da outra. Com JavaScript, no computador (900 px ou mais) a sessão começa com `whoami`, `fetch` e `ls links/`, e as outras esperam o seu comando; no celular todas ficam na ordem da página, e um comando rola até a resposta.
+
+| Comando | O que mostra |
+| --- | --- |
+| `help`, `ajuda` | A lista de comandos. Cada um com resposta na página é um link que o roda. |
+| `whoami`, `sobre` | O nome, a profissão, a apresentação e o texto de "Sobre mim". |
+| `fetch` | Commits, arquivos alterados, primeiro e último commit, projetos e versões publicadas. Os números saem do Git e dos arquivos de projeto. |
+| `ls projetos/`, `projetos`, `projects` | A lista de projetos, com link para cada página. |
+| `cat projetos/<slug>.md`, `cat <slug>` | Resumo, ficha, `git log` do histórico e o link para a página do projeto. |
+| `stack`, `stack --linguagens`, `stack --ferramentas` | Os grupos de skills: as linguagens primeiro, depois os outros grupos. |
+| `ls links/`, `links`, `contato`, `contact` | Só os contatos preenchidos em `person`. |
+| `:tema claro`, `:tema escuro` (ou `theme light`, `theme dark`) | Troca o tema. |
+| `lang en`, `lang pt` | Vai para a mesma página no outro idioma. |
+| `clear`, `limpar` | Limpa o terminal. |
+
+Maiúsculas e espaços extras não importam. Um comando desconhecido, ou um argumento que falta ou não existe, imprime uma linha de erro com um link para `help`. No campo, ↑ e ↓ andam pelo histórico e Tab completa comandos e projetos. Com o foco dentro da área de trabalho, `:` leva ao campo; dentro de um campo de texto o `:` é só um caractere.
+
+O interpretador fica em [`src/lib/commands.js`](./src/lib/commands.js) e não sabe nada da página. Quem mostra as respostas é [`src/scripts/terminal.js`](./src/scripts/terminal.js), que também avisa o resto da área de trabalho pelos eventos `terminal:state` (digitando ou parado) e `desk:shown` (a resposta na tela, o caminho e a posição na roda), e roda comandos que chegam por `desk:run`.
+
 ## Idiomas
 
 Cada página é gerada nos dois idiomas, já com `lang`, título, Open Graph, canonical e `hreflang`. As rotas por idioma ficam em [`src/i18n/paths.ts`](./src/i18n/paths.ts).
@@ -84,9 +111,9 @@ Depois de mudar as regras de conteúdo em `src/lib/schemas.js`, apague a pasta `
 
 ## Animações e segurança
 
-Quem pede menos movimento no sistema, ou navega sem JavaScript, vê a página inteira e parada. Se o script não carregar, uma regra de CSS mostra o topo depois de 3 segundos.
+Quem pede menos movimento no sistema, ou navega sem JavaScript, vê a página inteira e parada: sem digitação no terminal, e o cursor do campo não pisca. O cursor para de piscar depois de 5 segundos de qualquer jeito. Se o script não carregar, uma regra de CSS mostra a íris depois de 3 segundos.
 
-O CSP não aceita código inline: nenhuma tag `<style>` nem atributo `style` no HTML. O único script inline, em [`src/layouts/Base.astro`](./src/layouts/Base.astro), marca a página com a classe `js` antes da primeira pintura e é liberado pelo hash SHA-256. Se mudar esse script, atualize o hash em `public/_headers`, `docker/nginx.conf` e `scripts/validate-security-headers.mjs`; o `test:smoke` mostra o valor esperado.
+O CSP não aceita código inline: nenhuma tag `<style>` nem atributo `style` no HTML. O único script inline, em [`src/layouts/Base.astro`](./src/layouts/Base.astro), marca a página com a classe `js` e aplica o tema salvo antes da primeira pintura, e é liberado pelo hash SHA-256. O script da página sempre sai como arquivo, por menor que fique (`assetsInlineLimit: 0` em `astro.config.mjs`). Se mudar esse script, atualize o hash em `public/_headers`, `docker/nginx.conf` e `scripts/validate-security-headers.mjs`; o `test:smoke` mostra o valor esperado.
 
 As fontes Geist e Geist Mono são servidas pelo próprio site, com as licenças: veja [`public/fonts/README.md`](./public/fonts/README.md).
 
