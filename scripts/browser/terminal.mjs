@@ -237,8 +237,9 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   // a command scrolls to its answer, clear of the top bar.
   const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await phone.goto(`${base}/`);
-  const order = ['whoami', 'fetch', 'projetos', ...slugs.map((slug) => `cat-${slug}`), 'stack', 'links', 'help'];
-  assert.deepEqual(await shown(phone), order, 'A phone shows every answer in the order of the page');
+  // The projects lead to their own pages there, so the cat answers wait for their command.
+  const order = ['whoami', 'fetch', 'projetos', 'stack', 'links', 'help'];
+  assert.deepEqual(await shown(phone), order, 'A phone shows every answer but the cats, in the order of the page');
   await run(phone, 'stack');
   await phone.waitForFunction(() => {
     const title = document.querySelector('#cmd-stack-title').getBoundingClientRect();
@@ -319,4 +320,8 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   await broken.goto(`${base}/#cmd-%E0`);
   await broken.waitForFunction(() => document.documentElement.classList.contains('is-ready'), null, { timeout: 3000 }).catch(() => {});
   assert.deepEqual([errors, await broken.evaluate(() => document.documentElement.classList.contains('is-ready'))], [[], true], 'A malformed link breaks nothing');
+
+  // A cat typed on a phone still shows its answer, in its place in the page.
+  await run(phone, `cat ${slugs[0]}`);
+  assert.deepEqual(await shown(phone), ['whoami', 'fetch', 'projetos', `cat-${slugs[0]}`, 'stack', 'links', 'help'], 'cat on a phone shows that project in its place');
 }
