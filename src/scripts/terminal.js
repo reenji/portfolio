@@ -11,13 +11,7 @@ const REDUCE = '(prefers-reduced-motion: reduce)';
 // The command line types itself in at this pace, and never takes longer than TYPE_MAX.
 const TYPE_STEP = 35;
 const TYPE_MAX = 600;
-// The error lines, until the page gives them in its language (data-error-* on the prompt). {word}
-// is what was typed wrong; {help} becomes a link that runs help.
-const ERRORS = {
-  unknown: 'command not found: {word}. Type {help} to see the commands.',
-  'missing-arg': '{word}: missing argument. Type {help} to see how to use it.',
-  'bad-arg': 'invalid argument: {word}. Type {help} to see the options.',
-};
+
 // The answers the desk starts with, in this order.
 const START = ['whoami', 'fetch', 'links'];
 
@@ -92,7 +86,9 @@ export function setupTerminal() {
   // Prints a command that did not run: its line, as typed, and an error under it with help one
   // click away. Built from text nodes: what was typed is never read as HTML.
   const prompt = transcript.querySelector('.cmd-prompt')?.textContent ?? '';
-  const templates = { unknown: form?.dataset.errorUnknown, 'missing-arg': form?.dataset.errorMissing, 'bad-arg': form?.dataset.errorBad };
+  // The error lines in the page's language, from the prompt (data-error-*). {word} is what was
+  // typed wrong; {help} becomes a link that runs help.
+  const templates = { unknown: form?.dataset.errorUnknown ?? '', 'missing-arg': form?.dataset.errorMissing ?? '', 'bad-arg': form?.dataset.errorBad ?? '' };
   const printError = (text, { error, word }) => {
     const block = document.createElement('div');
     block.className = 'cmd-echo';
@@ -108,8 +104,7 @@ export function setupTerminal() {
     const message = document.createElement('p');
     message.className = 'cmd-error';
     message.setAttribute('role', 'status');
-    const template = templates[error] || ERRORS[error];
-    template.split(/(\{word\}|\{help\})/).forEach((part) => {
+    templates[error].split(/(\{word\}|\{help\})/).forEach((part) => {
       if (part === '{word}') message.append(word);
       else if (part === '{help}') {
         const help = document.createElement('a');
