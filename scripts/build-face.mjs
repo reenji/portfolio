@@ -8,8 +8,18 @@ import { writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { facePoints } from '../src/lib/face-points.js';
 
-export async function buildFace({ input, json, step, threshold }) {
-  const { data, info } = await sharp(input).grayscale().raw().toBuffer({ resolveWithObject: true });
+// The crop is a box in fractions of the photo (left, top, width, height): the head above the
+// mouth, leaving out what is below it.
+export async function buildFace({ input, json, crop, step, threshold }) {
+  const image = sharp(input);
+  const { width, height } = await image.metadata();
+  const box = {
+    left: Math.round(crop.left * width),
+    top: Math.round(crop.top * height),
+    width: Math.round(crop.width * width),
+    height: Math.round(crop.height * height),
+  };
+  const { data, info } = await image.extract(box).grayscale().raw().toBuffer({ resolveWithObject: true });
   const points = facePoints(data, info.width, info.height, { step, threshold });
   writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, points })}\n`);
   return { points: points.length };
