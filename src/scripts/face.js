@@ -14,7 +14,12 @@ export function setupFace() {
   const figure = document.querySelector('.face');
   const canvas = figure?.querySelector('[data-face-canvas]');
   if (!canvas) return;
-  const context = canvas.getContext('2d');
+  // A canvas that cannot draw (disabled, out of memory, blocked) leaves the still face.
+  let context = null;
+  try {
+    context = canvas.getContext('2d');
+  } catch {}
+  if (!context) return;
   let width = 0;
   let height = 0;
 
