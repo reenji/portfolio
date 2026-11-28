@@ -5,6 +5,7 @@ import { desktop, overflowPast, root, serve, site, slugs, startBrowser } from '.
 import answers from './browser/answers.mjs';
 import desk from './browser/desk.mjs';
 import face from './browser/face.mjs';
+import intro from './browser/intro.mjs';
 import language from './browser/language.mjs';
 import notFound from './browser/notfound.mjs';
 import opening from './browser/opening.mjs';
@@ -33,6 +34,7 @@ try {
   await topbar(ctx);
   await desk(ctx);
   await face(ctx);
+  await intro(ctx);
   await answers(ctx);
   await terminal(ctx);
   await language(ctx);
