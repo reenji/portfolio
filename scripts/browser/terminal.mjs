@@ -19,5 +19,11 @@ export default async function terminal({ base, open, site, desktop }) {
       };
     });
     assert.deepEqual({ ...prompt, label: Boolean(prompt.label) }, { form: true, afterTranscript: true, input: true, label: true }, `${path} ends the terminal with a labelled prompt`);
+    // The label says what the field is for, after the visible prompt; the placeholder suggests a
+    // first command.
+    if (lang === 'en') continue;
+    const copy = site.locales[lang].terminal.prompt;
+    assert.ok(prompt.label.endsWith(copy.label), `${lang} prompt label says what it is for`);
+    assert.equal(await page.getAttribute('#prompt-input', 'placeholder'), copy.placeholder, `${lang} prompt suggests a first command`);
   }
 }

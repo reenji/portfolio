@@ -21,6 +21,10 @@
         "light": "Tema claro"
       },
       "terminal": {
+        "prompt": {
+          "label": "Digite um comando",
+          "placeholder": "digite help e aperte Enter"
+        },
         "whoami": {
           "about": "sobre mim"
         },
