@@ -4,6 +4,13 @@
 // (npm run rosto).
 //
 // buildFace({ input, json, svg, crop, step, threshold }) → Promise<{ points: number }>
-export async function buildFace(options) {
-  return { points: 0 };
+import { writeFileSync } from 'node:fs';
+import sharp from 'sharp';
+import { facePoints } from '../src/lib/face-points.js';
+
+export async function buildFace({ input, json, step, threshold }) {
+  const { data, info } = await sharp(input).grayscale().raw().toBuffer({ resolveWithObject: true });
+  const points = facePoints(data, info.width, info.height, { step, threshold });
+  writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, points })}\n`);
+  return { points: points.length };
 }
