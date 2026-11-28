@@ -5,5 +5,7 @@
 //   → { commits, changes, first, last, projects, releases }
 export function fetchStats(iris, projects) {
   const { commits, changes, first, last } = iris;
-  return { commits, changes, first, last };
+  // A history entry without a version is a note, not a release.
+  const releases = projects.reduce((total, { data }) => total + data.history.filter((entry) => entry.version).length, 0);
+  return { commits, changes, first, last, projects: projects.length, releases };
 }
