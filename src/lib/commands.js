@@ -5,10 +5,17 @@
 // parseCommand(input, slugs) → { id, arg? } | { error: 'unknown' | 'missing-arg' | 'bad-arg', word }
 // complete(prefix, slugs) → string[]
 
-export const COMMANDS = [];
+// Each command, with the words that start it in both languages.
+export const COMMANDS = [
+  { id: 'help', words: ['help', 'ajuda'] },
+];
 
+// Reads one command. The first word picks the command; the rest is its argument.
 export function parseCommand(input, slugs) {
-  return { error: 'unknown', word: input };
+  const [word, ...rest] = input.split(' ');
+  const command = COMMANDS.find(({ words }) => words.includes(word));
+  if (!command) return { error: 'unknown', word: input };
+  return { id: command.id };
 }
 
 export function complete(prefix, slugs) {
