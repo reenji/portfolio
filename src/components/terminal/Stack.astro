@@ -17,6 +17,7 @@ const { languages, tools } = stackGroups(ui.skills.groups);
   {
     languages && (
       <div class="stack-part" data-part="languages">
+        <p class="cmd-comment"># {ui.stack.languages}</p>
         <div class="stack-group">
           <h3>{languages.title}</h3>
           <ul>{languages.items.map((item) => <li>{item}</li>)}</ul>
@@ -25,6 +26,7 @@ const { languages, tools } = stackGroups(ui.skills.groups);
     )
   }
   <div class="stack-part" data-part="tools">
+    <p class="cmd-comment"># {ui.stack.tools}</p>
     {
       tools.map(({ id, title, items }) => (
         <div class="stack-group" data-group={id}>
