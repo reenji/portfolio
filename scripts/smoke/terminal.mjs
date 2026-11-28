@@ -35,4 +35,11 @@ export default function checkTerminal() {
       assert.equal(decodeHtml(line.match(/<code class="cmd-input"[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? ''), input, `${lang} ${id} command line shows: ${input}`);
     }
   }
+
+  // whoami: the name, the role, the introduction and the "about me" text.
+  for (const { lang } of locales) {
+    const ui = site.locales[lang];
+    const whoami = text(command(page(lang, '/').html, 'whoami'));
+    for (const copy of [name, ui.hero.role, ui.hero.intro, ui.about.text]) assert.ok(whoami.includes(copy), `${lang} whoami prints: ${copy}`);
+  }
 }
