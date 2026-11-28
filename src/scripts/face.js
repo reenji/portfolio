@@ -44,7 +44,10 @@ export function setupFace() {
     context.textBaseline = 'middle';
     // The page's ink: light on the dark theme, dark on the light one.
     context.fillStyle = getComputedStyle(figure).color;
+    // A phone draws every other point: half the work, on a face a third the size.
+    const every = matchMedia('(max-width: 899px)').matches ? 2 : 1;
     face.points.forEach(([x, y, b], index) => {
+      if (index % every) return;
       context.globalAlpha = still ? 1 : 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
       context.fillText(RAMP[b], x * width, y * height);
     });
