@@ -63,3 +63,8 @@ test('the still SVG has the crop as its view box and one circle per point', asyn
   assert.equal((text.match(/<circle /g) ?? []).length, points);
   assert.match(text, /<circle cx="4" cy="4" r="[\d.]+"/);
 });
+
+test('a missing photo stops with its path in the message', async () => {
+  const input = join(folder, 'no-photo.webp');
+  await assert.rejects(buildFace({ input, json: join(folder, 'x.json'), svg: join(folder, 'x.svg'), crop: whole, step: 4, threshold: 0 }), (error) => error.message.includes(input) && /assets-src\/README\.md/.test(error.message));
+});
