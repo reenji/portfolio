@@ -15,6 +15,8 @@ export function setupIntro() {
   if (!intro) return;
   // Nothing moves for a visitor who asks for less motion: the desk at once.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // A link to one of the terminal's answers came for that answer: no opening in its way.
+  if (location.hash.startsWith('#cmd-')) return;
   // Once per session: a visitor who has seen it goes straight to the desk. Storage can be blocked
   // (private windows, strict settings): then it plays and ends as usual, just not remembered.
   try {
