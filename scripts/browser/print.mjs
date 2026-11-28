@@ -19,7 +19,8 @@ export default async function print({ base, open, desktop }) {
     const terminal = document.querySelector('#terminal');
     return {
       whole: getComputedStyle(terminal).overflowY === 'visible' && terminal.scrollHeight <= terminal.clientHeight + 1,
-      answers: [...document.querySelectorAll('#terminal .cmd')].every(opaque),
+      // On the desk some answers wait for their command; paper gets them all.
+      answers: [...document.querySelectorAll('#terminal .cmd')].every((section) => opaque(section) && section.getBoundingClientRect().height > 0),
       dark: ink(document.querySelector('.whoami-name')) && ink(document.querySelector('.whoami-about')) && ink(document.querySelector('.cmd-input')) && ink(document.querySelector('#cmd-links a')),
       paper: getComputedStyle(document.body).backgroundColor === 'rgb(250, 250, 248)' || getComputedStyle(document.body).backgroundColor === 'rgb(255, 255, 255)',
       topbar: getComputedStyle(document.querySelector('[data-topbar]')).display === 'none',
