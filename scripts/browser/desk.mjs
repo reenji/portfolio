@@ -53,7 +53,7 @@ export default async function desk({ base, open, site, desktop }) {
   assert.equal(await wide.evaluate(() => scrollY), 0, 'The page itself does not scroll at 1440 px');
 
   // The terminal's name is read in the page's language.
-  for (const [path, lang] of [['/', 'pt-BR']]) {
+  for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
     await wide.goto(base + path);
     assert.equal(await wide.locator('#terminal-title').textContent(), site.locales[lang].desk.terminal, `${lang} terminal is named`);
   }
