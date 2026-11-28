@@ -15,9 +15,6 @@
       },
       "a11y": {
         "skipLink": "Pular para o conteúdo",
-        "nav": "Principal",
-        "menuOpen": "Abrir menu",
-        "menuClose": "Fechar menu",
         "language": "Idioma"
       },
       "theme": {
@@ -27,11 +24,6 @@
         "label": "Atalhos",
         "home": ", voltar ao início",
         "github": ", perfil no GitHub"
-      },
-      "nav": {
-        "works": "Trabalhos",
-        "about": "Sobre",
-        "contact": "Contato"
       },
       "hero": {
         "status": "aberto a propostas",
@@ -100,9 +92,6 @@
       },
       "a11y": {
         "skipLink": "Skip to content",
-        "nav": "Main",
-        "menuOpen": "Open menu",
-        "menuClose": "Close menu",
         "language": "Language"
       },
       "theme": {
@@ -112,11 +101,6 @@
         "label": "Shortcuts",
         "home": ", back to the start",
         "github": ", GitHub profile"
-      },
-      "nav": {
-        "works": "Work",
-        "about": "About",
-        "contact": "Contact"
       },
       "hero": {
         "status": "open to offers",

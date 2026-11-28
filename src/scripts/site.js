@@ -1,4 +1,4 @@
-// Page behaviour for every page: mobile menu, language choice, the English 404, and the motion
+// Page behaviour for every page: theme, language choice, the English 404, and the motion
 // of the approved prototype. Nothing here is needed to read the page: without this script, or
 // with reduced motion, everything is shown at once. Values set at run time go through CSSOM
 // (element.style), which the CSP allows; the markup itself carries no inline styles. The areas
@@ -10,25 +10,6 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOCALE_COOKIE = 'site-locale';
 const YEAR_IN_SECONDS = 31536000;
-
-function setupMenu() {
-  const nav = document.querySelector('[data-nav]');
-  const toggle = nav?.querySelector('[data-menu-toggle]');
-  if (!nav || !toggle) return;
-  const label = toggle.querySelector('[data-menu-label]');
-  const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
-  };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.querySelectorAll('#menu a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-    setOpen(false);
-    toggle.focus();
-  });
-}
 
 // The locale middleware sends visitors to the language they picked last.
 function setupLanguage() {
@@ -262,7 +243,6 @@ function setupPreview() {
 
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
-setupMenu();
 setupLanguage();
 setupMarquee();
 setupNotFound();
