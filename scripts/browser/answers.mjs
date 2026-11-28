@@ -10,5 +10,11 @@ export default async function answers({ base, open, desktop }) {
     const fetch = await page.evaluate(() => [...document.querySelectorAll('#cmd-fetch .fetch-row')].map((row) => ({ key: row.querySelector('dt').getBoundingClientRect().toJSON(), value: row.querySelector('dd').getBoundingClientRect().toJSON() })));
     assert.equal(new Set(fetch.map(({ value }) => Math.round(value.left))).size, 1, `fetch values line up at ${label} px`);
     assert.ok(fetch.every(({ key, value }) => value.left > key.left && Math.abs(value.top - key.top) < 2), `fetch keys and values share a row at ${label} px`);
+    // ls projetos/: the covers show only on phones, where there is no wheel to show them, and fit
+    // the column there.
+    const covers = await page.evaluate(() => [...document.querySelectorAll('#cmd-projetos .ls-cover')].map((image) => ({ shown: image.getBoundingClientRect().width > 0, right: image.getBoundingClientRect().right, column: image.closest('.ls').getBoundingClientRect().right })));
+    assert.ok(covers.length > 0, 'The project listing has covers');
+    if (label === '390') assert.ok(covers.every(({ shown, right, column }) => shown && right <= column + 0.5), 'The covers show inside the column on a phone');
+    else assert.ok(covers.every(({ shown }) => !shown), 'The covers are hidden on the desk');
   }
 }
