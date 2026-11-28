@@ -23,6 +23,10 @@
       "terminal": {
         "whoami": {
           "about": "sobre mim"
+        },
+        "projetos": {
+          "count": "{n} projetos",
+          "hint": "abra um com cat projetos/<nome>.md"
         }
       },
       "fetch": {
