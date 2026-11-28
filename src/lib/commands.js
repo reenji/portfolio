@@ -73,6 +73,12 @@ export function parseCommand(input, slugs) {
   return command.arg ? command.arg(text, slugs) : { id: command.id };
 }
 
+// Every word that starts a command, in alphabetical order, for Tab.
+const WORDS = COMMANDS.flatMap(({ words }) => words).sort();
+
+// Completes what was typed so far, for Tab: the command words that start with it. Returns whole
+// lines, so the prompt can put one in place of what was typed.
 export function complete(prefix, slugs) {
-  return [];
+  const typed = prefix.trimStart().toLowerCase();
+  return WORDS.filter((word) => word.startsWith(typed));
 }
