@@ -53,3 +53,13 @@ test('the file gives the size and the eye in the crop, not in the photo', async 
   assert.deepEqual([face.w, face.h], [20, 20]);
   assert.deepEqual(face.eye, { x: 0.5, y: 0.25, r: 0.1 });
 });
+
+test('the still SVG has the crop as its view box and one circle per point', async () => {
+  const input = await plain('still.png', 40, 40, 200);
+  const svg = join(folder, 'still.svg');
+  const { points } = await buildFace({ input, json: join(folder, 'still.json'), svg, crop: whole, step: 8, threshold: 0 });
+  const text = readFileSync(svg, 'utf8');
+  assert.match(text, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 40 40"/);
+  assert.equal((text.match(/<circle /g) ?? []).length, points);
+  assert.match(text, /<circle cx="4" cy="4" r="[\d.]+"/);
+});
