@@ -84,3 +84,11 @@ test('an unknown command is reported with the word typed', () => {
   assert.deepEqual(parse('sudo rm -rf /'), { error: 'unknown', word: 'sudo' });
   assert.deepEqual(parse('vim'), { error: 'unknown', word: 'vim' });
 });
+
+test('capitals and extra spaces do not matter', () => {
+  assert.deepEqual(parse('  HELP  '), { id: 'help' });
+  assert.deepEqual(parse('Cat   Jarvis'), { id: 'cat', arg: 'jarvis' });
+  assert.deepEqual(parse('\tTEMA\tClaro '), { id: 'tema', arg: 'claro' });
+  assert.deepEqual(parse('LS  Projetos/'), { id: 'projetos' });
+  assert.deepEqual(parse(' :Theme Dark'), { id: 'tema', arg: 'escuro' });
+});
