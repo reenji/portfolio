@@ -23,3 +23,10 @@ test('each cell gives the average of its pixels, not just one of them', () => {
   const even = facePoints(Uint8Array.from([100, 100, 100, 100]), 2, 2, { step: 2, threshold: 0 });
   assert.deepEqual(mixed, even);
 });
+
+test('cells darker than the threshold give no point', () => {
+  // Three cells: 10, 120 and 250 on average; a threshold of 100 keeps the last two.
+  const gray = image(6, 2, (x) => [10, 120, 250][Math.floor(x / 2)]);
+  assert.equal(facePoints(gray, 6, 2, { step: 2, threshold: 100 }).length, 2);
+  assert.equal(facePoints(gray, 6, 2, { step: 2, threshold: 0 }).length, 3);
+});
