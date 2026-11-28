@@ -15,6 +15,20 @@ export const picture = (page) => page.evaluate(() => {
   return { inked, print: `${width}x${height}:${print}` };
 });
 
+// The colour of the face's drawn pixels, on average.
+const ink = (page) => page.evaluate(() => {
+  const canvas = document.querySelector('[data-face-canvas]');
+  const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  let count = 0;
+  let sum = 0;
+  for (let index = 0; index < data.length; index += 4) {
+    if (data[index + 3] < 200) continue;
+    count += 1;
+    sum += data[index] + data[index + 1] + data[index + 2];
+  }
+  return count ? sum / count / 3 : null;
+});
+
 // Whether the still face shows, and the page's script errors.
 const fallback = async (open, desktop, url, init) => {
   const page = await open(desktop);
@@ -100,4 +114,27 @@ export default async function face({ base, open, desktop }) {
   await page.waitForTimeout(300);
   assert.deepEqual([await page.evaluate(() => document.querySelector('.face').classList.contains('is-drawn')), errors], [false, []], 'Without points the still face stays, with no error');
   await page.unroute('**/*.js');
+
+  // On the light theme the face is drawn in the dark ink, at load and after a switch, and the still
+  // face is inverted so its light dots turn dark.
+  await page.goto(`${base}/`);
+  assert.ok((await ink(page)) > 200, 'On the dark theme the face is drawn light');
+  await page.click('[data-theme-toggle]');
+  await page.waitForTimeout(150);
+  assert.ok((await ink(page)) < 80, 'After switching to the light theme the face is redrawn dark');
+  await page.click('[data-theme-toggle]');
+  const still = await fallback(open, desktop, `${base}/`, () => {
+    localStorage.setItem('tema', 'claro');
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  const filter = await (async () => {
+    const target = await open(desktop);
+    await target.addInitScript(() => {
+      localStorage.setItem('tema', 'claro');
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
+    await target.goto(`${base}/`);
+    return target.evaluate(() => getComputedStyle(document.querySelector('.face-still')).filter);
+  })();
+  assert.deepEqual([still.shown, filter], [true, 'invert(1)'], 'On the light theme the still face is inverted');
 }
