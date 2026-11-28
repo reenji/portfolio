@@ -26,10 +26,11 @@ export function setupTerminal() {
   const input = form?.querySelector('#prompt-input');
 
   // Puts the transcript in its starting state: on the desk the start answers, in order; on a phone
-  // every answer, in the order of the page.
+  // every answer but the cats, in the order of the page.
   const reset = () => {
     const desk = matchMedia(DESK).matches;
-    for (const section of sections) section.hidden = desk && !START.includes(section.dataset.cmd);
+    // On a phone the projects lead to their own pages, so only the cat answers wait.
+    for (const section of sections) section.hidden = desk ? !START.includes(section.dataset.cmd) : section.dataset.cmd.startsWith('cat-');
     const order = desk ? [...START.map((id) => byId.get(id)), ...sections.filter((section) => !START.includes(section.dataset.cmd))] : sections;
     transcript.append(...order.filter(Boolean));
   };
