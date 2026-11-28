@@ -29,3 +29,6 @@
 
 /* Once the canvas has drawn, it replaces the still face, which keeps its place for the size. */
 .face.is-drawn .face-still { visibility: hidden; }
+
+/* The still face is light dots on transparent: on the light theme it is inverted to dark dots. */
+html[data-theme="claro"] .face-still { filter: invert(1); }
