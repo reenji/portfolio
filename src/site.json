@@ -54,11 +54,11 @@
         "title": "Skills e ferramentas",
         "note": "Usadas nos projetos desta página",
         "groups": [
-          { "title": "Linguagens", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
-          { "title": "Web", "items": ["Astro", "HTML e CSS", "Acessibilidade", "Sites em português e inglês"] },
-          { "title": "Backend e dados", "items": ["Supabase e Postgres", "Edge Functions em Deno", "APIs REST com OpenAPI", "Stripe"] },
-          { "title": "IA", "items": ["Gemini Live", "API do Gemini"] },
-          { "title": "Infra e testes", "items": ["Cloudflare Pages", "GitHub Actions", "Docker e Nginx", "Playwright"] }
+          { "id": "linguagens", "title": "Linguagens", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
+          { "id": "web", "title": "Web", "items": ["Astro", "HTML e CSS", "Acessibilidade", "Sites em português e inglês"] },
+          { "id": "backend", "title": "Backend e dados", "items": ["Supabase e Postgres", "Edge Functions em Deno", "APIs REST com OpenAPI", "Stripe"] },
+          { "id": "ia", "title": "IA", "items": ["Gemini Live", "API do Gemini"] },
+          { "id": "infra", "title": "Infra e testes", "items": ["Cloudflare Pages", "GitHub Actions", "Docker e Nginx", "Playwright"] }
         ]
       },
       "contact": {
@@ -135,11 +135,11 @@
         "title": "Skills and tools",
         "note": "Used in the projects on this page",
         "groups": [
-          { "title": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
-          { "title": "Web", "items": ["Astro", "HTML and CSS", "Accessibility", "Sites in Portuguese and English"] },
-          { "title": "Backend and data", "items": ["Supabase and Postgres", "Deno Edge Functions", "REST APIs with OpenAPI", "Stripe"] },
-          { "title": "AI", "items": ["Gemini Live", "Gemini API"] },
-          { "title": "Infrastructure and testing", "items": ["Cloudflare Pages", "GitHub Actions", "Docker and Nginx", "Playwright"] }
+          { "id": "linguagens", "title": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
+          { "id": "web", "title": "Web", "items": ["Astro", "HTML and CSS", "Accessibility", "Sites in Portuguese and English"] },
+          { "id": "backend", "title": "Backend and data", "items": ["Supabase and Postgres", "Deno Edge Functions", "REST APIs with OpenAPI", "Stripe"] },
+          { "id": "ia", "title": "AI", "items": ["Gemini Live", "Gemini API"] },
+          { "id": "infra", "title": "Infrastructure and testing", "items": ["Cloudflare Pages", "GitHub Actions", "Docker and Nginx", "Playwright"] }
         ]
       },
       "contact": {
