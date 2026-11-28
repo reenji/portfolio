@@ -52,10 +52,13 @@ export default async function desk({ base, open, site, desktop }) {
   await wide.waitForFunction(() => document.querySelector('#terminal').scrollTop > 0, null, { timeout: 2000 }).catch(() => assert.fail('PageDown scrolls the focused terminal'));
   assert.equal(await wide.evaluate(() => scrollY), 0, 'The page itself does not scroll at 1440 px');
 
-  // The terminal's name is read in the page's language.
+  // The terminal and the panel are named in the page's language.
   for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
     await wide.goto(base + path);
     assert.equal(await wide.locator('#terminal-title').textContent(), site.locales[lang].desk.terminal, `${lang} terminal is named`);
+    if (lang === 'en') continue;
+    assert.equal(await wide.getAttribute('section.panel', 'aria-labelledby'), 'panel-title', `${lang} panel points to its name`);
+    assert.equal(await wide.locator('#panel-title').textContent(), site.locales[lang].desk.panel, `${lang} panel is named`);
   }
 
   // The panel sits over the terminal and holds the commit iris with its caption.

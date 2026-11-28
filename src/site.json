@@ -21,7 +21,8 @@
         "light": "Tema claro"
       },
       "desk": {
-        "terminal": "Sessão do terminal"
+        "terminal": "Sessão do terminal",
+        "panel": "Painel de commits"
       },
       "topbar": {
         "label": "Atalhos",

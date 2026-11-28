@@ -21,7 +21,8 @@ const nameFit = fitBucket(person.name, 6);
 
 <Base lang={lang} path="/" desk>
   <!-- The panel over the terminal: the commit iris and its caption. -->
-  <section class="panel" data-region="panel">
+  <section class="panel" data-region="panel" aria-labelledby="panel-title">
+    <h2 class="sr-only" id="panel-title">{ui.desk.panel}</h2>
     <Iris lang={lang} />
   </section>
 
