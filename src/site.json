@@ -119,6 +119,14 @@
           "about": "about me"
         }
       },
+      "fetch": {
+        "commits": "commits",
+        "changes": "files changed",
+        "first": "first commit",
+        "last": "last commit",
+        "projects": "projects",
+        "releases": "published versions"
+      },
       "desk": {
         "terminal": "Terminal session",
         "panel": "Commit panel"
