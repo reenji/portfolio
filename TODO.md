@@ -15,8 +15,20 @@ Plano: `docs/superpowers/plans/2026-11-27-terminal-01-fundacao-painel-e-terminal
 - [x] Prompt com cursor em bloco que para de piscar em 5 s, digitação de até 0,6 s (nenhuma com movimento reduzido), histórico, Tab, `clear`, `lang`, linhas de erro, links do `help`, atalho `:` e eventos `terminal:state`, `desk:shown` e `desk:run` (`terminal.mjs`).
 - [x] Impressão: a transcrição inteira, escura no papel branco, sem a barra do topo nem o prompt (`print.mjs`).
 - [x] `npm run check`, `build`, `test:smoke`, `test:browser`, `test:unit`, `test:locale` e `test:headers` passam no ambiente de desenvolvimento.
-- [ ] Revisões do fim da feat (branch e interface).
+- [x] Revisões do fim da feat: branch (revisor no Opus) e interface (web-design-guidelines), em 28/11/2026. Oito achados corrigidos, cada um com um teste que falhava antes: a página do computador rolava 173 px, o cursor em bloco não andava, o foco do prompt quase não aparecia, o prompt ficava fora da tela, leitores de tela não ouviam o resultado de um comando, os flags do `stack` eram ignorados, um link com escape quebrado parava o script, e o celular mostrava os `cat`.
 - [ ] CI do GitHub nos commits da feat.
+
+### Menores da feat 1, para depois
+
+- [ ] Placeholders do prompt terminando em "…".
+- [ ] Números do `fetch` com `Intl.NumberFormat` (1.203 / 1,203).
+- [ ] `width` e `height` nas capas da lista de projetos (o `aspect-ratio` já evita o salto).
+- [ ] Ordem dos títulos: o `h1` (o nome no `whoami`) vem depois de `h2`s.
+- [ ] Barra do topo sem `env(safe-area-inset-*)`.
+- [ ] `ls links/` vazio quando nenhum contato está preenchido.
+- [ ] Trocar só o `#` (`hashchange`) não mostra a resposta; cruzar 900 px deixa linhas de erro antigas; `:` sozinho dá um erro vazio; `cat projetos/jarvis` sem `.md` é recusado.
+- [ ] A resposta fica fora da árvore de acessibilidade durante a digitação (`visibility: hidden`, até 0,6 s); o terminal é uma parada de Tab sem função no celular.
+- [ ] Na página de projeto não há mais contatos além do GitHub; quando e-mail, LinkedIn ou currículo forem preenchidos, considerar o `ls links/` ali (feat 4).
 
 ## Verificado em 27/11/2026
 
