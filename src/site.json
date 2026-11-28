@@ -121,6 +121,10 @@
       "terminal": {
         "whoami": {
           "about": "about me"
+        },
+        "projetos": {
+          "count": "{n} projects",
+          "hint": "open one with cat projetos/<name>.md"
         }
       },
       "fetch": {

@@ -78,7 +78,6 @@ export default function checkTerminal() {
       assert.ok(text(link).includes(frontMatter(folder, slug).title), `${lang} project listing names ${slug} by its title`);
     }
     // It ends like ls: how many, and how to open one.
-    if (lang === 'en') continue;
     const copy = site.locales[lang].terminal.projetos;
     assert.ok(text(listing).includes(copy.count.replace('{n}', slugs.length)), `${lang} project listing counts the projects`);
     assert.ok(text(listing).includes(copy.hint), `${lang} project listing says how to open one`);
