@@ -13,3 +13,10 @@
 @media (min-width: 1200px) {
   .face { grid-area: face; align-self: start; padding: 24px 24px 0; border-left: 1px solid var(--line); }
 }
+
+/* From 900 to 1199 px there is no face column: the face shares the panel's row, at its right end,
+   as tall as the strip. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .face { grid-area: panel; justify-self: end; align-self: center; width: min(30%, 200px); margin-right: 24px; }
+  .face-caption { display: none; }
+}
