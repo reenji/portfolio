@@ -1,0 +1,9 @@
+/* The terminal's answers. Each opens with its command line: the prompt in the muted colour,
+   the command in ink, like a shell history. */
+
+.transcript { padding: 24px var(--pad) 48px; }
+.cmd { margin: 0 0 32px; }
+.cmd-line { margin: 0 0 12px; font: 400 var(--t-2)/1.6 var(--mono); letter-spacing: 0; text-wrap: wrap; }
+.cmd-prompt { color: var(--muted); }
+.cmd-prompt::after { content: " ›"; }
+.cmd-input { color: var(--ink); font: inherit; }
