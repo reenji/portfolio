@@ -79,3 +79,8 @@ test('clear and limpar empty the terminal', () => {
   assert.deepEqual(parse('clear'), { id: 'clear' });
   assert.deepEqual(parse('limpar'), { id: 'clear' });
 });
+
+test('an unknown command is reported with the word typed', () => {
+  assert.deepEqual(parse('sudo rm -rf /'), { error: 'unknown', word: 'sudo' });
+  assert.deepEqual(parse('vim'), { error: 'unknown', word: 'vim' });
+});
