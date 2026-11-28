@@ -5,7 +5,6 @@ import "../styles/site.css";
 import "../styles/desk.css";
 import "../styles/panel.css";
 import "../styles/terminal.css";
-import Contact from "../components/Contact.astro";
 import TopBar from "../components/desk/TopBar.astro";
 import { copyFor, person } from "../i18n/copy";
 import { localePath, locales, type Locale } from "../i18n/paths";
@@ -28,7 +27,7 @@ const {
   pageTitle?: string;
   pageDescription?: string;
   includeCanonical?: boolean;
-  // Without navigation and contact, for the 404 page.
+  // Without the top bar, for the 404 page.
   minimal?: boolean;
   // The home: main becomes the desk grid (desk.css).
   desk?: boolean;
@@ -82,7 +81,6 @@ const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social
     <main id="conteudo" class={desk ? "desk" : undefined} data-desk={desk ? "" : undefined}>
       <slot />
     </main>
-    {!minimal && <Contact lang={lang} />}
     <script src="../scripts/site.js"></script>
   </body>
 </html>

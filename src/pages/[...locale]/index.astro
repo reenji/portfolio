@@ -7,12 +7,9 @@ import ProjectCat from "../../components/terminal/ProjectCat.astro";
 import Projects from "../../components/terminal/Projects.astro";
 import Stack from "../../components/terminal/Stack.astro";
 import Whoami from "../../components/terminal/Whoami.astro";
-import Marquee from "../../components/Marquee.astro";
-import WorkList from "../../components/WorkList.astro";
 import Base from "../../layouts/Base.astro";
-import { copyFor, person } from "../../i18n/copy";
+import { copyFor } from "../../i18n/copy";
 import { localeStaticPaths, type Locale } from "../../i18n/paths";
-import { fitBucket } from "../../lib/fit.js";
 import { projectsFor } from "../../lib/projects";
 
 export function getStaticPaths() {
@@ -22,8 +19,6 @@ export function getStaticPaths() {
 const { lang } = Astro.props as { lang: Locale };
 const ui = copyFor(lang);
 const projects = await projectsFor(lang);
-// The hero was drawn for a six-letter name; a longer one is sized by its longest word.
-const nameFit = fitBucket(person.name, 6);
 ---
 
 <Base lang={lang} path="/" desk>
@@ -33,59 +28,18 @@ const nameFit = fitBucket(person.name, 6);
     <Iris lang={lang} />
   </section>
 
-  <!-- The terminal area. Until the transcript replaces them, today's sections live here. -->
+  <!-- The terminal area: the transcript of the answers, in the order a visitor would type them. -->
   <!-- A scroll region from 900 px, so it takes keyboard focus (tabindex) and has a name. -->
   <div id="terminal" class="terminal" data-region="terminal" role="region" tabindex="0" aria-labelledby="terminal-title">
     <h2 class="sr-only" id="terminal-title">{ui.desk.terminal}</h2>
-  <header class="hero">
-    <div class="hero-text">
-      <p class="status" data-intro="1"><i aria-hidden="true"></i>{ui.hero.status}</p>
-      <h1 class="name" data-split data-fit={nameFit} translate="no">{person.name}</h1>
-      <p class="role" data-intro="2">{ui.hero.role}</p>
-      <p class="intro" data-intro="3">{ui.hero.intro}</p>
-      <div class="actions" data-intro="4">
-        <a class="btn" href="#trabalhos">{ui.hero.works}</a>
-        {person.cv ? <a class="link" href={person.cv}>{ui.hero.cv}</a> : <a class="link" href="#contato">{ui.hero.contact}</a>}
-      </div>
+    <div class="transcript">
+      <Whoami lang={lang} />
+      <Fetch lang={lang} projects={projects} />
+      <Projects lang={lang} projects={projects} />
+      {projects.map((project) => <ProjectCat lang={lang} project={project} />)}
+      <Stack lang={lang} />
+      <Links lang={lang} />
+      <Help lang={lang} />
     </div>
-  </header>
-
-  <Marquee lang={lang} />
-
-  <WorkList lang={lang} projects={projects} />
-
-  <section class="section" id="sobre" aria-labelledby="sobre-title">
-    <h2 class="label" id="sobre-title" data-reveal>{ui.about.title}</h2>
-    <p class="about-text" data-scrub>{ui.about.text}</p>
-  </section>
-
-  <section class="section skills-section" aria-labelledby="skills-title">
-    <div class="section-head" data-reveal>
-      <h2 class="h2" id="skills-title">{ui.skills.title}</h2>
-      <p class="note">{ui.skills.note}</p>
-    </div>
-    <div class="skills">
-      {
-        ui.skills.groups.map(({ title, items }) => (
-          <div class="skill" data-reveal>
-            <h3>{title}</h3>
-            <ul>
-              {items.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <div class="transcript">
-    <Whoami lang={lang} />
-    <Fetch lang={lang} projects={projects} />
-    <Projects lang={lang} projects={projects} />
-    {projects.map((project) => <ProjectCat lang={lang} project={project} />)}
-    <Stack lang={lang} />
-    <Links lang={lang} />
-    <Help lang={lang} />
-  </div>
   </div>
 </Base>

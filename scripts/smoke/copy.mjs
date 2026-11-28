@@ -23,8 +23,7 @@ export default function checkCopy() {
     const home = page(lang, '/').html;
     const ui = site.locales[lang];
     const homeText = text(home);
-    for (const id of ['trabalhos', 'sobre', 'contato']) assert.match(home, new RegExp(`\\bid="${id}"`), `${lang} home has #${id}`);
-    for (const copy of [site.person.name, ui.hero.role, ui.hero.intro, ui.about.text, ui.works.title, ui.skills.title]) {
+    for (const copy of [site.person.name, ui.hero.role, ui.hero.intro, ui.about.text]) {
       assert.ok(homeText.includes(copy), `${lang} home shows: ${copy}`);
     }
   }

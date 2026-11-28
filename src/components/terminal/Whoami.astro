@@ -13,7 +13,8 @@ const nameFit = fitBucket(person.name, 6);
 
 <section class="cmd" id="cmd-whoami" data-cmd="whoami" aria-labelledby="cmd-whoami-title">
   <CmdLine id="whoami" input="whoami" />
-  <p class="whoami-name" data-fit={nameFit} translate="no">{person.name}</p>
+  <!-- The page's main heading: the owner's name. -->
+  <h1 class="whoami-name" data-fit={nameFit} translate="no">{person.name}</h1>
   <p class="whoami-role">{ui.hero.role}</p>
   <p class="whoami-intro">{ui.hero.intro}</p>
   <p class="cmd-comment"># {ui.terminal.whoami.about}</p>

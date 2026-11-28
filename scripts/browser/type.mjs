@@ -12,8 +12,8 @@ export default async function type({ base, open, desktop }) {
   // Geist Sans is kept for the name and the project titles; every other heading is mono.
   const familyOf = (target, selector) => target.evaluate((css) => getComputedStyle(document.querySelector(css)).fontFamily, selector);
   await page.goto(`${base}/`);
-  for (const selector of ['.topbar-name', '.name', '.whoami-name', '.work-title']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
-  assert.match(await familyOf(page, '.h2'), /^"?Geist Mono"?,/, 'Section headings are in Geist Mono');
+  for (const selector of ['.topbar-name', '.whoami-name']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
+  assert.match(await familyOf(page, '.cmd-line'), /^"?Geist Mono"?,/, 'The command lines are in Geist Mono');
   await page.goto(`${base}/projetos/jarvis/`);
   assert.match(await familyOf(page, '.case-title'), /^"?Geist"?,/, 'The project title is in Geist Sans');
   assert.match(await familyOf(page, '.case-section h2'), /^"?Geist Mono"?,/, 'Project section headings are in Geist Mono');
@@ -29,10 +29,10 @@ export default async function type({ base, open, desktop }) {
   const scale = await page.evaluate(() => [1, 2, 3, 4, 5, 6].map((step) => getComputedStyle(document.documentElement).getPropertyValue(`--t-${step}`).trim()));
   assert.deepEqual(scale, ['13px', '15px', '18px', '24px', '40px', '72px'], 'The type scale has six steps');
 
-  // Every number on the page keeps its width while it counts: the commit counter, the project
-  // years and the history dates.
+  // Every number on the page keeps its width while it counts: the commit counter and the fetch
+  // numbers.
   await page.goto(`${base}/`);
-  for (const selector of ['[data-count]', '.work-meta']) {
+  for (const selector of ['[data-count]', '.fetch dd']) {
     assert.equal(await page.evaluate((css) => getComputedStyle(document.querySelector(css)).fontVariantNumeric, selector), 'tabular-nums', `${selector} uses tabular numbers`);
   }
 }
