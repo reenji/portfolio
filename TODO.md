@@ -2,6 +2,19 @@
 
 Um item só aparece como feito quando há evidência: um teste que rodou, com data, ou um commit no repositório.
 
+## Terminal, feat 2 (rosto e abertura), verificado em 28/11/2026
+
+Plano: `docs/superpowers/plans/2026-11-27-terminal-02-rosto-e-abertura.md`.
+
+- [x] Pontos do rosto a partir da foto: grade, média por célula, limites de brilho (cabelo e céu de fora), baldes de 0 a 9 e coordenadas de 0 a 1 (`tests/unit/face-points.test.mjs`, `build-face.test.mjs`, sempre com imagens de teste, nunca com a foto).
+- [x] `npm run rosto` gera `src/data/rosto.json` e `public/rosto.svg`; o recorte para na ponta do nariz, antes dos dedos e do cigarro, conferido olhando. A foto não vai para o site (`smoke/face.mjs`).
+- [x] Rosto na coluna da direita a partir de 1200 px, na linha do painel de 900 a 1199 px e menor acima do painel no celular (`desk.mjs`).
+- [x] Desenho em caracteres no canvas: nítido em telas densas, redesenho ao mudar de tamanho, respiração leve, pausa fora da tela e em aba escondida, parado com movimento reduzido, metade dos pontos no celular, na cor do texto nos dois temas; sem canvas ou sem pontos fica o `rosto.svg` (`face.mjs`).
+- [x] Moldura do olho com cantos, leituras do cursor, linha tracejada só com mouse e sem movimento reduzido, `face:state` e piscada ao entrar na moldura (`face.mjs`).
+- [x] Abertura de até 4 s com o `iris.js` deste repositório, uma vez por sessão, pulável por tecla, clique, toque, rolagem ou botão; sem abertura com movimento reduzido ou num link para uma resposta; nada atrás dela recebe foco, e depois o foco vai para o terminal; funciona com `sessionStorage` bloqueado (`intro.mjs`, `tests/unit/intro.test.mjs`, `smoke/intro.mjs`).
+- [x] `npm run check`, `build`, `test:smoke`, `test:browser`, `test:unit`, `test:locale` e `test:headers` passam no ambiente de desenvolvimento.
+- [ ] Revisão do fim da feat.
+
 ## Terminal, feat 1 (fundação, painel e terminal), verificado em 28/11/2026
 
 Plano: `docs/superpowers/plans/2026-11-27-terminal-01-fundacao-painel-e-terminal.md`.
