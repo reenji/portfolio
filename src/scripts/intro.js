@@ -13,9 +13,12 @@ const SEEN_KEY = 'intro-vista';
 export function setupIntro() {
   const intro = document.querySelector('[data-intro]');
   if (!intro) return;
-  // Once per session: a visitor who has seen it goes straight to the desk.
-  if (sessionStorage.getItem(SEEN_KEY)) return;
-  sessionStorage.setItem(SEEN_KEY, '1');
+  // Once per session: a visitor who has seen it goes straight to the desk. Storage can be blocked
+  // (private windows, strict settings): then it plays and ends as usual, just not remembered.
+  try {
+    if (sessionStorage.getItem(SEEN_KEY)) return;
+    sessionStorage.setItem(SEEN_KEY, '1');
+  } catch {}
   const timers = [];
   // What each step does besides marking itself; filled in step by step.
   const typed = intro.querySelector('.intro-typed');
