@@ -83,4 +83,17 @@ export default async function terminal({ base, open, site, desktop }) {
   await page.waitForFunction(() => document.querySelector('#terminal .transcript > .cmd:last-of-type')?.dataset.cmd === 'whoami', null, { timeout: 3000 })
     .catch(() => assert.fail('Enter runs sobre, moving whoami to the end'));
   assert.deepEqual(await shown(page), ['fetch', 'links', 'stack', 'whoami'], 'Each command moves its answer to the end');
+
+  // The command line types itself in, under 0.6 s, before the answer shows. Its whole text is in
+  // the page from the start, for screen readers and search; only what is drawn grows.
+  await page.goto(`${base}/`);
+  await run(page, `fetch ${site.person.name}`);
+  const typing = await page.evaluate(() => {
+    const section = document.querySelector('#cmd-fetch');
+    return { typing: section.classList.contains('is-typing'), text: section.querySelector('.cmd-input').textContent, answer: getComputedStyle(section.querySelector('.fetch')).visibility, start: performance.now() };
+  });
+  assert.deepEqual({ ...typing, start: undefined }, { typing: true, text: `fetch ${site.person.name}`, answer: 'hidden', start: undefined }, 'The command line types itself in before the answer, with its whole text in the page');
+  await page.waitForFunction(() => !document.querySelector('#cmd-fetch').classList.contains('is-typing') && getComputedStyle(document.querySelector('#cmd-fetch .fetch')).visibility === 'visible', null, { timeout: 2000 });
+  const took = await page.evaluate((start) => performance.now() - start, typing.start);
+  assert.ok(took <= 700, `The command line is typed in under 0.6 s (${Math.round(took)} ms)`);
 }
