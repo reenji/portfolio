@@ -1,7 +1,7 @@
 ---
 import Iris from "../../components/Iris.astro";
-import CmdLine from "../../components/terminal/CmdLine.astro";
 import Fetch from "../../components/terminal/Fetch.astro";
+import Help from "../../components/terminal/Help.astro";
 import Links from "../../components/terminal/Links.astro";
 import ProjectCat from "../../components/terminal/ProjectCat.astro";
 import Projects from "../../components/terminal/Projects.astro";
@@ -24,11 +24,6 @@ const ui = copyFor(lang);
 const projects = await projectsFor(lang);
 // The hero was drawn for a six-letter name; a longer one is sized by its longest word.
 const nameFit = fitBucket(person.name, 6);
-// The answers still to be written, in transcript order, with what each was typed as. Each one
-// becomes its own component.
-const commands: [string, string][] = [
-  ["help", "help"],
-];
 ---
 
 <Base lang={lang} path="/" desk>
@@ -90,13 +85,7 @@ const commands: [string, string][] = [
     {projects.map((project) => <ProjectCat lang={lang} project={project} />)}
     <Stack lang={lang} />
     <Links lang={lang} />
-    {
-      commands.map(([id, input]) => (
-        <section class="cmd" id={`cmd-${id}`} data-cmd={id} aria-labelledby={`cmd-${id}-title`}>
-          <CmdLine id={id} input={input} />
-        </section>
-      ))
-    }
+    <Help />
   </div>
   </div>
 </Base>
