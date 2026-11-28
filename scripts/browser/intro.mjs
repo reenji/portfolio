@@ -51,4 +51,12 @@ export default async function intro({ base, open, desktop }) {
   assert.equal(await keyboard.evaluate(() => document.activeElement?.matches('[data-intro-skip]')), true, 'The skip button takes the focus');
   await keyboard.keyboard.press('Enter');
   assert.deepEqual(await keyboard.evaluate(() => [document.querySelector('[data-intro]').hidden, document.querySelector('[data-intro-skip]').hidden]), [true, true], 'The skip button ends the opening and goes with it');
+
+  // Once per session: a reload, or another visit in the same tab, goes straight to the desk.
+  const again = await open(desktop, { intro: true });
+  await again.goto(`${base}/`);
+  await again.keyboard.press('Escape');
+  await again.reload();
+  await again.waitForTimeout(200);
+  assert.equal(await again.evaluate(() => document.querySelector('[data-intro]').hidden), true, 'The opening does not run again after a reload');
 }
