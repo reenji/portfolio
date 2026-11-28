@@ -42,3 +42,12 @@
 .intro-skip { position: fixed; top: 16px; right: 16px; z-index: 61; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: inherit; cursor: pointer; }
 .intro-skip:hover, .intro-skip:focus-visible { border-color: var(--ink); color: var(--ink); }
 .intro-skip[hidden] { display: none; }
+
+/* On a phone the editor is shorter, in smaller type: fewer lines fit, and long lines are cut at
+   the edge, as in a narrow terminal. */
+@media (max-width: 899px) {
+  .intro { font-size: 11px; }
+  .intro-line { grid-template-columns: 3ch minmax(0, 1fr); gap: 0 1ch; }
+  .intro-line:nth-child(n+17) { display: none; }
+  .intro-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
