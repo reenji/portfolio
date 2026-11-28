@@ -5,6 +5,7 @@ import Help from "../../components/terminal/Help.astro";
 import Links from "../../components/terminal/Links.astro";
 import ProjectCat from "../../components/terminal/ProjectCat.astro";
 import Projects from "../../components/terminal/Projects.astro";
+import Prompt from "../../components/terminal/Prompt.astro";
 import Stack from "../../components/terminal/Stack.astro";
 import Whoami from "../../components/terminal/Whoami.astro";
 import Base from "../../layouts/Base.astro";
@@ -41,5 +42,6 @@ const projects = await projectsFor(lang);
       <Links lang={lang} />
       <Help lang={lang} />
     </div>
+    <Prompt />
   </div>
 </Base>
