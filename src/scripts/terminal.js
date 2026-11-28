@@ -1,3 +1,5 @@
+import { parseCommand } from '../lib/commands.js';
+
 // The terminal on the home page. Every answer is already in the HTML, as a section; without this
 // script they all show, one after the other. On the desk (900 px and wider) the session starts
 // with a few answers and the others wait for their command, typed at the prompt or picked
@@ -13,6 +15,9 @@ export function setupTerminal() {
   if (!transcript) return;
   const sections = [...transcript.querySelectorAll(':scope > .cmd')];
   const byId = new Map(sections.map((section) => [section.dataset.cmd, section]));
+  const slugs = sections.map(({ dataset }) => dataset.cmd).filter((id) => id.startsWith('cat-')).map((id) => id.slice(4));
+  const form = terminal.querySelector('[data-prompt]');
+  const input = form?.querySelector('#prompt-input');
 
   // Puts the transcript in its starting state: on the desk the start answers, in order; on a phone
   // every answer, in the order of the page.
@@ -28,6 +33,23 @@ export function setupTerminal() {
     transcript.append(section);
     section.scrollIntoView({ block: 'start' });
   };
+
+  // The answer each command shows: its section, or none for the commands that act instead.
+  const answerFor = ({ id, arg }) => byId.get(id === 'cat' ? `cat-${arg}` : id);
+
+  // Runs one command, typed or picked: its answer moves to the end of the transcript.
+  const run = (text) => {
+    const command = parseCommand(text, slugs);
+    const section = 'id' in command ? answerFor(command) : null;
+    if (section) show(section);
+  };
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = input.value;
+    input.value = '';
+    if (text.trim()) run(text);
+  });
 
   reset();
   // A link to an answer, shared or from a project page, shows it.
