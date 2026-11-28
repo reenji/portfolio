@@ -20,7 +20,7 @@ const inCrop = (eye, crop) => ({ x: round((eye.x - crop.left) / crop.width), y: 
 // The still face, for pages without JavaScript: one light dot per point, larger where brighter, on
 // a transparent ground. The page inverts it on the light theme.
 const stillSvg = (width, height, points, step) => {
-  const dots = points.map(([x, y, b]) => `<circle cx="${round(x * width)}" cy="${round(y * height)}" r="${round((step / 2) * (0.25 + (b / 9) * 0.6))}"/>`);
+  const dots = points.map(([x, y, b]) => `<circle cx="${round(x * width)}" cy="${round(y * height)}" r="${round((step / 2) * (0.1 + (b / 9) * 0.85))}"/>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" fill="#fafaf8">${dots.join('')}</svg>\n`;
 };
 
@@ -54,8 +54,11 @@ export const DEFAULTS = {
   svg: 'public/rosto.svg',
   crop: { left: 0.42, top: 0.02, width: 0.4, height: 0.29 },
   eye: { x: 0.585, y: 0.248, r: 0.03 },
-  step: 8,
-  threshold: 40,
+  step: 5,
+  // The hair is near black and the sky behind it bright: both drop out, the skin stays.
+  threshold: 55,
+  ceiling: 170,
+  contrast: true,
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
