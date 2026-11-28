@@ -96,4 +96,13 @@ export default async function terminal({ base, open, site, desktop }) {
   await page.waitForFunction(() => !document.querySelector('#cmd-fetch').classList.contains('is-typing') && getComputedStyle(document.querySelector('#cmd-fetch .fetch')).visibility === 'visible', null, { timeout: 2000 });
   const took = await page.evaluate((start) => performance.now() - start, typing.start);
   assert.ok(took <= 700, `The command line is typed in under 0.6 s (${Math.round(took)} ms)`);
+
+  // With reduced motion nothing is typed: the answer shows at once.
+  const calm = await open({ ...desktop, reducedMotion: 'reduce' });
+  await calm.goto(`${base}/`);
+  await run(calm, 'stack');
+  assert.deepEqual(await calm.evaluate(() => {
+    const section = document.querySelector('#cmd-stack');
+    return { typing: section.classList.contains('is-typing'), shown: !section.hidden && getComputedStyle(section.querySelector('.stack-part')).visibility === 'visible' };
+  }), { typing: false, shown: true }, 'With reduced motion the answer shows at once, untyped');
 }
