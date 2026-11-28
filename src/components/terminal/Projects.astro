@@ -1,0 +1,28 @@
+---
+import CmdLine from "./CmdLine.astro";
+import { localePath, type Locale } from "../../i18n/paths";
+import type { Project } from "../../lib/projects";
+
+// ls projetos/: one line per project, its folder name and title linking to its page, then its
+// summary and year. The covers show only on phones, where there is no wheel to show them.
+const { lang, projects } = Astro.props as { lang: Locale; projects: Project[] };
+---
+
+<section class="cmd" id="cmd-projetos" data-cmd="projetos" aria-labelledby="cmd-projetos-title">
+  <CmdLine id="projetos" input="ls projetos/" />
+  <ol class="ls">
+    {
+      projects.map(({ slug, data }) => (
+        <li class="ls-row">
+          {data.cover && <img class="ls-cover" src={data.cover} alt="" loading="lazy" decoding="async" />}
+          <a class="ls-link" href={localePath(lang, `/projetos/${slug}/`)}>
+            <span class="ls-name" translate="no">{slug}/</span>
+            <span class="ls-title">{data.title}</span>
+          </a>
+          <span class="ls-summary">{data.summary}</span>
+          <span class="ls-year">{data.year}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
