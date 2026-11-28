@@ -8,7 +8,9 @@ export function facePoints(gray, width, height, { step, threshold }) {
   const points = [];
   for (let top = 0; top + step <= height; top += step) {
     for (let left = 0; left + step <= width; left += step) {
-      points.push([left + step / 2, top + step / 2, gray[top * width + left]]);
+      let sum = 0;
+      for (let y = top; y < top + step; y += 1) for (let x = left; x < left + step; x += 1) sum += gray[y * width + x];
+      points.push([left + step / 2, top + step / 2, sum / (step * step)]);
     }
   }
   return points;
