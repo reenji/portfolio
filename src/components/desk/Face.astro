@@ -9,6 +9,18 @@ import type { Locale } from "../../i18n/paths";
 const { lang } = Astro.props as { lang: Locale };
 const copy = copyFor(lang).face;
 const { w, h, eye } = face;
+// The frame round the eye, in the face's pixels, and an L at each of its corners, a quarter of
+// its side long.
+const frame = eye && { x: (eye.x - eye.r) * w, y: eye.y * h - eye.r * w, side: eye.r * 2 * w };
+const tick = frame ? frame.side / 4 : 0;
+const corners = frame
+  ? [
+      [frame.x, frame.y, 1, 1],
+      [frame.x + frame.side, frame.y, -1, 1],
+      [frame.x, frame.y + frame.side, 1, -1],
+      [frame.x + frame.side, frame.y + frame.side, -1, -1],
+    ].map(([x, y, dx, dy]) => `M${x + dx * tick} ${y}H${x}V${y + dy * tick}`)
+  : [];
 ---
 
 <figure class="face" data-region="face">
@@ -17,7 +29,8 @@ const { w, h, eye } = face;
     <canvas data-face-canvas aria-hidden="true"></canvas>
     <div class="face-hud" aria-hidden="true">
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet">
-        {eye && <rect class="face-eye" x={(eye.x - eye.r) * w} y={eye.y * h - eye.r * w} width={eye.r * 2 * w} height={eye.r * 2 * w} fill="none" />}
+        {frame && <rect class="face-eye" x={frame.x} y={frame.y} width={frame.side} height={frame.side} fill="none" />}
+        {corners.map((d) => <path class="face-corner" d={d} fill="none" />)}
       </svg>
     </div>
   </div>

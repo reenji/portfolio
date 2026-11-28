@@ -6,7 +6,9 @@
 .face [data-face-canvas] { position: absolute; inset: 0; height: 100%; }
 .face-hud { position: absolute; inset: 0; pointer-events: none; }
 .face-hud svg { width: 100%; height: 100%; overflow: visible; }
-.face-eye { stroke: var(--trace); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.face-eye { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* A thin box round the eye, with brighter marks at its corners, like a camera's focus frame. */
+.face-corner { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .face-caption { margin-top: 8px; color: var(--muted); font-size: var(--t-1); }
 
 /* From 1200 px: its own column right of the terminal, the face at the top of it. */
