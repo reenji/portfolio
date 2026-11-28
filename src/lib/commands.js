@@ -6,7 +6,7 @@
 // complete(prefix, slugs) → string[]
 
 // ls lists a folder; each folder is the same as the command of the same name.
-const FOLDERS = { projetos: 'projetos' };
+const FOLDERS = { projetos: 'projetos', links: 'links' };
 // stack shows one group with a flag, in either language.
 const STACK_FLAGS = { '--linguagens': 'languages', '--languages': 'languages', '--ferramentas': 'tools', '--tools': 'tools' };
 
@@ -33,6 +33,7 @@ export const COMMANDS = [
     words: ['stack'],
     arg: (text) => (STACK_FLAGS[text] ? { id: 'stack', arg: STACK_FLAGS[text] } : { error: 'bad-arg', word: text }),
   },
+  { id: 'links', words: ['links', 'contato', 'contact'] },
   {
     id: 'ls',
     words: ['ls'],
