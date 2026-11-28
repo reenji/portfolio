@@ -151,6 +151,12 @@
           "open": "open the project page"
         }
       },
+      "links": {
+        "email": "email",
+        "github": "github",
+        "linkedin": "linkedin",
+        "cv": "résumé"
+      },
       "stack": {
         "languages": "languages: stack --languages",
         "tools": "tools: stack --tools"

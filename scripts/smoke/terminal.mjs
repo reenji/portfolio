@@ -135,7 +135,7 @@ export default function checkTerminal() {
       const value = site.person[key];
       const row = links.match(new RegExp(`<li class="link-row" data-key="${key}">([\\s\\S]*?)</li>`))?.[1];
       if (value) assert.ok(row?.includes(`href="${href(value)}"`), `${lang} ls links/ links to the ${key}`);
-      if (value && lang === 'pt-BR') assert.equal(text(row.match(/<span class="link-key">([^<]*)<\/span>/)?.[1] ?? ''), site.locales[lang].links[key], `${lang} ls links/ labels the ${key}`);
+      if (value) assert.equal(text(row.match(/<span class="link-key">([^<]*)<\/span>/)?.[1] ?? ''), site.locales[lang].links[key], `${lang} ls links/ labels the ${key}`);
       else assert.equal(row, undefined, `${lang} ls links/ leaves out the empty ${key}`);
     }
   }
