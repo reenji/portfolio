@@ -2,6 +2,11 @@
    muted gutter, comments dimmed, code in ink, like a terminal editor. */
 .intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 var(--t-2)/1.6 var(--mono); }
 .intro[hidden] { display: none; }
+/* Over the desk, the top bar included, until it leaves: it fades out over the desk it uncovers. A
+   stage in the middle holds what the opening draws after the editor: the face, the eye, the iris. */
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.intro-stage > * { grid-area: 1 / 1; }
+.intro.is-leaving { opacity: 0; transition: opacity .4s ease; }
 .intro-code { flex: 1; min-height: 0; margin: 0; padding: 16px 0 0; overflow: hidden; list-style: none; }
 .intro-line { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 2ch; white-space: pre; }
 .intro-number { color: var(--trace); text-align: right; }
