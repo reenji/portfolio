@@ -12,7 +12,7 @@ export function facePoints(gray, width, height, { step, threshold }) {
       for (let y = top; y < top + step; y += 1) for (let x = left; x < left + step; x += 1) sum += gray[y * width + x];
       const brightness = sum / (step * step);
       if (brightness < threshold) continue;
-      points.push([left + step / 2, top + step / 2, brightness]);
+      points.push([left + step / 2, top + step / 2, Math.min(9, Math.floor((brightness * 10) / 256))]);
     }
   }
   return points;
