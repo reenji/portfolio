@@ -10,3 +10,14 @@
   /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */
   .btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 }
+
+/* The transcript on paper: the desk stops being one screen and the terminal stops scrolling
+   inside, so every answer prints, one after the other, in the order a visitor would type them. */
+@media print {
+  .desk { display: block; height: auto; }
+  .desk .terminal { overflow: visible; }
+  .panel { border-bottom: 0; }
+  .cmd { break-inside: avoid-page; }
+  .cmd-line { break-after: avoid; }
+  .ls-cover { display: none; }
+}
