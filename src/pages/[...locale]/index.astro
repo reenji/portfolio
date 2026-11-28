@@ -1,5 +1,6 @@
 ---
 import Iris from "../../components/Iris.astro";
+import CmdLine from "../../components/terminal/CmdLine.astro";
 import Marquee from "../../components/Marquee.astro";
 import WorkList from "../../components/WorkList.astro";
 import Base from "../../layouts/Base.astro";
@@ -17,6 +18,16 @@ const ui = copyFor(lang);
 const projects = await projectsFor(lang);
 // The hero was drawn for a six-letter name; a longer one is sized by its longest word.
 const nameFit = fitBucket(person.name, 6);
+// The terminal's answers, in the order the transcript shows them, with what each was typed as.
+const commands: [string, string][] = [
+  ["whoami", "whoami"],
+  ["fetch", `fetch ${person.name}`],
+  ["projetos", "ls projetos/"],
+  ...projects.map(({ slug }): [string, string] => [`cat-${slug}`, `cat projetos/${slug}.md`]),
+  ["stack", "stack"],
+  ["links", "ls links/"],
+  ["help", "help"],
+];
 ---
 
 <Base lang={lang} path="/" desk>
@@ -70,5 +81,15 @@ const nameFit = fitBucket(person.name, 6);
       }
     </div>
   </section>
+
+  <div class="transcript">
+    {
+      commands.map(([id, input]) => (
+        <section class="cmd" id={`cmd-${id}`} data-cmd={id} aria-labelledby={`cmd-${id}-title`}>
+          <CmdLine id={id} input={input} />
+        </section>
+      ))
+    }
+  </div>
   </div>
 </Base>
