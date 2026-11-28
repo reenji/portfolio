@@ -145,6 +145,10 @@
           "open": "open the project page"
         }
       },
+      "stack": {
+        "languages": "languages: stack --languages",
+        "tools": "tools: stack --tools"
+      },
       "fetch": {
         "commits": "commits",
         "changes": "files changed",

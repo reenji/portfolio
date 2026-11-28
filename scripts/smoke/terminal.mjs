@@ -123,7 +123,6 @@ export default function checkTerminal() {
       from = at + group.title.length;
     }
     // Each part opens with a comment naming the flag that shows it alone.
-    if (lang === 'en') continue;
     const copy = site.locales[lang].stack;
     assert.ok(stack.indexOf(`# ${copy.languages}`) >= 0 && stack.indexOf(`# ${copy.languages}`) < stack.indexOf(`# ${copy.tools}`), `${lang} stack names its two parts in order`);
   }
