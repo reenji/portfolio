@@ -22,7 +22,7 @@ const ink = (page) => page.evaluate(() => {
   let count = 0;
   let sum = 0;
   for (let index = 0; index < data.length; index += 4) {
-    if (data[index + 3] < 200) continue;
+    if (data[index + 3] < 100) continue;
     count += 1;
     sum += data[index] + data[index + 1] + data[index + 2];
   }

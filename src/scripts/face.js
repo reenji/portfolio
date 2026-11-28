@@ -42,7 +42,8 @@ export function setupFace() {
     context.font = `${Math.max(4, cell * 1.4)}px "Geist Mono", monospace`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillStyle = '#fafaf8';
+    // The page's ink: light on the dark theme, dark on the light one.
+    context.fillStyle = getComputedStyle(figure).color;
     face.points.forEach(([x, y, b], index) => {
       context.globalAlpha = still ? 1 : 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
       context.fillText(RAMP[b], x * width, y * height);
@@ -79,6 +80,8 @@ export function setupFace() {
     play();
   }).observe(canvas);
   document.addEventListener('visibilitychange', play);
+  // A theme switch changes the ink: draw again in the new one.
+  document.addEventListener('theme:change', () => draw(last));
   // A new size (window, layout, rotation) redraws at that size.
   new ResizeObserver(() => {
     fit();
