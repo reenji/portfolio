@@ -20,6 +20,16 @@
    as tall as the strip. */
 @media (min-width: 900px) and (max-width: 1199px) {
   .face { grid-area: panel; justify-self: end; align-self: center; width: min(30%, 200px); margin-right: 24px; }
+  /* The panel keeps the face's width free on its right, so the iris and its caption never run
+     under the face. */
+  .panel { padding-right: calc(min(30%, 200px) + 48px); }
+  .panel .iris-eye { height: clamp(100px, 18svh, 170px); }
+  .panel .eye-caption { font-size: 12px; line-height: 1.5; }
+}
+/* Below 1100 px the iris and its caption stack, so the narrower strip keeps its height. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .panel .hero-eye { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .panel .iris-eye { height: clamp(90px, 15svh, 130px); }
   .face-caption { display: none; }
 }
 
