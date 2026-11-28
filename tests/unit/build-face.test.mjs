@@ -25,3 +25,20 @@ test('buildFace reads an image and writes its points as JSON', async () => {
   assert.equal(face.points.length, 100);
   assert.deepEqual(face.points[0], [0.05, 0.05, 7]);
 });
+
+// A 40 × 40 image: grey on top, a white band on the bottom half.
+const banded = async () => {
+  const file = join(folder, 'banded.png');
+  const band = await sharp({ create: { width: 40, height: 20, channels: 3, background: '#ffffff' } }).png().toBuffer();
+  await sharp({ create: { width: 40, height: 40, channels: 3, background: { r: 150, g: 150, b: 150 } } }).composite([{ input: band, top: 20, left: 0 }]).png().toFile(file);
+  return file;
+};
+
+test('the crop leaves the bottom of the image out', async () => {
+  const input = await banded();
+  const json = join(folder, 'crop.json');
+  await buildFace({ input, json, svg: join(folder, 'crop.svg'), crop: { left: 0, top: 0, width: 1, height: 0.5 }, step: 4, threshold: 0 });
+  const face = JSON.parse(readFileSync(json, 'utf8'));
+  assert.deepEqual([face.w, face.h], [40, 20]);
+  assert.ok(face.points.every(([, , b]) => b < 9), 'No point of the white band is left');
+});
