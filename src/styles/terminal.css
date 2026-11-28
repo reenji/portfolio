@@ -75,9 +75,11 @@ html:not(.js) .prompt { display: none; }
 .prompt-field { position: relative; flex: 1 1 12ch; min-width: 0; }
 #prompt-input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; caret-color: transparent; }
 #prompt-input::placeholder { color: var(--muted); opacity: 1; }
-.prompt-cursor { position: absolute; top: .15em; left: 0; width: 1ch; height: 1.2em; background: var(--ink); translate: calc(var(--col, 0) * 1ch) 0; pointer-events: none; }
-/* Focus shows on the line itself, since the field has no box. */
-.prompt:focus-within { outline: 1px solid var(--line); outline-offset: 4px; }
+.prompt-cursor { position: absolute; top: .15em; left: 0; width: 1ch; height: 1.2em; background: var(--ink); translate: calc(var(--col, 0) * 1ch) 0; pointer-events: none; visibility: hidden; }
+/* Focus shows on the line itself, since the field has no box: a ring in the trace colour (3:1 or
+   more on both themes) and the cursor, drawn only while the field has the focus. */
+.prompt:focus-within { outline: 1px solid var(--trace); outline-offset: 4px; }
+.prompt:focus-within .prompt-cursor { visibility: visible; }
 
 /* The cursor blinks five times, then stays lit: a blink that never stops distracts. */
 @media (prefers-reduced-motion: no-preference) {
