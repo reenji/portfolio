@@ -19,8 +19,9 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--select-bg); color: var(--select-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.skip-link { position: fixed; top: -80px; left: 16px; z-index: 100; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; transition: top .3s var(--ease); }
-.skip-link:focus { top: 16px; }
+/* The keyboard's first stop: slides in over the top bar, in inverse video like a terminal selection. */
+.skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 8px 12px; background: var(--select-bg); color: var(--select-ink); font: 500 var(--t-1)/1.4 var(--mono); transition: top .3s var(--ease); }
+.skip-link:focus { top: 6px; }
 
 /* A grain over the whole page, so the flat colours read as a surface. Its colour and strength
    come from the theme (tokens.css). */

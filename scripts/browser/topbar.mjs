@@ -42,4 +42,21 @@ export default async function topbar({ base, open, site, desktop }) {
     assert.equal(await reader.locator('.topbar-name .sr-only').textContent(), ui.home, `${lang} name link says it leads home`);
     assert.equal(await reader.locator('.topbar-github .sr-only').textContent(), ui.github, `${lang} GitHub link says where it leads`);
   }
+
+  // The skip link is the first stop of the keyboard: it shows over the top bar, in inverse video.
+  const keys = await open(desktop);
+  await keys.goto(`${base}/`);
+  await keys.keyboard.press('Tab');
+  await keys.waitForTimeout(400); // the link slides in
+  const skip = await keys.evaluate(() => {
+    const link = document.activeElement;
+    const box = link.getBoundingClientRect();
+    const style = getComputedStyle(link);
+    const onTop = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    return { className: link.className, top: box.top, bottom: box.bottom, onTop: link.contains(onTop), background: style.backgroundColor, color: style.color, radius: style.borderRadius, family: style.fontFamily };
+  });
+  assert.equal(skip.className, 'skip-link', 'Tab reaches the skip link first');
+  assert.ok(skip.top >= 0 && skip.bottom <= 48 && skip.onTop, `The focused skip link shows over the top bar (${skip.top}-${skip.bottom})`);
+  assert.deepEqual([skip.background, skip.color, skip.radius], ['rgb(234, 234, 234)', 'rgb(0, 0, 0)', '0px'], 'The skip link is in inverse video, square like the terminal');
+  assert.match(skip.family, /^"?Geist Mono"?,/, 'The skip link is in mono');
 }
