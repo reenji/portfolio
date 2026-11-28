@@ -37,7 +37,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 
 ---
 
-### Tarefa 1: página de projeto no terminal
+### Task 1: página de projeto no terminal
 
 **Arquivos:**
 - Mudar: `src/pages/[...locale]/projetos/[slug].astro`, `src/components/History.astro` e `src/site.json`.
@@ -66,7 +66,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: Portuguese copy for the navigation lines`
 - [ ] `feat: English copy for the navigation lines`
 
-### Tarefa 2: 404 de terminal
+### Task 2: 404 de terminal
 
 **Arquivos:**
 - Mudar: `src/pages/404.astro`, `src/scripts/site.js`, `src/styles/pages.css`, `src/site.json` e `scripts/browser/notfound.mjs`.
@@ -80,7 +80,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `feat: cd ~ and language links on the 404`
 - [ ] `style: 404 in the terminal look`
 
-### Tarefa 3: impressão
+### Task 3: impressão
 
 **Arquivos:**
 - Mudar: `src/styles/print.css` e `scripts/browser/print.mjs`.
@@ -96,7 +96,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `style: project pages in print`
 - [ ] `style: page breaks between outputs`
 
-### Tarefa 4: cartões de compartilhamento
+### Task 4: cartões de compartilhamento
 
 **Arquivos:**
 - Mudar: `scripts/build-social-card.mjs`, `public/social-card-pt-br.png`, `public/social-card-en.png` e `scripts/browser/stress.mjs`.
@@ -108,7 +108,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 - [ ] `chore: regenerate the share cards in both languages`
 - [ ] `docs: README on regenerating the cards after the face changes`
 
-### Tarefa 5: celular
+### Task 5: celular
 
 **Arquivos:** os CSS das áreas e `scripts/browser/phone.mjs`.
 
@@ -120,7 +120,7 @@ Os commits desta tarefa saem dos prints. Cada problema achado vira um par:
 
 Estimativa: 3 pares, ou seja, 6 commits.
 
-### Tarefa 6: fim do `site.css`
+### Task 6: fim do `site.css`
 
 **Verificar:** `npm run build && npm run test:smoke && npm run test:browser`, sem diferença nos prints.
 
@@ -129,7 +129,7 @@ Estimativa: 3 pares, ou seja, 6 commits.
 - [ ] `refactor: move the remaining motion rules into their area files`
 - [ ] `chore: delete site.css and its import`
 
-### Tarefa 7: texto pelo humanizer
+### Task 7: texto pelo humanizer
 
 **Verificar:** `npm run build && npm run test:smoke` (paridade de chaves e textos). A skill `humanizer:humanizer` roda em cada grupo antes do commit.
 
@@ -146,13 +146,13 @@ Estimativa: 3 pares, ou seja, 6 commits.
 - [ ] `fix: Portuguese titles and descriptions, through the humanizer`
 - [ ] `fix: English titles and descriptions, through the humanizer`
 
-### Tarefa 8: revisão de interface
+### Task 8: revisão de interface
 
 **Como:** a skill `web-design-guidelines` revisa `src/components/**`, `src/layouts/Base.astro`, `src/pages/**`, `src/styles/*.css` e `src/scripts/*.js`.
 
 Cada achado real vira um par: `test:` com o teste falhando, depois `fix:`. Estimativa: 5 pares, ou seja, 10 commits.
 
-### Tarefa 9: revisão de segurança
+### Task 9: revisão de segurança
 
 **Como:** o agente `argus-security`, só leitura. Ele recebe:
 - o CSP, com o hash novo;
@@ -165,7 +165,7 @@ Cada achado real vira um par: `test:` com o teste falhando, depois `fix:`. Estim
 
 Cada achado real vira um par `test:`/`fix:`. Estimativa: 3 pares, ou seja, 6 commits.
 
-### Tarefa 10: revisão final do branch
+### Task 10: revisão final do branch
 
 **Como:** o `review-package` das feats 1 a 4 e um revisor no Opus, seguindo o `code-reviewer.md` com o spec, este plano e os `Ruling:` dos ledgers.
 - Uma rodada de correções, cada uma um par `test:`/`fix:`.
@@ -173,7 +173,7 @@ Cada achado real vira um par `test:`/`fix:`. Estimativa: 3 pares, ou seja, 6 com
 
 Estimativa: 5 pares, ou seja, 10 commits.
 
-### Tarefa 11: documentação e CI
+### Task 11: documentação e CI
 
 **Verificar:** `npm run test:smoke` e a leitura dos arquivos. No CI, o job `docker` verde no GitHub.
 

@@ -1,31 +1,18 @@
-// Page behaviour for every page: mobile menu, language choice, the English 404, and the motion
+// Page behaviour for every page: theme, language choice, the English 404, and the motion
 // of the approved prototype. Nothing here is needed to read the page: without this script, or
 // with reduced motion, everything is shown at once. Values set at run time go through CSSOM
-// (element.style), which the CSP allows; the markup itself carries no inline styles.
+// (element.style), which the CSP allows; the markup itself carries no inline styles. The areas
+// of the new desk live in their own modules, imported here into one bundled script.
+
+import { setupFace } from './face.js';
+import { setupIntro } from './intro.js';
+import { setupTerminal } from './terminal.js';
+import { setupTheme } from './theme.js';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOCALE_COOKIE = 'site-locale';
 const YEAR_IN_SECONDS = 31536000;
-
-function setupMenu() {
-  const nav = document.querySelector('[data-nav]');
-  const toggle = nav?.querySelector('[data-menu-toggle]');
-  if (!nav || !toggle) return;
-  const label = toggle.querySelector('[data-menu-label]');
-  const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
-  };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.querySelectorAll('#menu a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-    setOpen(false);
-    toggle.focus();
-  });
-}
 
 // The locale middleware sends visitors to the language they picked last.
 function setupLanguage() {
@@ -84,19 +71,6 @@ function splitTitles() {
       });
     });
     title.replaceChildren(plain, letters);
-  });
-}
-
-// The technology band moves for more than five seconds, so it has a pause button (WCAG 2.2.2)
-// besides pausing under the cursor.
-function setupMarquee() {
-  const band = document.querySelector('[data-marquee]');
-  const toggle = band?.querySelector('[data-marquee-toggle]');
-  if (!toggle) return;
-  toggle.addEventListener('click', () => {
-    const paused = toggle.getAttribute('aria-pressed') !== 'true';
-    toggle.setAttribute('aria-pressed', String(paused));
-    band.classList.toggle('is-paused', paused);
   });
 }
 
@@ -175,98 +149,16 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-// "About me" lights up word by word: it starts as the text enters from the bottom and is done
-// when its end reaches 70% of the screen height.
-function setupScrub() {
-  const paragraph = document.querySelector('[data-scrub]');
-  if (!paragraph) return;
-  const words = paragraph.textContent.trim().split(/\s+/).map((word) => {
-    const span = document.createElement('span');
-    span.className = 'w';
-    span.textContent = word;
-    return span;
-  });
-  paragraph.replaceChildren(...words.flatMap((span, index) => (index ? [' ', span] : [span])));
-  if (reduceMotion) {
-    words.forEach((span) => span.classList.add('is-on'));
-    return;
-  }
-  let queued = false;
-  const paint = () => {
-    queued = false;
-    const box = paragraph.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (innerHeight * 0.9 - box.top) / (box.height + innerHeight * 0.2)));
-    const lit = Math.round(progress * words.length);
-    words.forEach((span, index) => span.classList.toggle('is-on', index < lit));
-  };
-  const schedule = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(paint);
-  };
-  paint();
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-}
-
-// The project preview follows the cursor over the work list. Only on screens with a cursor;
-// touch screens show the images inside the list instead.
-function setupPreview() {
-  const preview = document.querySelector('.preview');
-  const list = document.querySelector('.work-list');
-  if (!preview || !list || !matchMedia('(hover: hover)').matches) return;
-  const layers = [...preview.children];
-  let x = innerWidth / 2;
-  let y = innerHeight / 2;
-  let shownX = x;
-  let shownY = y;
-  let running = false;
-  const follow = () => {
-    shownX += (x - shownX) * (reduceMotion ? 1 : 0.14);
-    shownY += (y - shownY) * (reduceMotion ? 1 : 0.14);
-    preview.style.translate = `${shownX.toFixed(1)}px ${shownY.toFixed(1)}px`;
-    running = preview.classList.contains('is-on') && (Math.abs(x - shownX) > 0.5 || Math.abs(y - shownY) > 0.5);
-    if (running) requestAnimationFrame(follow);
-  };
-  const run = () => {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(follow);
-  };
-  const show = (row) => {
-    const index = Number(row.dataset.preview);
-    layers.forEach((layer, position) => layer.classList.toggle('is-active', position === index));
-    preview.classList.add('is-on');
-    run();
-  };
-  addEventListener('pointermove', (event) => {
-    x = event.clientX;
-    y = event.clientY;
-    if (preview.classList.contains('is-on')) run();
-  }, { passive: true });
-  list.querySelectorAll('.work').forEach((row) => {
-    row.addEventListener('pointerenter', () => show(row));
-    row.addEventListener('focus', () => {
-      const box = row.getBoundingClientRect();
-      x = shownX = box.right - box.width * 0.3;
-      y = shownY = box.top + box.height / 2;
-      show(row);
-    });
-    row.addEventListener('blur', () => preview.classList.remove('is-on'));
-  });
-  list.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
-}
-
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
-setupMenu();
+setupTheme();
+setupTerminal();
+setupFace();
+setupIntro();
 setupLanguage();
-setupMarquee();
 setupNotFound();
 splitTitles();
-setupScrub();
 requestAnimationFrame(() => {
   root.classList.add('is-ready');
   setupIris();
   setupReveal();
-  setupPreview();
 });

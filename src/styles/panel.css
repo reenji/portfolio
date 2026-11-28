@@ -1,0 +1,13 @@
+/* The panel over the terminal: the commit iris and its caption. On the desk it is a short strip,
+   the eye beside its caption, so the terminal keeps most of the screen; on a phone the eye is
+   full width inside the 16 px gutter, the caption under it. */
+
+.panel { padding: 16px; border-bottom: 1px solid var(--line); }
+.panel .hero-eye { margin: 0; }
+
+@media (min-width: 900px) {
+  .panel { padding: 16px 24px; }
+  .panel .hero-eye { display: flex; align-items: center; gap: 24px; }
+  .panel .iris-eye { flex: none; width: auto; height: clamp(120px, 24svh, 240px); }
+  .panel .eye-caption { margin: 0; text-align: left; }
+}

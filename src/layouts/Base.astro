@@ -1,8 +1,14 @@
 ---
 import "../styles/fonts.css";
+import "../styles/tokens.css";
 import "../styles/site.css";
-import Contact from "../components/Contact.astro";
-import Nav from "../components/Nav.astro";
+import "../styles/desk.css";
+import "../styles/panel.css";
+import "../styles/face.css";
+import "../styles/terminal.css";
+import "../styles/intro.css";
+import "../styles/print.css";
+import TopBar from "../components/desk/TopBar.astro";
 import { copyFor, person } from "../i18n/copy";
 import { localePath, locales, type Locale } from "../i18n/paths";
 import { SITE_URL } from "../site-config";
@@ -15,6 +21,7 @@ const {
   pageDescription,
   includeCanonical = true,
   minimal = false,
+  desk = false,
 } = Astro.props as {
   lang: Locale;
   // Route without the language prefix, e.g. "/projetos/jarvis/".
@@ -23,8 +30,10 @@ const {
   pageTitle?: string;
   pageDescription?: string;
   includeCanonical?: boolean;
-  // Without navigation and contact, for the 404 page.
+  // Without the top bar, for the 404 page.
   minimal?: boolean;
+  // The home: main becomes the desk grid (desk.css).
+  desk?: boolean;
 };
 const ui = copyFor(lang);
 const title = pageTitle ?? ui.meta.title;
@@ -40,8 +49,8 @@ const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fafaf8" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -63,17 +72,18 @@ const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Marks the page before the first paint so the opening can start hidden; allowed by its hash in the CSP. -->
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Before the first paint: marks the page so the opening can start hidden, and applies a saved
+         light theme so the page never flashes black. Allowed by its hash in the CSP; if it changes,
+         update the hash in public/_headers, docker/nginx.conf and scripts/validate-security-headers.mjs. -->
+    <script is:inline>document.documentElement.classList.add("js");try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.theme="claro"}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">{ui.a11y.skipLink}</a>
-    {!minimal && <Nav lang={lang} path={path} />}
-    <main id="conteudo">
+    {!minimal && <TopBar lang={lang} path={path} />}
+    <main id="conteudo" class={desk ? "desk" : undefined} data-desk={desk ? "" : undefined}>
       <slot />
     </main>
-    {!minimal && <Contact lang={lang} />}
     <script src="../scripts/site.js"></script>
   </body>
 </html>

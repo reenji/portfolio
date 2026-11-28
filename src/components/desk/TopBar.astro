@@ -1,0 +1,30 @@
+---
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import { copyFor, person } from "../../i18n/copy";
+import { localePath, type Locale } from "../../i18n/paths";
+
+// The top bar of every page: the name (back to the home of this language), GitHub, the language
+// choice and the theme button, in one row at every width.
+const { lang, path } = Astro.props as {
+  lang: Locale;
+  // Route without the language prefix, e.g. "/projetos/jarvis/".
+  path: string;
+};
+const ui = copyFor(lang);
+---
+
+<header class="topbar" data-topbar>
+  <a class="topbar-name" href={localePath(lang, "/")}><span translate="no">{person.name}</span><span class="sr-only">{ui.topbar.home}</span></a>
+  <nav class="topbar-tools" aria-label={ui.topbar.label}>
+    <a class="topbar-github" href={person.github}><span translate="no">github</span><span class="sr-only">{ui.topbar.github}</span></a>
+    <LanguageSwitcher lang={lang} path={path} />
+    <!-- Its name stays "light theme"; aria-pressed says whether it is on. The page script sets it. -->
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
+      </svg>
+      <span class="sr-only">{ui.theme.light}</span>
+    </button>
+  </nav>
+</header>

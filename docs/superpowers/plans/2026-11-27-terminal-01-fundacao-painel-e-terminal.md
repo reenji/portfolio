@@ -46,7 +46,7 @@ As do plano geral valem aqui inteiras. Desta feat:
 
 ---
 
-### Tarefa 1: testes do navegador em módulos
+### Task 1: testes do navegador em módulos
 
 **Arquivos:**
 - Criar: `scripts/browser/harness.mjs`, e `scripts/browser/{opening,language,project,still,landing,print,phone,notfound,stress}.mjs`.
@@ -73,7 +73,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `refactor: move the 404 checks into their own file`
 - [ ] `refactor: move the stress copy and its checks into their own file`
 
-### Tarefa 2: smoke em módulos
+### Task 2: smoke em módulos
 
 **Arquivos:**
 - Criar: `scripts/smoke/helpers.mjs`, e `scripts/smoke/{pages,copy,links,inline,fonts,iris,projects,sitemap}.mjs`.
@@ -90,7 +90,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `refactor: move the iris checks into their own file`
 - [ ] `refactor: move the project, sitemap and robots checks into their own file`
 
-### Tarefa 3: tokens do tema escuro
+### Task 3: tokens do tema escuro
 
 **Arquivos:**
 - Criar: `src/styles/tokens.css` e `scripts/browser/theme.mjs`.
@@ -120,7 +120,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `style: the 404 on the new tokens`
 - [ ] `style: project facts, cover frame and history log on the new tokens`
 
-### Tarefa 4: tema claro e troca de tema
+### Task 4: tema claro e troca de tema
 
 **Arquivos:**
 - Criar: `src/scripts/theme.js`.
@@ -153,7 +153,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `feat: theme-color meta follows the theme` — `#000000` ou `#FAFAF8`.
 - [ ] `feat: color-scheme meta announces both themes`
 
-### Tarefa 5: fontes e escala
+### Task 5: fontes e escala
 
 **Arquivos:**
 - Mudar: `src/styles/tokens.css`, `src/styles/site.css`, `src/layouts/Base.astro` e `scripts/smoke/fonts.mjs`.
@@ -169,7 +169,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `feat: preload the mono font instead of the sans one`
 - [ ] `style: tabular numbers for every counter`
 
-### Tarefa 6: barra do topo
+### Task 6: barra do topo
 
 **Arquivos:**
 - Criar: `src/components/desk/TopBar.astro`, `src/styles/desk.css` e `scripts/browser/topbar.mjs`.
@@ -190,7 +190,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `refactor: remove the old menu, its script and its styles`
 - [ ] `style: skip link above the top bar on the new tokens`
 
-### Tarefa 7: grade da área de trabalho e painel
+### Task 7: grade da área de trabalho e painel
 
 **Arquivos:**
 - Mudar: `src/pages/[...locale]/index.astro`, `src/styles/desk.css` e `src/site.json`.
@@ -222,7 +222,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `feat: English label for the panel`
 - [ ] `style: panel at each of the three widths`
 
-### Tarefa 8: interpretador de comandos
+### Task 8: interpretador de comandos
 
 **Arquivos:**
 - Criar: `src/lib/commands.js` e `tests/unit/commands.test.mjs`.
@@ -260,7 +260,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `test: complete project slugs after cat`
 - [ ] `feat: complete slugs after cat`
 
-### Tarefa 9: números do `fetch` e grupos do `stack`
+### Task 9: números do `fetch` e grupos do `stack`
 
 **Arquivos:**
 - Criar: `src/lib/stats.js`, `src/lib/stack.js`, `tests/unit/stats.test.mjs` e `tests/unit/stack.test.mjs`.
@@ -280,7 +280,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `test: every skill group has an id, the same in both languages` — smoke. Falha: os grupos não têm `id`.
 - [ ] `feat: ids for the skill groups in both languages`
 
-### Tarefa 10: respostas do terminal
+### Task 10: respostas do terminal
 
 **Arquivos:**
 - Criar:
@@ -335,7 +335,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `feat: English descriptions for help`
 - [ ] `style: help in two columns, command and description`
 
-### Tarefa 11: a transcrição no lugar das seções antigas
+### Task 11: a transcrição no lugar das seções antigas
 
 **Arquivos:**
 - Mudar: `src/pages/[...locale]/index.astro`, `src/layouts/Base.astro`, `src/scripts/site.js`, `src/styles/site.css`, `src/styles/print.css` e `scripts/browser/*.mjs`.
@@ -356,7 +356,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `style: print the transcript dark on white`
 - [ ] `style: remove the editorial section styles left without markup`
 
-### Tarefa 12: prompt e execução
+### Task 12: prompt e execução
 
 **Arquivos:**
 - Criar: `src/components/terminal/Prompt.astro`, `src/scripts/terminal.js` e `scripts/browser/terminal.mjs`.
@@ -410,7 +410,7 @@ Cada arquivo de área exporta `default async function (ctx)`, onde `ctx = { base
 - [ ] `test: expect phones to keep every output in order and scroll to the one run` — falha: a resposta é movida.
 - [ ] `feat: phones scroll to the output instead of moving it`
 
-### Tarefa 13: documentação
+### Task 13: documentação
 
 **Verificar:** a leitura dos arquivos e `npm run test:smoke`.
 

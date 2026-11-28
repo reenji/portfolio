@@ -1,0 +1,46 @@
+---
+import CmdLine from "./CmdLine.astro";
+import { copyFor, person } from "../../i18n/copy";
+import type { Locale } from "../../i18n/paths";
+
+// help: every command. Those with an answer on the page are links to it, which the terminal runs
+// (data-run) and which, without JavaScript, still jump to the answer. The theme, language and
+// clear commands have no answer to show, so they are named only.
+const { lang } = Astro.props as { lang: Locale };
+const descriptions = copyFor(lang).help;
+const entries: { key: keyof typeof descriptions; input: string; target?: string; run?: string }[] = [
+  { key: "help", input: "help", target: "help", run: "help" },
+  { key: "whoami", input: "whoami", target: "whoami", run: "whoami" },
+  { key: "fetch", input: `fetch ${person.name}`, target: "fetch", run: `fetch ${person.name}` },
+  { key: "projetos", input: "ls projetos/", target: "projetos", run: "ls projetos/" },
+  // cat needs a project; its link leads to the listing to pick one.
+  { key: "cat", input: "cat projetos/<…>.md", target: "projetos", run: "ls projetos/" },
+  { key: "stack", input: "stack", target: "stack", run: "stack" },
+  { key: "links", input: "ls links/", target: "links", run: "ls links/" },
+  { key: "tema", input: ":tema claro | escuro" },
+  { key: "lang", input: "lang en | pt" },
+  { key: "clear", input: "clear" },
+];
+---
+
+<section class="cmd" id="cmd-help" data-cmd="help" aria-labelledby="cmd-help-title">
+  <CmdLine id="help" input="help" />
+  <dl class="help">
+    {
+      entries.map(({ key, input, target, run }) => (
+        <div class="help-row" data-key={key}>
+          <dt>
+            {target ? (
+              <a class="help-run" href={`#cmd-${target}`} data-run={run}>
+                <code translate="no">{input}</code>
+              </a>
+            ) : (
+              <code translate="no">{input}</code>
+            )}
+          </dt>
+          <dd>{descriptions[key]}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

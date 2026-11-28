@@ -1,0 +1,61 @@
+/* The face: the still image and the canvas on top of each other, the eye frame over both. The
+   canvas and the frame fill the stage the still image sizes. */
+.face { position: relative; min-width: 0; margin: 0; }
+.face-stage { position: relative; }
+.face-still, .face [data-face-canvas] { display: block; width: 100%; height: auto; }
+.face [data-face-canvas] { position: absolute; inset: 0; height: 100%; }
+.face-hud { position: absolute; inset: 0; pointer-events: none; }
+.face-hud svg { width: 100%; height: 100%; overflow: visible; }
+.face-eye { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* A thin box round the eye, with brighter marks at its corners, like a camera's focus frame. */
+.face-corner { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.face-caption { margin-top: 8px; color: var(--muted); font-size: var(--t-1); }
+
+/* From 1200 px: its own column right of the terminal, the face at the top of it. */
+@media (min-width: 1200px) {
+  .face { grid-area: face; align-self: start; padding: 24px 24px 0; border-left: 1px solid var(--line); }
+}
+
+/* From 900 to 1199 px there is no face column: the face shares the panel's row, at its right end,
+   as tall as the strip. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .face { grid-area: panel; justify-self: end; align-self: center; width: min(30%, 200px); margin-right: 24px; }
+  /* The panel keeps the face's width free on its right, so the iris and its caption never run
+     under the face. */
+  .panel { padding-right: calc(min(30%, 200px) + 48px); }
+  .panel .iris-eye { height: clamp(100px, 18svh, 170px); }
+  .panel .eye-caption { font-size: 12px; line-height: 1.5; }
+}
+/* Below 1100 px the iris and its caption stack, so the narrower strip keeps its height. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .panel .hero-eye { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .panel .iris-eye { height: clamp(90px, 15svh, 130px); }
+  .face-caption { display: none; }
+}
+
+/* On a phone the face opens the session, smaller, centred above the panel. */
+@media (max-width: 899px) {
+  .face { grid-area: face; justify-self: center; width: min(240px, 100%); padding: 16px 16px 0; }
+  .face-caption { text-align: center; }
+}
+
+/* Once the canvas has drawn, it replaces the still face, which keeps its place for the size. */
+.face.is-drawn .face-still { visibility: hidden; }
+
+/* The still face is light dots on transparent: on the light theme it is inverted to dark dots. */
+html[data-theme="claro"] .face-still { filter: invert(1); }
+
+/* The readouts sit under the face, small and muted, numbers in fixed columns. */
+.face-readouts { position: absolute; left: 0; right: 0; bottom: -4px; display: flex; gap: 0 .8ch; margin: 0; color: var(--muted); font-size: var(--t-1); line-height: 1; font-variant-numeric: tabular-nums; }
+.face-readouts [data-readout] { color: var(--ink); }
+
+/* The line from the eye to the cursor: over the whole window, never in the way of a click. */
+.face-line { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.face-line.is-on { visibility: visible; }
+.face-line line { stroke: var(--trace); stroke-width: 1; stroke-dasharray: 3 5; }
+
+/* The eye frame blinks: it closes to a line and opens again. */
+@media (prefers-reduced-motion: no-preference) {
+  .face-hud.is-blinking .face-eye, .face-hud.is-blinking .face-corner { animation: face-blink .3s ease-in-out; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes face-blink { 50% { transform: scaleY(.05); } }

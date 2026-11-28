@@ -20,7 +20,7 @@ const [beforeCount, afterCount] = iris.first && iris.last
 
 {
   iris.commits > 0 && (
-    <figure class="hero-eye" data-intro="1">
+    <figure class="hero-eye" data-rise="1">
       <svg
         class="iris-eye"
         viewBox={viewBox}
@@ -38,20 +38,20 @@ const [beforeCount, afterCount] = iris.first && iris.last
         <g class="iris-blink">
           <g clip-path="url(#iris-lids)">
             <g class="iris-look">
-              <g fill="none" stroke="#171717" stroke-linecap="round">
+              <g fill="none" stroke="currentColor" stroke-linecap="round">
                 {iris.paths.map(({ tone, d, opacity, width }) => <path data-tone={tone} d={d} stroke-opacity={opacity} stroke-width={width} />)}
               </g>
-              <circle cx={cx} cy={cy} r={(pupil + (outer - pupil) * 0.38).toFixed(1)} fill="none" stroke="#171717" stroke-opacity=".16" stroke-width="1.2" />
-              <circle cx={cx} cy={cy} r={outer} fill="none" stroke="#171717" stroke-width="3" />
-              <circle cx={cx} cy={cy} r={outer - 7} fill="none" stroke="#171717" stroke-opacity=".14" stroke-width="1" />
+              <circle cx={cx} cy={cy} r={(pupil + (outer - pupil) * 0.38).toFixed(1)} fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2" />
+              <circle cx={cx} cy={cy} r={outer} fill="none" stroke="currentColor" stroke-width="3" />
+              <circle cx={cx} cy={cy} r={outer - 7} fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" />
               <g class="iris-pupil">
-                <circle cx={cx} cy={cy} r={pupil} fill="#171717" />
-                <circle cx={cx - 30} cy={cy - 32} r="14" fill="#fafaf8" />
-                <circle cx={cx + 24} cy={cy + 26} r="5" fill="#fafaf8" fill-opacity=".55" />
+                <circle cx={cx} cy={cy} r={pupil} fill="currentColor" />
+                <circle class="iris-glint" cx={cx - 30} cy={cy - 32} r="14" />
+                <circle class="iris-glint" cx={cx + 24} cy={cy + 26} r="5" fill-opacity=".55" />
               </g>
             </g>
           </g>
-          <path class="iris-outline" pathLength="1" d={lids} fill="none" stroke="#171717" stroke-width="2" />
+          <path class="iris-outline" pathLength="1" d={lids} fill="none" stroke="currentColor" stroke-width="2" />
         </g>
       </svg>
       <figcaption class="eye-caption">

@@ -1,0 +1,53 @@
+/* The opening: an editor over the whole window with this repository's iris.js. Line numbers in a
+   muted gutter, comments dimmed, code in ink, like a terminal editor. */
+.intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 var(--t-2)/1.6 var(--mono); }
+.intro[hidden] { display: none; }
+/* Over the desk, the top bar included, until it leaves: it fades out over the desk it uncovers. A
+   stage in the middle holds what the opening draws after the editor: the face, the eye, the iris. */
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.intro-stage > * { grid-area: 1 / 1; }
+.intro.is-leaving { opacity: 0; transition: opacity .4s ease; }
+.intro-code { flex: 1; min-height: 0; margin: 0; padding: 16px 0 0; overflow: hidden; list-style: none; }
+.intro-line { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 2ch; white-space: pre; }
+.intro-number { color: var(--trace); text-align: right; }
+.intro-line code { overflow: hidden; font: inherit; text-overflow: clip; }
+.intro-comment { color: var(--muted); }
+
+/* The status line in inverse video: the mode block in the selection colours, the rest on the line. */
+.intro-status { display: flex; gap: 0 2ch; margin: 0; padding: 0 2ch 0 0; background: var(--line); color: var(--ink); }
+.intro-mode { padding: 0 1ch; background: var(--select-bg); color: var(--select-ink); font-weight: 500; }
+.intro-position { margin-left: auto; }
+.intro-command { margin: 0; padding: 0 1ch; min-height: 1.6em; }
+.intro-typed { font: inherit; }
+
+/* The command types itself in during its step (--typed characters, from the script), with a block
+   cursor after it. Before its step the line is empty. */
+.intro-typed { display: inline-block; max-width: calc(var(--typed, 0) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.intro[data-step="command"] .intro-command::after { content: ""; display: inline-block; width: 1ch; height: 1.2em; vertical-align: text-bottom; background: var(--ink); }
+
+/* From the face on, the editor gives way to the stage. */
+.intro-code, .intro-status, .intro-command { transition: opacity .3s ease; }
+.intro:is([data-step="face"], [data-step="eye"], [data-step="iris"], [data-step="desk"]) :is(.intro-code, .intro-status, .intro-command) { opacity: 0; }
+
+/* The zoom into the eye: the face grows around it and fades as the eye fills the window. */
+.intro-face { transition: transform .6s cubic-bezier(.6, 0, .4, 1), opacity .6s ease .2s; }
+.intro-face.is-zoomed { opacity: 0; transform: scale(8); }
+
+/* The commit iris opens out of the eye: from a point to its full size, strokes radiating. */
+.intro-iris { width: min(80vw, 720px); height: auto; overflow: visible; opacity: 0; transform: scale(.2); transition: transform .8s cubic-bezier(.2, .7, .1, 1), opacity .4s ease; }
+.intro-iris.is-open { opacity: 1; transform: none; }
+.intro-iris.is-settling { transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
+
+/* The skip button: over the opening's top right corner, quiet until it has the focus. */
+.intro-skip { position: fixed; top: 16px; right: 16px; z-index: 61; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: inherit; cursor: pointer; }
+.intro-skip:hover, .intro-skip:focus-visible { border-color: var(--ink); color: var(--ink); }
+.intro-skip[hidden] { display: none; }
+
+/* On a phone the editor is shorter, in smaller type: fewer lines fit, and long lines are cut at
+   the edge, as in a narrow terminal. */
+@media (max-width: 899px) {
+  .intro { font-size: 11px; }
+  .intro-line { grid-template-columns: 3ch minmax(0, 1fr); gap: 0 1ch; }
+  .intro-line:nth-child(n+17) { display: none; }
+  .intro-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
