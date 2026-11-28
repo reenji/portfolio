@@ -11,8 +11,18 @@ Até 27/11/2026 este repositório guardava o site e o backend do Argus. Eles con
 Tudo fica em [`src/site.json`](./src/site.json):
 
 - `person`: nome exibido, GitHub, e-mail, LinkedIn e o endereço do currículo em PDF. Campo vazio não aparece na página. Os links vão completos, com `https://`. O currículo também pode ser um arquivo guardado em `public/`, escrito como `/curriculo.pdf`. Um valor que não funcionaria como link faz o build parar e diz qual campo corrigir.
-- `tools`: as tecnologias da faixa que corre na página inicial.
+- `tools`: a lista de tecnologias. Hoje nenhuma parte da página a mostra; o bloco `stack` da roda de projetos vai usá-la.
 - `locales`: os textos da interface em `pt-BR` e `en`. Os dois idiomas precisam ter as mesmas chaves, e o `npm run test:smoke` confere isso.
+
+Onde fica o texto de cada resposta do terminal, dentro de `locales.<idioma>`:
+
+- `whoami`: a profissão e a apresentação em `hero.role` e `hero.intro`, o "Sobre mim" em `about.text` e o comentário que o abre em `terminal.whoami.about`.
+- `fetch`: os rótulos em `fetch`. Os números não se editam: saem do Git e dos arquivos de projeto.
+- `ls projetos/` e `cat`: o resumo, a ficha e o histórico vêm dos arquivos de projeto; a contagem e a dica em `terminal.projetos`, os rótulos da ficha e o link da página em `terminal.cat`.
+- `stack`: os grupos em `skills.groups`. Cada grupo tem um `id`, igual nos dois idiomas; o de `id: "linguagens"` sai primeiro e responde a `stack --linguagens`. Os comentários das duas partes ficam em `stack`.
+- `ls links/`: os rótulos em `links`; os endereços vêm de `person`.
+- `help`: a descrição de cada comando em `help`.
+- O campo do prompt (`terminal.prompt`), as linhas de erro (`terminal.errors`, onde `{word}` é o que foi digitado e `{help}` vira o link), a barra do topo (`topbar`), o tema (`theme`) e os nomes das áreas para leitores de tela (`desk`).
 
 Depois de trocar o nome ou a profissão, gere de novo as imagens de compartilhamento com `npm run social-card`.
 
