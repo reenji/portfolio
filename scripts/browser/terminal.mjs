@@ -55,4 +55,13 @@ export default async function terminal({ base, open, site, desktop }) {
   // their command.
   await page.goto(`${base}/`);
   assert.deepEqual(await shown(page), ['whoami', 'fetch', 'links'], 'The desk starts with whoami, fetch and links');
+
+  // A link to an answer (shared, or from a project page) shows that answer on load, last, in view.
+  await page.goto(`${base}/#cmd-cat-jarvis`);
+  assert.deepEqual(await shown(page), ['whoami', 'fetch', 'links', 'cat-jarvis'], 'A link to cat jarvis shows it on load, after the start answers');
+  assert.ok(await page.evaluate(() => {
+    const area = document.querySelector('#terminal').getBoundingClientRect();
+    const title = document.querySelector('#cmd-cat-jarvis-title').getBoundingClientRect();
+    return title.top >= area.top - 1 && title.bottom <= area.bottom + 1;
+  }), 'The linked answer is scrolled into view');
 }
