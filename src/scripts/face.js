@@ -19,6 +19,8 @@ function setupReadouts(figure) {
   let pointer = null;
   let queued = 0;
   // A dashed line from the eye to the cursor, over the whole window; it lets every click through.
+  // Only with a fine pointer (a touch screen has no cursor to point at) and without reduced motion.
+  const drawsLine = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svgNs = 'http://www.w3.org/2000/svg';
   const overlay = document.createElementNS(svgNs, 'svg');
   overlay.setAttribute('class', 'face-line');
@@ -32,7 +34,7 @@ function setupReadouts(figure) {
     queued = 0;
     x.textContent = (pointer.clientX / innerWidth).toFixed(2);
     y.textContent = (pointer.clientY / innerHeight).toFixed(2);
-    if (!eye) return;
+    if (!eye || !drawsLine) return;
     const box = eye.getBoundingClientRect();
     line.setAttribute('x1', String(box.left + box.width / 2));
     line.setAttribute('y1', String(box.top + box.height / 2));
