@@ -28,7 +28,6 @@ export default function checkIntro() {
 
   // The skip button says what it does in the page's language.
   for (const { lang } of locales) {
-    if (lang === 'en') continue;
     const label = page(lang, '/').html.match(/<button class="intro-skip"[^>]*>([^<]*)<\/button>/)?.[1];
     assert.equal(decodeHtml(label ?? '').trim(), site.locales[lang].intro.skip, `${lang} skip button is labelled`);
   }
