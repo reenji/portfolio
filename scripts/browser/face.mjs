@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import rosto from '../../src/data/rosto.json' with { type: 'json' };
 
 // What the face canvas holds: how many pixels are drawn, and a fingerprint of the picture.
 export const picture = (page) => page.evaluate(() => {
@@ -156,4 +157,19 @@ export default async function face({ base, open, desktop }) {
   const wide = await characters(desktop);
   const small = await characters({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   assert.ok(small <= wide / 2 + 1 && small > 0, `A phone draws fewer points (${small} of ${wide})`);
+
+  // The eye frame sits over the eye of the drawn face, at any size of it, with a mark at each corner.
+  for (const [label, viewport] of [['1440', desktop.viewport], ['1024', { width: 1024, height: 768 }]]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`${base}/`);
+    const frame = await page.evaluate(() => {
+      const stage = document.querySelector('[data-face-canvas]').getBoundingClientRect();
+      const box = document.querySelector('.face-eye').getBoundingClientRect();
+      return { x: (box.left + box.width / 2 - stage.left) / stage.width, y: (box.top + box.height / 2 - stage.top) / stage.height, size: box.width / stage.width, corners: document.querySelectorAll('.face-hud .face-corner').length };
+    });
+    assert.ok(Math.abs(frame.x - rosto.eye.x) < 0.01 && Math.abs(frame.y - rosto.eye.y) < 0.01, `The eye frame is over the eye at ${label} px`);
+    assert.ok(Math.abs(frame.size - rosto.eye.r * 2) < 0.01, `The eye frame scales with the face at ${label} px`);
+    assert.equal(frame.corners, 4, `The eye frame has its four corner marks at ${label} px`);
+  }
+  await page.setViewportSize(desktop.viewport);
 }
