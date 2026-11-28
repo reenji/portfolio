@@ -18,10 +18,27 @@ function setupReadouts(figure) {
   // A mouse sends many moves a frame: keep the last one, write it once per frame.
   let pointer = null;
   let queued = 0;
+  // A dashed line from the eye to the cursor, over the whole window; it lets every click through.
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const overlay = document.createElementNS(svgNs, 'svg');
+  overlay.setAttribute('class', 'face-line');
+  overlay.setAttribute('aria-hidden', 'true');
+  const line = document.createElementNS(svgNs, 'line');
+  overlay.append(line);
+  document.body.append(overlay);
+  const eye = figure.querySelector('.face-eye');
+
   const write = () => {
     queued = 0;
     x.textContent = (pointer.clientX / innerWidth).toFixed(2);
     y.textContent = (pointer.clientY / innerHeight).toFixed(2);
+    if (!eye) return;
+    const box = eye.getBoundingClientRect();
+    line.setAttribute('x1', String(box.left + box.width / 2));
+    line.setAttribute('y1', String(box.top + box.height / 2));
+    line.setAttribute('x2', String(pointer.clientX));
+    line.setAttribute('y2', String(pointer.clientY));
+    overlay.classList.add('is-on');
   };
   addEventListener('pointermove', (event) => {
     pointer = event;

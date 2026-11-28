@@ -38,3 +38,8 @@ html[data-theme="claro"] .face-still { filter: invert(1); }
 /* The readouts sit under the face, small and muted, numbers in fixed columns. */
 .face-readouts { position: absolute; left: 0; right: 0; bottom: -4px; display: flex; gap: 0 .8ch; margin: 0; color: var(--muted); font-size: var(--t-1); line-height: 1; font-variant-numeric: tabular-nums; }
 .face-readouts [data-readout] { color: var(--ink); }
+
+/* The line from the eye to the cursor: over the whole window, never in the way of a click. */
+.face-line { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.face-line.is-on { visibility: visible; }
+.face-line line { stroke: var(--trace); stroke-width: 1; stroke-dasharray: 3 5; }
