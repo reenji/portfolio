@@ -217,4 +217,19 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.equal(await last(), 'help', 'The help link in an error runs help');
   await page.evaluate(() => document.dispatchEvent(new CustomEvent('desk:run', { detail: { input: 'sobre' } })));
   assert.equal(await last(), 'whoami', 'desk:run runs a command from elsewhere on the desk');
+
+  // : focuses the prompt, as in an editor, but only with the focus inside the desk and never while
+  // typing in a field (WCAG 2.1.4). From an empty prompt Tab leaves the terminal area.
+  await page.goto(`${base}/`);
+  const focused = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+  await page.keyboard.press(':');
+  assert.notEqual(await focused(), 'prompt-input', ': does nothing with the focus outside the desk');
+  await page.focus('#terminal');
+  await page.keyboard.press(':');
+  assert.deepEqual([await focused(), await page.inputValue('#prompt-input')], ['prompt-input', ''], ': focuses the prompt from the desk, without typing itself');
+  await page.keyboard.type(':tema');
+  assert.equal(await page.inputValue('#prompt-input'), ':tema', 'In the field : is just a character');
+  await page.fill('#prompt-input', '');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.querySelector('#terminal').contains(document.activeElement)), false, 'Tab leaves the terminal area from an empty prompt');
 }
