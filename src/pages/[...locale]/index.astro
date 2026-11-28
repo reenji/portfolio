@@ -1,0 +1,64 @@
+---
+import Iris from "../../components/Iris.astro";
+import Marquee from "../../components/Marquee.astro";
+import WorkList from "../../components/WorkList.astro";
+import Base from "../../layouts/Base.astro";
+import { copyFor, person } from "../../i18n/copy";
+import { localeStaticPaths, type Locale } from "../../i18n/paths";
+import { fitBucket } from "../../lib/fit.js";
+import { projectsFor } from "../../lib/projects";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: Locale };
+const ui = copyFor(lang);
+const projects = await projectsFor(lang);
+// The hero was drawn for a six-letter name; a longer one is sized by its longest word.
+const nameFit = fitBucket(person.name, 6);
+---
+
+<Base lang={lang} path="/">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="status" data-intro="1"><i aria-hidden="true"></i>{ui.hero.status}</p>
+      <h1 class="name" data-split data-fit={nameFit} translate="no">{person.name}</h1>
+      <p class="role" data-intro="2">{ui.hero.role}</p>
+      <p class="intro" data-intro="3">{ui.hero.intro}</p>
+      <div class="actions" data-intro="4">
+        <a class="btn" href="#trabalhos">{ui.hero.works}</a>
+        {person.cv ? <a class="link" href={person.cv}>{ui.hero.cv}</a> : <a class="link" href="#contato">{ui.hero.contact}</a>}
+      </div>
+    </div>
+    <Iris lang={lang} />
+  </header>
+
+  <Marquee lang={lang} />
+
+  <WorkList lang={lang} projects={projects} />
+
+  <section class="section" id="sobre" aria-labelledby="sobre-title">
+    <h2 class="label" id="sobre-title" data-reveal>{ui.about.title}</h2>
+    <p class="about-text" data-scrub>{ui.about.text}</p>
+  </section>
+
+  <section class="section skills-section" aria-labelledby="skills-title">
+    <div class="section-head" data-reveal>
+      <h2 class="h2" id="skills-title">{ui.skills.title}</h2>
+      <p class="note">{ui.skills.note}</p>
+    </div>
+    <div class="skills">
+      {
+        ui.skills.groups.map(({ title, items }) => (
+          <div class="skill" data-reveal>
+            <h3>{title}</h3>
+            <ul>
+              {items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>

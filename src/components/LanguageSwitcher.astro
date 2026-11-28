@@ -1,0 +1,27 @@
+---
+import { copyFor } from "../i18n/copy";
+import { localePath, type Locale } from "../i18n/paths";
+
+// path: the current route without its language prefix, e.g. "/projetos/jarvis/".
+const { lang, path } = Astro.props as { lang: Locale; path: string };
+const options: { locale: Locale; label: string }[] = [
+  { locale: "pt-BR", label: "PT" },
+  { locale: "en", label: "EN" },
+];
+---
+
+<div class="lang" role="group" aria-label={copyFor(lang).a11y.language}>
+  {
+    options.map(({ locale, label }) => (
+      <a
+        href={localePath(locale, path)}
+        hreflang={locale}
+        lang={locale}
+        data-lang={locale}
+        aria-current={locale === lang ? "true" : undefined}
+      >
+        {label}
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,108 @@
+name: Site validation
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR makes the older run pointless.
+concurrency:
+  group: site-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The commit iris is drawn from the full history; a shallow clone would use the snapshot.
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Astro diagnostics
+        run: npm run check
+      - name: Build static site
+        run: npm run build
+      - name: Test Cloudflare Pages country-based locale routing
+        run: npm run test:locale
+      - name: Smoke-test generated pages and interactions
+        run: npm run test:smoke
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Install Chromium for the browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run the built pages in a browser
+        run: npm run test:browser
+      - name: Verify security headers for hosting providers
+        run: npm run test:headers
+
+  # Builds and smoke-tests the Nginx image locally; nothing is pushed.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      CONTAINER_URL: http://127.0.0.1:8080
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build the site image
+        run: docker build -t portfolio:ci .
+      - name: Start the container
+        run: docker run -d -p 8080:80 --name portfolio-ci portfolio:ci
+      - name: Health check answers 200
+        run: |
+          curl -sS -o /dev/null --retry 10 --retry-all-errors --retry-delay 1 "$CONTAINER_URL/healthz"
+          status=$(curl -sS -o /dev/null -w '%{http_code}' "$CONTAINER_URL/healthz")
+          if [ "$status" != 200 ]; then echo "::error::/healthz returned HTTP $status, expected 200"; exit 1; fi
+      - name: English home is served at /en/
+        run: |
+          page=$(mktemp)
+          status=$(curl -sS -o "$page" -w '%{http_code}' "$CONTAINER_URL/en/")
+          if [ "$status" != 200 ]; then echo "::error::/en/ returned HTTP $status, expected 200"; exit 1; fi
+          if ! grep -qF '<html lang="en"' "$page"; then echo "::error::/en/ is missing <html lang=\"en\""; head -c 400 "$page"; exit 1; fi
+      - name: Unknown routes return the custom 404 page
+        run: |
+          page=$(mktemp)
+          status=$(curl -sS -o "$page" -w '%{http_code}' "$CONTAINER_URL/route-that-does-not-exist/")
+          if [ "$status" != 404 ]; then echo "::error::unknown route returned HTTP $status, expected 404"; exit 1; fi
+          if ! grep -qF 'data-not-found' "$page"; then echo "::error::unknown route did not serve the custom 404 page"; head -c 400 "$page"; exit 1; fi
+      - name: Home page sends the CSP from public/_headers
+        run: |
+          expected=$(awk '/^\/\*$/ { root = 1; next } /^[^ ]/ { root = 0 } root && sub(/^  Content-Security-Policy: /, "") { print; exit }' public/_headers)
+          if [ -z "$expected" ]; then echo "::error::No Content-Security-Policy for /* in public/_headers"; exit 1; fi
+          headers=$(mktemp)
+          status=$(curl -sS -o /dev/null -D "$headers" -w '%{http_code}' "$CONTAINER_URL/")
+          if [ "$status" != 200 ]; then echo "::error::/ returned HTTP $status, expected 200"; exit 1; fi
+          actual=$(tr -d '\r' < "$headers" | sed -n 's/^[Cc]ontent-[Ss]ecurity-[Pp]olicy: //p')
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::Nginx CSP differs from public/_headers"
+            printf 'expected: %s\nactual:   %s\n' "$expected" "$actual"
+            exit 1
+          fi
+      - name: Project pages are served, with the iris drawn from the snapshot
+        run: |
+          page=$(mktemp)
+          status=$(curl -sS -o "$page" -w '%{http_code}' "$CONTAINER_URL/projetos/jarvis/")
+          if [ "$status" != 200 ]; then echo "::error::/projetos/jarvis/ returned HTTP $status, expected 200"; exit 1; fi
+          home=$(mktemp)
+          curl -sS -o "$home" "$CONTAINER_URL/"
+          if ! grep -qE 'data-commits="[1-9][0-9]*"' "$home"; then echo "::error::the home page has no commit iris"; exit 1; fi
+      - name: Container logs
+        if: failure()
+        run: docker logs portfolio-ci
+      - name: Remove the container
+        if: always()
+        run: docker rm -f portfolio-ci

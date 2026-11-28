@@ -1,0 +1,98 @@
+---
+import { render } from "astro:content";
+import History from "../../../components/History.astro";
+import Base from "../../../layouts/Base.astro";
+import { copyFor, person } from "../../../i18n/copy";
+import { localePath, localeStaticPaths, type Locale } from "../../../i18n/paths";
+import { projectsFor, type Project } from "../../../lib/projects";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const { params, props } of localeStaticPaths()) {
+    const projects = await projectsFor(props.lang);
+    projects.forEach((project, index) => {
+      paths.push({
+        params: { ...params, slug: project.slug },
+        props: { lang: props.lang, project, next: projects[(index + 1) % projects.length] },
+      });
+    });
+  }
+  return paths;
+}
+
+const { lang, project, next } = Astro.props as { lang: Locale; project: Project; next: Project };
+const ui = copyFor(lang);
+const { title, summary, year, status, cover, coverAlt, stack, links, history } = project.data;
+const { Content } = await render(project.entry);
+---
+
+<Base lang={lang} path={`/projetos/${project.slug}/`} pageTitle={`${title}, ${person.name}`} pageDescription={summary}>
+  <article class="case">
+    <a class="back" href={`${localePath(lang, "/")}#trabalhos`}>{ui.project.back}</a>
+    <h1 class="case-title" data-split>{title}</h1>
+    <p class="case-lead" data-intro="2">{summary}</p>
+    <dl class="facts" data-intro="3">
+      <div>
+        <dt>{ui.project.year}</dt>
+        <dd>{year}</dd>
+      </div>
+      {
+        status && (
+          <div>
+            <dt>{ui.project.status}</dt>
+            <dd>{status}</dd>
+          </div>
+        )
+      }
+      {
+        stack.length > 0 && (
+          <div>
+            <dt>{ui.project.stack}</dt>
+            <dd>{stack.join(", ")}</dd>
+          </div>
+        )
+      }
+      {
+        links.length > 0 && (
+          <div>
+            <dt>{ui.project.links}</dt>
+            <dd>
+              {links.map(({ label, href }) => <a class="link" href={href}>{label}</a>)}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+    {
+      cover && (
+        <figure class="case-media" data-reveal>
+          <img src={cover} alt={coverAlt} decoding="async" fetchpriority="high" />
+        </figure>
+      )
+    }
+    <section class="case-section" aria-labelledby="sobre-o-projeto">
+      <h2 id="sobre-o-projeto" data-reveal>{ui.project.about}</h2>
+      <div class="case-body" data-reveal>
+        <Content />
+      </div>
+    </section>
+    {
+      history.length > 0 && (
+        <section class="case-section" id="historico" aria-labelledby="historico-title">
+          <h2 id="historico-title" data-reveal>{ui.project.history}</h2>
+          <div class="case-body" data-reveal>
+            <History lang={lang} entries={history} />
+          </div>
+        </section>
+      )
+    }
+    {
+      next.slug !== project.slug && (
+        <a class="next" href={localePath(lang, `/projetos/${next.slug}/`)}>
+          <span>{ui.project.next}</span>
+          <strong>{next.data.title}</strong>
+        </a>
+      )
+    }
+  </article>
+</Base>

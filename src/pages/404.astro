@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { copyFor } from "../i18n/copy";
+
+// One page for both languages: the page script switches to the English copy under /en/.
+const ui = copyFor("pt-BR");
+const english = copyFor("en");
+---
+
+<Base lang="pt-BR" robots="noindex,nofollow" pageTitle={ui.notFound.title} pageDescription={ui.notFound.description} includeCanonical={false} minimal>
+  <section
+    class="not-found"
+    data-not-found
+    data-title-en={english.notFound.title}
+    data-description-en={english.notFound.description}
+    data-home-en={english.notFound.home}
+  >
+    <svg viewBox="0 0 240 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 18C60 58 180 58 232 18" />
+      <path d="M48 41l-8 13M90 51l-3 14M150 51l3 14M192 41l8 13" />
+    </svg>
+    <h1 data-not-found-title>{ui.notFound.title}</h1>
+    <p data-not-found-description>{ui.notFound.description}</p>
+    <a class="btn" href="/" data-not-found-home>{ui.notFound.home}</a>
+    <div class="lang" role="group" aria-label={ui.a11y.language}>
+      <a href="/" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="/en/" hreflang="en" lang="en">EN</a>
+    </div>
+  </section>
+</Base>

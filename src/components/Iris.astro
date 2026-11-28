@@ -1,0 +1,62 @@
+---
+import { copyFor } from "../i18n/copy";
+import type { Locale } from "../i18n/paths";
+import { IRIS_GEOMETRY } from "../lib/iris.js";
+import { siteIris as iris } from "../lib/site-iris.js";
+
+const { lang } = Astro.props as { lang: Locale };
+const ui = copyFor(lang);
+const { cx, cy, outer, pupil, lids, viewBox } = IRIS_GEOMETRY;
+
+const longDate = (iso: string, withYear: boolean) =>
+  new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+const sameYear = iris.first?.slice(0, 4) === iris.last?.slice(0, 4);
+const [beforeCount, afterCount] = iris.first && iris.last
+  ? ui.hero.caption.replace("{first}", longDate(iris.first, !sameYear)).replace("{last}", longDate(iris.last, true)).split("{commits}")
+  : ["", ""];
+---
+
+{
+  iris.commits > 0 && (
+    <figure class="hero-eye" data-intro="1">
+      <svg
+        class="iris-eye"
+        viewBox={viewBox}
+        role="img"
+        aria-label={ui.hero.eye}
+        data-iris
+        data-commits={iris.commits}
+        data-changes={iris.changes}
+      >
+        <defs>
+          <clipPath id="iris-lids">
+            <path d={lids} />
+          </clipPath>
+        </defs>
+        <g class="iris-blink">
+          <g clip-path="url(#iris-lids)">
+            <g class="iris-look">
+              <g fill="none" stroke="#171717" stroke-linecap="round">
+                {iris.paths.map(({ tone, d, opacity, width }) => <path data-tone={tone} d={d} stroke-opacity={opacity} stroke-width={width} />)}
+              </g>
+              <circle cx={cx} cy={cy} r={(pupil + (outer - pupil) * 0.38).toFixed(1)} fill="none" stroke="#171717" stroke-opacity=".16" stroke-width="1.2" />
+              <circle cx={cx} cy={cy} r={outer} fill="none" stroke="#171717" stroke-width="3" />
+              <circle cx={cx} cy={cy} r={outer - 7} fill="none" stroke="#171717" stroke-opacity=".14" stroke-width="1" />
+              <g class="iris-pupil">
+                <circle cx={cx} cy={cy} r={pupil} fill="#171717" />
+                <circle cx={cx - 30} cy={cy - 32} r="14" fill="#fafaf8" />
+                <circle cx={cx + 24} cy={cy + 26} r="5" fill="#fafaf8" fill-opacity=".55" />
+              </g>
+            </g>
+          </g>
+          <path class="iris-outline" pathLength="1" d={lids} fill="none" stroke="#171717" stroke-width="2" />
+        </g>
+      </svg>
+      <figcaption class="eye-caption">
+        {beforeCount}<b data-count={iris.commits}>{iris.commits}</b>{afterCount}
+      </figcaption>
+    </figure>
+  )
+}

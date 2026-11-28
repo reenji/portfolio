@@ -1,0 +1,166 @@
+{
+  "person": {
+    "name": "reenji",
+    "github": "https://github.com/reenji",
+    "email": "",
+    "linkedin": "",
+    "cv": ""
+  },
+  "tools": ["TypeScript", "Python", "Astro", "Supabase", "Postgres", "Deno", "Stripe", "Gemini Live", "Cloudflare", "GitHub Actions", "Docker", "Playwright"],
+  "locales": {
+    "pt-BR": {
+      "meta": {
+        "title": "reenji, desenvolvedor de software",
+        "description": "Portfólio de reenji: apps com IA e realidade aumentada, e o backend que eles usam."
+      },
+      "a11y": {
+        "skipLink": "Pular para o conteúdo",
+        "nav": "Principal",
+        "menuOpen": "Abrir menu",
+        "menuClose": "Fechar menu",
+        "language": "Idioma"
+      },
+      "nav": {
+        "works": "Trabalhos",
+        "about": "Sobre",
+        "contact": "Contato"
+      },
+      "hero": {
+        "status": "aberto a propostas",
+        "role": "Desenvolvedor de software",
+        "intro": "Construo apps com IA e realidade aumentada, junto com o backend que eles usam. Meu projeto principal é o Jarvis, um assistente de IA para desktop que já tem cinco versões publicadas.",
+        "works": "Ver trabalhos",
+        "cv": "Baixar currículo (PDF)",
+        "contact": "Falar comigo",
+        "eye": "Olho cuja íris é desenhada com o histórico do Git deste site",
+        "caption": "Cada traço é um arquivo alterado num dos {commits} commits deste repositório, de {first} a {last}. Quanto maior o traço, maior a mudança."
+      },
+      "marquee": {
+        "label": "Tecnologias que uso",
+        "pause": "Pausar a faixa de tecnologias"
+      },
+      "works": {
+        "title": "Trabalhos selecionados"
+      },
+      "about": {
+        "title": "Sobre mim",
+        "text": "Entre outubro e novembro de 2026, levei o Jarvis da versão 0.1.0 à 0.3.2. No caminho, ele ganhou um site em português e inglês e uma plataforma de contas e pagamentos com Stripe e Pix."
+      },
+      "skills": {
+        "title": "Skills e ferramentas",
+        "note": "Usadas nos projetos desta página",
+        "groups": [
+          { "title": "Linguagens", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
+          { "title": "Web", "items": ["Astro", "HTML e CSS", "Acessibilidade", "Sites em português e inglês"] },
+          { "title": "Backend e dados", "items": ["Supabase e Postgres", "Edge Functions em Deno", "APIs REST com OpenAPI", "Stripe"] },
+          { "title": "IA", "items": ["Gemini Live", "API do Gemini"] },
+          { "title": "Infra e testes", "items": ["Cloudflare Pages", "GitHub Actions", "Docker e Nginx", "Playwright"] }
+        ]
+      },
+      "contact": {
+        "title": "Contato",
+        "heading": "Vamos conversar?",
+        "email": "E-mail",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "cv": "Currículo",
+        "cvLink": "PDF"
+      },
+      "footer": {
+        "builtWith": "Feito com Astro"
+      },
+      "project": {
+        "back": "Voltar para trabalhos",
+        "year": "Ano",
+        "status": "Situação",
+        "stack": "Feito com",
+        "links": "Links",
+        "about": "O que é",
+        "history": "Histórico",
+        "next": "Próximo projeto"
+      },
+      "notFound": {
+        "title": "Esta página não existe.",
+        "description": "O endereço pode ter mudado. Os trabalhos continuam na página inicial.",
+        "home": "Voltar ao início"
+      }
+    },
+    "en": {
+      "meta": {
+        "title": "reenji, software developer",
+        "description": "reenji's portfolio: AI and augmented reality apps, and the backend they run on."
+      },
+      "a11y": {
+        "skipLink": "Skip to content",
+        "nav": "Main",
+        "menuOpen": "Open menu",
+        "menuClose": "Close menu",
+        "language": "Language"
+      },
+      "nav": {
+        "works": "Work",
+        "about": "About",
+        "contact": "Contact"
+      },
+      "hero": {
+        "status": "open to offers",
+        "role": "Software developer",
+        "intro": "I build AI and augmented reality apps, along with the backend they run on. My main project is Jarvis, a desktop AI assistant that has shipped five versions so far.",
+        "works": "See my work",
+        "cv": "Download résumé (PDF)",
+        "contact": "Get in touch",
+        "eye": "An eye whose iris is drawn from this site's Git history",
+        "caption": "Each stroke is a file changed in one of this repository's {commits} commits, from {first} to {last}. The longer the stroke, the bigger the change."
+      },
+      "marquee": {
+        "label": "Technologies I use",
+        "pause": "Pause the technology band"
+      },
+      "works": {
+        "title": "Selected work"
+      },
+      "about": {
+        "title": "About me",
+        "text": "Between October and November 2026, I took Jarvis from version 0.1.0 to 0.3.2. Along the way it got a site in Portuguese and English, and an accounts and payments platform with Stripe and Pix."
+      },
+      "skills": {
+        "title": "Skills and tools",
+        "note": "Used in the projects on this page",
+        "groups": [
+          { "title": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
+          { "title": "Web", "items": ["Astro", "HTML and CSS", "Accessibility", "Sites in Portuguese and English"] },
+          { "title": "Backend and data", "items": ["Supabase and Postgres", "Deno Edge Functions", "REST APIs with OpenAPI", "Stripe"] },
+          { "title": "AI", "items": ["Gemini Live", "Gemini API"] },
+          { "title": "Infrastructure and testing", "items": ["Cloudflare Pages", "GitHub Actions", "Docker and Nginx", "Playwright"] }
+        ]
+      },
+      "contact": {
+        "title": "Contact",
+        "heading": "Let's talk",
+        "email": "Email",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "cv": "Résumé",
+        "cvLink": "PDF"
+      },
+      "footer": {
+        "builtWith": "Built with Astro"
+      },
+      "project": {
+        "back": "Back to work",
+        "year": "Year",
+        "status": "Status",
+        "stack": "Built with",
+        "links": "Links",
+        "about": "What it is",
+        "history": "History",
+        "next": "Next project"
+      },
+      "notFound": {
+        "title": "This page doesn't exist.",
+        "description": "The address may have changed. The work is still on the home page.",
+        "home": "Back to home"
+      }
+    }
+  }
+}

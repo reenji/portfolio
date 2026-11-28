@@ -1,0 +1,26 @@
+---
+import type { Locale } from "../i18n/paths";
+
+const { lang, entries } = Astro.props as {
+  lang: Locale;
+  // Newest first, as written in the project file.
+  entries: { date: string; version?: string; text?: string }[];
+};
+const format = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const shortDate = (iso: string) => format.format(new Date(`${iso}T00:00:00Z`));
+---
+
+<ol class="log">
+  {
+    entries.map(({ date, version, text }) => (
+      <li class="log-row">
+        <span class="log-dot" aria-hidden="true"></span>
+        <p class="log-date">
+          <time datetime={date}>{shortDate(date)}</time>
+          {version && <code translate="no">{version}</code>}
+        </p>
+        {text && <p class="log-text">{text}</p>}
+      </li>
+    ))
+  }
+</ol>

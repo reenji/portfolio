@@ -1,0 +1,24 @@
+.git
+.astro
+.agents
+.aws
+.codex
+.vscode
+dist
+node_modules
+# Source photos for generated assets: the build never reads them.
+assets-src
+# PUBLIC_* values reach the build as ARGs; no env file belongs in the image.
+**/.env*
+# Local tooling state and agent config.
+.wrangler
+.playwright
+.playwright-cli
+.serena
+.claude
+.mcp.json
+CLAUDE.md
+npm-debug.log*
+Dockerfile*
+docker-compose*.yml
+docker-compose*.yaml

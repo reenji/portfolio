@@ -1,0 +1,5 @@
+# Cloudflare Pages project for the portfolio. The Argus site stays in its own project (argusdev),
+# so deploying this one does not replace it. Rename this to the project you create.
+name = "reenji"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"

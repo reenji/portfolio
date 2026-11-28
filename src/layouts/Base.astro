@@ -1,0 +1,79 @@
+---
+import "../styles/fonts.css";
+import "../styles/site.css";
+import Contact from "../components/Contact.astro";
+import Nav from "../components/Nav.astro";
+import { copyFor, person } from "../i18n/copy";
+import { localePath, locales, type Locale } from "../i18n/paths";
+import { SITE_URL } from "../site-config";
+
+const {
+  lang,
+  path = "/",
+  robots = "index,follow",
+  pageTitle,
+  pageDescription,
+  includeCanonical = true,
+  minimal = false,
+} = Astro.props as {
+  lang: Locale;
+  // Route without the language prefix, e.g. "/projetos/jarvis/".
+  path?: string;
+  robots?: string;
+  pageTitle?: string;
+  pageDescription?: string;
+  includeCanonical?: boolean;
+  // Without navigation and contact, for the 404 page.
+  minimal?: boolean;
+};
+const ui = copyFor(lang);
+const title = pageTitle ?? ui.meta.title;
+const description = pageDescription ?? ui.meta.description;
+const absoluteUrl = (route: string) => new URL(route, `${SITE_URL}/`).toString();
+const canonicalUrl = includeCanonical ? absoluteUrl(localePath(lang, path)) : "";
+const ogLocales: Record<Locale, string> = { "pt-BR": "pt_BR", en: "en_US" };
+const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social-card-pt-br.png");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafaf8" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {locales.filter((locale) => locale !== lang).map((locale) => <meta property="og:locale:alternate" content={ogLocales[locale]} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {canonicalUrl && locales.map((locale) => <link rel="alternate" hreflang={locale} href={absoluteUrl(localePath(locale, path))} />)}
+    {canonicalUrl && <link rel="alternate" hreflang="x-default" href={absoluteUrl(localePath("en", path))} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Marks the page before the first paint so the opening can start hidden; allowed by its hash in the CSP. -->
+    <script is:inline>document.documentElement.classList.add("js")</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">{ui.a11y.skipLink}</a>
+    {!minimal && <Nav lang={lang} path={path} />}
+    <main id="conteudo">
+      <slot />
+    </main>
+    {!minimal && <Contact lang={lang} />}
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>
