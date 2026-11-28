@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-// A 390 px phone: no sideways scroll on any page, and a menu that opens and closes.
+// A 390 px phone: no sideways scroll on any page. The top bar replaces the old menu (topbar.mjs).
 export default async function phone({ base, open, overflowPast, slugs }) {
   const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   // The check has to be able to fail: a 600 px block must count as overflow.
@@ -17,12 +17,4 @@ export default async function phone({ base, open, overflowPast, slugs }) {
     const overflow = await overflowPast(page, 390);
     assert.ok(overflow <= 0, `${route} fits a 390 px screen (${overflow}px too wide)`);
   }
-  await page.goto(`${base}/`);
-  const toggle = page.locator('[data-menu-toggle]');
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'The menu starts closed');
-  await toggle.click();
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'The button opens the menu');
-  assert.ok(await page.locator('#menu a[href="#contato"]').isVisible(), 'The open menu shows its links');
-  await page.keyboard.press('Escape');
-  assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Escape closes the menu');
 }

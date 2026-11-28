@@ -39,7 +39,7 @@ try {
   await stress(ctx);
 
   assert.deepEqual(errors, [], 'Pages run without script errors');
-  console.log('Browser tests passed: opening sequence, project preview, language choice, project page, reduced motion, no JavaScript, phone layout and menu, 404 pages, a longer name and a hyphenated title.');
+  console.log('Browser tests passed: opening sequence, project preview, language choice, project page, reduced motion, no JavaScript, phone layout, the top bar, 404 pages, a longer name and a hyphenated title.');
 } finally {
   await browser.close();
   server.close();

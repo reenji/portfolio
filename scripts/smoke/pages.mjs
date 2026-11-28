@@ -27,8 +27,7 @@ export default function checkPages() {
 
     assert.match(html, /<a class="skip-link" href="#conteudo">/, `${path} has a skip link`);
     assert.match(html, /\bid="conteudo"/, `${path} has the skip link target`);
-    assert.match(html, /<button\b(?=[^>]*\bdata-menu-toggle\b)(?=[^>]*\baria-controls="menu")[^>]*>/, `${path} has the mobile menu button`);
-    assert.match(html, /\bid="menu"/, `${path} has the menu the button controls`);
+    assert.match(html, /<header class="topbar" data-topbar>/, `${path} has the top bar`);
     assert.match(html, /\bid="contato"/, `${path} ends with the contact section`);
     for (const other of locales) {
       const link = html.match(new RegExp(`<a[^>]*href="${other.prefix}${route}"[^>]*data-lang="${other.lang}"[^>]*>`))?.[0];
