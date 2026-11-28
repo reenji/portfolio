@@ -1,0 +1,28 @@
+---
+import CmdLine from "./CmdLine.astro";
+import { person } from "../../i18n/copy";
+
+// ls links/: the contacts filled in src/site.json, nothing for an empty one. The email, when there
+// is one, leads.
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const rows = [
+  person.email && { key: "email", href: `mailto:${person.email}`, text: person.email },
+  person.github && { key: "github", href: person.github, text: bare(person.github) },
+  person.linkedin && { key: "linkedin", href: person.linkedin, text: bare(person.linkedin) },
+  person.cv && { key: "cv", href: person.cv, text: bare(person.cv) },
+].filter((row): row is { key: string; href: string; text: string } => Boolean(row));
+---
+
+<section class="cmd" id="cmd-links" data-cmd="links" aria-labelledby="cmd-links-title">
+  <CmdLine id="links" input="ls links/" />
+  <ul class="links">
+    {
+      rows.map(({ key, href, text }) => (
+        <li class="link-row" data-key={key}>
+          <span class="link-key">{key}</span>
+          <a class="link" href={href} translate="no">{text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
