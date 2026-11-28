@@ -76,9 +76,16 @@ export function parseCommand(input, slugs) {
 // Every word that starts a command, in alphabetical order, for Tab.
 const WORDS = COMMANDS.flatMap(({ words }) => words).sort();
 
-// Completes what was typed so far, for Tab: the command words that start with it. Returns whole
-// lines, so the prompt can put one in place of what was typed.
+// Completes what was typed so far, for Tab: the command words that start with it, or after cat the
+// projects, by slug or by file. Returns whole lines, so the prompt can put one in place of what
+// was typed.
 export function complete(prefix, slugs) {
-  const typed = prefix.trimStart().toLowerCase();
+  const typed = prefix.trimStart().toLowerCase().replace(/\s+/g, ' ');
+  const afterCat = typed.match(/^cat (.*)$/);
+  if (afterCat) {
+    const [, partial] = afterCat;
+    const names = partial.startsWith('projetos/') ? slugs.map((slug) => `projetos/${slug}.md`) : slugs;
+    return [...names].sort().filter((name) => name.startsWith(partial)).map((name) => `cat ${name}`);
+  }
   return WORDS.filter((word) => word.startsWith(typed));
 }
