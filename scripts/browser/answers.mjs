@@ -28,6 +28,13 @@ export default async function answers({ base, open, desktop }) {
       return { display: list.display, wrap: list.flexWrap, bullets: list.listStyleType, dotted: [...document.querySelectorAll('#cmd-links a')].every((link) => getComputedStyle(link).textDecorationStyle === 'dotted') };
     });
     assert.deepEqual(links, { display: 'flex', wrap: 'wrap', bullets: 'none', dotted: true }, `ls links/ is one row of dotted links at ${label} px`);
+    // help: the command on the left, what it does on the right, every description on one column.
+    const help = await page.evaluate(() => [...document.querySelectorAll('#cmd-help .help-row')].map((row) => {
+      const command = row.querySelector('dt').getBoundingClientRect();
+      const description = row.querySelector('dd').getBoundingClientRect();
+      return { left: Math.round(description.left), row: description.left > command.left && Math.abs(description.top - command.top) < 2 };
+    }));
+    assert.ok(help.length === 10 && new Set(help.map(({ left }) => left)).size === 1 && help.every(({ row }) => row), `help is two columns at ${label} px`);
     // ls projetos/: the covers show only on phones, where there is no wheel to show them, and fit
     // the column there.
     const covers = await page.evaluate(() => [...document.querySelectorAll('#cmd-projetos .ls-cover')].map((image) => ({ shown: image.getBoundingClientRect().width > 0, right: image.getBoundingClientRect().right, column: image.closest('.ls').getBoundingClientRect().right })));

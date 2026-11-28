@@ -17,12 +17,12 @@
 .whoami-intro, .whoami-about { max-width: 64ch; margin: 0 0 12px; }
 .cmd-comment { margin: 20px 0 4px; color: var(--muted); }
 
-/* fetch and the project facts in cat: keys in the muted colour on the left, values in ink, every
-   value on one column. */
-.fetch, .cat-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 24px; margin: 0; }
-.fetch-row, .cat-fact { display: contents; }
+/* fetch, the project facts in cat and help: keys on the left, values on the right, every value on
+   one column. In fetch and cat the keys are muted and the values in ink. */
+.fetch, .cat-facts, .help { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 24px; margin: 0; }
+.fetch-row, .cat-fact, .help-row { display: contents; }
 :is(.fetch, .cat-facts) dt { color: var(--muted); }
-:is(.fetch, .cat-facts) dd { margin: 0; }
+:is(.fetch, .cat-facts, .help) dd { margin: 0; }
 .cat-facts dd { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .cat-summary { max-width: 64ch; margin: 0 0 12px; }
 
@@ -55,3 +55,12 @@
 .links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
 .link-key { margin-right: 12px; color: var(--muted); }
 .links .link { font: inherit; }
+
+/* help: the commands in ink, dotted where they run something, the descriptions muted. A command
+   holds the owner's name (fetch <name>), so its column stops at half the width and wraps. */
+.help { grid-template-columns: fit-content(50%) minmax(0, 1fr); }
+.help dt { overflow-wrap: anywhere; }
+.help dd { color: var(--muted); }
+.help-run { text-decoration: underline dotted var(--trace); text-underline-offset: 4px; }
+.help-run:hover, .help-run:focus-visible { text-decoration-color: currentColor; }
+.help code { font: inherit; }
