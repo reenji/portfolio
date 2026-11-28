@@ -79,4 +79,18 @@ export default async function intro({ base, open, desktop }) {
     await target.waitForTimeout(200);
     assert.equal(await target.evaluate(() => document.querySelector('[data-intro]').hidden), true, `No opening ${label}`);
   }
+
+  // During the opening the keyboard reaches only the skip button; nothing behind it takes the
+  // focus. Afterwards the focus is in the terminal.
+  const keys = await open(desktop, { intro: true });
+  await keys.goto(`${base}/`);
+  await keys.waitForTimeout(200);
+  const reached = [];
+  for (let press = 0; press < 4; press += 1) {
+    await keys.keyboard.press('Tab');
+    reached.push(await keys.evaluate(() => document.activeElement?.matches('[data-intro-skip]') ? 'skip' : document.activeElement?.tagName.toLowerCase()));
+  }
+  assert.ok(reached.every((name) => name === 'skip' || name === 'body'), `Only the skip button takes the focus during the opening (${reached})`);
+  await keys.keyboard.press('Escape');
+  assert.equal(await keys.evaluate(() => document.querySelector('#terminal').contains(document.activeElement)), true, 'After the opening the focus is in the terminal');
 }
