@@ -36,3 +36,11 @@ test('brightness becomes a bucket from 0 to 9', () => {
   const gray = image(6, 2, (x) => [0, 128, 255][Math.floor(x / 2)]);
   assert.deepEqual(facePoints(gray, 6, 2, { step: 2, threshold: 0 }).map(([, , b]) => b), [0, 5, 9]);
 });
+
+test('coordinates are the cell centres, from 0 to 1, with three decimals', () => {
+  // A 6 × 3 image read in 3-pixel cells: centres at 1.5 and 4.5 across, 1.5 down.
+  const points = facePoints(image(6, 3, () => 200), 6, 3, { step: 3, threshold: 0 });
+  assert.deepEqual(points.map(([x, y]) => [x, y]), [[0.25, 0.5], [0.75, 0.5]]);
+  const [[x]] = facePoints(image(7, 1, () => 200), 7, 1, { step: 1, threshold: 0 });
+  assert.equal(x, 0.071);
+});
