@@ -5,31 +5,61 @@ import face from '../data/rosto.json';
 
 // From the faintest point to the brightest.
 const RAMP = '.,:;-=+*#@';
+// The face breathes: each point's light rises and falls slowly, out of step with its neighbours.
+// It is redrawn about 15 times a second, enough for a slow change.
+const BREATH_MS = 4000;
+const FRAME_MS = 66;
 
 export function setupFace() {
   const figure = document.querySelector('.face');
   const canvas = figure?.querySelector('[data-face-canvas]');
   if (!canvas) return;
   const context = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
 
-  const draw = () => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    // Sharp on high-density screens: as many canvas pixels as device pixels, drawn in CSS pixels.
+  // Fits the canvas to its box, sharp on high-density screens: as many canvas pixels as device
+  // pixels, drawn in CSS pixels.
+  const fit = () => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     const ratio = devicePixelRatio || 1;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+
+  const draw = (time = 0) => {
+    context.clearRect(0, 0, width, height);
     // One character per point, about as wide as the gap between two points.
     const cell = (width / face.w) * 5;
     context.font = `${Math.max(4, cell * 1.4)}px "Geist Mono", monospace`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = '#fafaf8';
-    for (const [x, y, b] of face.points) context.fillText(RAMP[b], x * width, y * height);
+    face.points.forEach(([x, y, b], index) => {
+      context.globalAlpha = 0.7 + 0.3 * Math.sin((time / BREATH_MS) * Math.PI * 2 + index * 0.37);
+      context.fillText(RAMP[b], x * width, y * height);
+    });
+    context.globalAlpha = 1;
     figure.classList.add('is-drawn');
   };
+
+  let last = 0;
+  const frame = (time) => {
+    if (time - last >= FRAME_MS) {
+      last = time;
+      draw(time);
+    }
+    requestAnimationFrame(frame);
+  };
+
+  fit();
   draw();
+  requestAnimationFrame(frame);
   // A new size (window, layout, rotation) redraws at that size.
-  new ResizeObserver(() => draw()).observe(canvas);
+  new ResizeObserver(() => {
+    fit();
+    draw(last);
+  }).observe(canvas);
 }
