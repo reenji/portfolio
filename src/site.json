@@ -163,6 +163,18 @@
           "open": "open the project page"
         }
       },
+      "help": {
+        "help": "this list",
+        "whoami": "who I am and what I do",
+        "fetch": "the numbers from the Git history",
+        "projetos": "the list of projects",
+        "cat": "one project: summary, facts and history",
+        "stack": "languages and tools",
+        "links": "where to find me",
+        "tema": "switches the theme",
+        "lang": "switches the language",
+        "clear": "clears the terminal"
+      },
       "links": {
         "email": "email",
         "github": "github",
