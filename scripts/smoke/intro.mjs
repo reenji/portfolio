@@ -22,5 +22,7 @@ export default function checkIntro() {
     // The editor's status line: the mode, the file and the cursor's line and column.
     const status = intro.match(/<p class="intro-status">([\s\S]*?)<\/p>/)?.[1] ?? '';
     assert.deepEqual(['intro-mode', 'intro-file', 'intro-position'].map((name) => decodeHtml(status.match(new RegExp(`<span class="${name}">([^<]*)</span>`))?.[1] ?? '')), ['NORMAL', 'src/lib/iris.js', '1:1'], `${lang} opening has the editor's status line`);
+    // Under it, the command line with the command the opening types: run iris.js.
+    assert.equal(decodeHtml(intro.match(/<p class="intro-command"><code class="intro-typed">([^<]*)<\/code><\/p>/)?.[1] ?? ''), ':!node iris.js', `${lang} opening has its command line`);
   }
 }

@@ -12,3 +12,5 @@
 .intro-status { display: flex; gap: 0 2ch; margin: 0; padding: 0 2ch 0 0; background: var(--line); color: var(--ink); }
 .intro-mode { padding: 0 1ch; background: var(--select-bg); color: var(--select-ink); font-weight: 500; }
 .intro-position { margin-left: auto; }
+.intro-command { margin: 0; padding: 0 1ch; min-height: 1.6em; }
+.intro-typed { font: inherit; }
