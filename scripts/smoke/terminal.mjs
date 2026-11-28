@@ -108,4 +108,19 @@ export default function checkTerminal() {
       assert.match(cat, new RegExp(`<a\\b[^>]*href="${prefix}/projetos/${slug}/"`), `${lang} cat ${slug} links to the project page`);
     }
   }
+
+  // stack: the languages group first, then every other group under its title, each item listed.
+  for (const { lang } of locales) {
+    const stack = text(command(page(lang, '/').html, 'stack'));
+    const groups = site.locales[lang].skills.groups;
+    const languages = groups.find(({ id }) => id === 'linguagens');
+    const order = [languages, ...groups.filter((group) => group !== languages)];
+    let from = 0;
+    for (const group of order) {
+      const at = stack.indexOf(group.title, from);
+      assert.ok(at >= from, `${lang} stack prints ${group.title} in order`);
+      for (const item of group.items) assert.ok(stack.includes(item), `${lang} stack lists ${item}`);
+      from = at + group.title.length;
+    }
+  }
 }
