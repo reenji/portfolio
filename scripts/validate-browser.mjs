@@ -12,6 +12,7 @@ import project from './browser/project.mjs';
 import still from './browser/still.mjs';
 import stress from './browser/stress.mjs';
 import theme from './browser/theme.mjs';
+import topbar from './browser/topbar.mjs';
 import type from './browser/type.mjs';
 
 // Runs the built pages in a real browser: the smoke test reads HTML, this one runs the scripts.
@@ -26,6 +27,7 @@ const ctx = { base, open, overflowPast, site, slugs, desktop };
 try {
   await theme(ctx);
   await type(ctx);
+  await topbar(ctx);
   await language(ctx);
   await opening(ctx);
   await project(ctx);
