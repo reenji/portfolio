@@ -32,7 +32,7 @@ const corners = frame
         {frame && <rect class="face-eye" x={frame.x} y={frame.y} width={frame.side} height={frame.side} fill="none" />}
         {corners.map((d) => <path class="face-corner" d={d} fill="none" />)}
       </svg>
-      <p class="face-readouts"><span>x</span> <span data-readout="x">0.00</span> <span>y</span> <span data-readout="y">0.00</span></p>
+      <p class="face-readouts"><span class="face-readout-label">{copy.pointer}</span> <span>x</span> <span data-readout="x">0.00</span> <span>y</span> <span data-readout="y">0.00</span></p>
     </div>
   </div>
   <figcaption class="face-caption">{copy.caption}</figcaption>

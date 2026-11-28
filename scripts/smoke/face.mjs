@@ -23,4 +23,11 @@ export default function checkFace() {
     }
     assert.match(figure, /<div class="face-hud" aria-hidden="true">[\s\S]*class="face-eye"/, `${lang} face has the eye frame, hidden from screen readers`);
   }
+
+  // The readouts beside the eye are labelled in the page's language.
+  for (const { lang } of locales) {
+    if (lang === 'en') continue;
+    const label = page(lang, '/').html.match(/<span class="face-readout-label">([^<]*)<\/span>/)?.[1];
+    assert.equal(decodeHtml(label ?? ''), site.locales[lang].face.pointer, `${lang} readouts are labelled`);
+  }
 }

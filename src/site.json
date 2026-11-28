@@ -78,7 +78,8 @@
       },
       "face": {
         "alt": "O rosto de reenji desenhado em pontos de luz, da testa à ponta do nariz",
-        "caption": "o rosto, em pontos tirados de uma foto"
+        "caption": "o rosto, em pontos tirados de uma foto",
+        "pointer": "cursor"
       },
       "desk": {
         "terminal": "Sessão do terminal",
