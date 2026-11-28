@@ -3,7 +3,8 @@
 // assets-src/ and never ships: only this script reads it, with sharp, when run by hand
 // (npm run rosto).
 //
-// buildFace({ input, json, svg, crop, eye, step, threshold }) → Promise<{ points: number }>
+// buildFace({ input, json, svg, crop, eye, step, threshold, ceiling, contrast }) → Promise<{ points: number }>
+// contrast: local contrast (CLAHE) before reading, so the eyes and the nose stand out of the skin.
 import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -23,7 +24,7 @@ const stillSvg = (width, height, points, step) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" fill="#fafaf8">${dots.join('')}</svg>\n`;
 };
 
-export async function buildFace({ input, json, svg, crop, eye, step, threshold }) {
+export async function buildFace({ input, json, svg, crop, eye, step, threshold, ceiling, contrast = false }) {
   if (!existsSync(input)) throw new Error(`The photo is missing: ${input}. See assets-src/README.md for where it goes.`);
   const image = sharp(input);
   const { width, height } = await image.metadata();
@@ -33,8 +34,10 @@ export async function buildFace({ input, json, svg, crop, eye, step, threshold }
     width: Math.round(crop.width * width),
     height: Math.round(crop.height * height),
   };
-  const { data, info } = await image.extract(box).grayscale().raw().toBuffer({ resolveWithObject: true });
-  const points = facePoints(data, info.width, info.height, { step, threshold });
+  let gray = image.extract(box).grayscale();
+  if (contrast) gray = gray.clahe({ width: 48, height: 48, maxSlope: 4 });
+  const { data, info } = await gray.raw().toBuffer({ resolveWithObject: true });
+  const points = facePoints(data, info.width, info.height, { step, threshold, ceiling });
   writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, eye: eye ? inCrop(eye, crop) : null, points })}\n`);
   writeFileSync(svg, stillSvg(info.width, info.height, points, step));
   return { points: points.length };
