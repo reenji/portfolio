@@ -44,3 +44,10 @@ test('coordinates are the cell centres, from 0 to 1, with three decimals', () =>
   const [[x]] = facePoints(image(7, 1, () => 200), 7, 1, { step: 1, threshold: 0 });
   assert.equal(x, 0.071);
 });
+
+test('a ceiling drops the cells brighter than it, and the buckets span threshold to ceiling', () => {
+  // A bright sky behind a darker face: 30, 90, 150 and 200; threshold 30, ceiling 150.
+  const gray = image(8, 2, (x) => [30, 90, 150, 200][Math.floor(x / 2)]);
+  const points = facePoints(gray, 8, 2, { step: 2, threshold: 30, ceiling: 150 });
+  assert.deepEqual(points.map(([, , b]) => b), [0, 5, 9]);
+});
