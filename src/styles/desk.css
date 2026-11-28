@@ -25,10 +25,15 @@
 .desk { display: grid; grid-template-areas: "topbar" "wheel" "panel" "terminal" "face" "status" "hud"; }
 .terminal { grid-area: terminal; min-width: 0; }
 
-/* From 1200 px: one screen. The wheel on the left, the panel over the terminal, the face on the
-   right, the status bar and the drawn keyboard and mouse below. The top bar is fixed over its
-   row; the terminal scrolls inside its area. */
-@media (min-width: 1200px) {
-  .desk { grid-template-areas: "topbar topbar topbar" "wheel panel face" "wheel terminal face" "status status status" "hud hud hud"; grid-template-columns: 220px minmax(0, 1fr) 320px; grid-template-rows: 48px auto minmax(0, 1fr) auto auto; height: 100svh; }
+/* From 900 px: one screen, the terminal scrolling inside its area. The top bar is fixed over its
+   row. From 900 to 1199 px there is no face column: the face moves into the panel. */
+@media (min-width: 900px) {
+  .desk { grid-template-areas: "topbar topbar" "wheel panel" "wheel terminal" "status status" "hud hud"; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: 48px auto minmax(0, 1fr) auto auto; height: 100svh; }
   .desk .terminal { overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* From 1200 px: one screen. The wheel on the left, the panel over the terminal, the face on the
+   right, the status bar and the drawn keyboard and mouse below. */
+@media (min-width: 1200px) {
+  .desk { grid-template-areas: "topbar topbar topbar" "wheel panel face" "wheel terminal face" "status status status" "hud hud hud"; grid-template-columns: 220px minmax(0, 1fr) 320px; }
 }
