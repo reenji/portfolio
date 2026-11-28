@@ -74,3 +74,8 @@ test('lang reports any other language, and asks for one when none is given', () 
   assert.deepEqual(parse('lang fr'), { error: 'bad-arg', word: 'fr' });
   assert.deepEqual(parse('lang'), { error: 'missing-arg', word: 'lang' });
 });
+
+test('clear and limpar empty the terminal', () => {
+  assert.deepEqual(parse('clear'), { id: 'clear' });
+  assert.deepEqual(parse('limpar'), { id: 'clear' });
+});
