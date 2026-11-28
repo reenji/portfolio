@@ -68,3 +68,13 @@ test('a missing photo stops with its path in the message', async () => {
   const input = join(folder, 'no-photo.webp');
   await assert.rejects(buildFace({ input, json: join(folder, 'x.json'), svg: join(folder, 'x.svg'), crop: whole, step: 4, threshold: 0 }), (error) => error.message.includes(input) && /assets-src\/README\.md/.test(error.message));
 });
+
+test('the ceiling reaches the points, and contrast evens out a flat image', async () => {
+  const input = await banded();
+  const json = join(folder, 'ceiling.json');
+  // The white band is above the ceiling: only the grey top half gives points.
+  await buildFace({ input, json, svg: join(folder, 'ceiling.svg'), crop: whole, step: 4, threshold: 0, ceiling: 200, contrast: true });
+  const face = JSON.parse(readFileSync(json, 'utf8'));
+  assert.equal(face.points.length, 50);
+  assert.ok(face.points.every(([, y]) => y < 0.5));
+});
