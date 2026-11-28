@@ -19,5 +19,8 @@ export default function checkIntro() {
       assert.equal(Number(number), index + 1, `${lang} opening numbers line ${index + 1}`);
       assert.equal(decodeHtml(code.replace(/<[^>]+>/g, '')), source[index], `${lang} opening shows line ${index + 1} as written`);
     });
+    // The editor's status line: the mode, the file and the cursor's line and column.
+    const status = intro.match(/<p class="intro-status">([\s\S]*?)<\/p>/)?.[1] ?? '';
+    assert.deepEqual(['intro-mode', 'intro-file', 'intro-position'].map((name) => decodeHtml(status.match(new RegExp(`<span class="${name}">([^<]*)</span>`))?.[1] ?? '')), ['NORMAL', 'src/lib/iris.js', '1:1'], `${lang} opening has the editor's status line`);
   }
 }
