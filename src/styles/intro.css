@@ -28,3 +28,7 @@
 /* From the face on, the editor gives way to the stage. */
 .intro-code, .intro-status, .intro-command { transition: opacity .3s ease; }
 .intro:is([data-step="face"], [data-step="eye"], [data-step="iris"], [data-step="desk"]) :is(.intro-code, .intro-status, .intro-command) { opacity: 0; }
+
+/* The zoom into the eye: the face grows around it and fades as the eye fills the window. */
+.intro-face { transition: transform .6s cubic-bezier(.6, 0, .4, 1), opacity .6s ease .2s; }
+.intro-face.is-zoomed { opacity: 0; transform: scale(8); }

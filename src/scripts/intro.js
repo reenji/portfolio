@@ -68,6 +68,13 @@ export function setupIntro() {
       requestAnimationFrame(frame);
     },
     face: flyIn,
+    // A zoom into the eye: the face grows around it until the eye fills the window.
+    eye: () => {
+      const canvas = stage.querySelector('.intro-face');
+      if (!canvas || !face.eye) return;
+      canvas.style.transformOrigin = `${face.eye.x * 100}% ${face.eye.y * 100}%`;
+      canvas.classList.add('is-zoomed');
+    },
     desk: () => intro.classList.add('is-leaving'),
   };
 
