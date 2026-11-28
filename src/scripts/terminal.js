@@ -1,4 +1,4 @@
-import { parseCommand } from '../lib/commands.js';
+import { complete, parseCommand } from '../lib/commands.js';
 
 // The terminal on the home page. Every answer is already in the HTML, as a section; without this
 // script they all show, one after the other. On the desk (900 px and wider) the session starts
@@ -105,8 +105,25 @@ export function setupTerminal() {
     run(text);
   });
 
-  // Up and down walk the history, as in a shell; past the newest the line is empty again.
+  // What every completion starts with: the most Tab can fill in.
+  const shared = (lines) => lines.reduce((common, line) => {
+    let length = 0;
+    while (length < common.length && common[length] === line[length]) length += 1;
+    return common.slice(0, length);
+  });
+
   input?.addEventListener('keydown', (event) => {
+    // Tab completes a command, or a project after cat, as far as the completions agree. When it
+    // has nothing to add, Tab moves the focus on as usual, so the field never traps the keyboard.
+    if (event.key === 'Tab' && !event.shiftKey) {
+      const lines = complete(input.value, slugs);
+      const completed = lines.length ? shared(lines) : '';
+      if (completed.length <= input.value.trimStart().length) return;
+      event.preventDefault();
+      input.value = completed;
+      return;
+    }
+    // Up and down walk the history, as in a shell; past the newest the line is empty again.
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     if (!history.length) return;
     event.preventDefault();
