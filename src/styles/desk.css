@@ -40,3 +40,4 @@
 @media (min-width: 1200px) {
   .desk { grid-template-areas: "topbar topbar topbar" "wheel panel face" "wheel terminal face" "status status status" "hud hud hud"; grid-template-columns: 220px minmax(0, 1fr) 320px; }
 }
+.panel { grid-area: panel; min-width: 0; }

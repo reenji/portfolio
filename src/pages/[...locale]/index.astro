@@ -20,6 +20,11 @@ const nameFit = fitBucket(person.name, 6);
 ---
 
 <Base lang={lang} path="/" desk>
+  <!-- The panel over the terminal: the commit iris and its caption. -->
+  <section class="panel" data-region="panel">
+    <Iris lang={lang} />
+  </section>
+
   <!-- The terminal area. Until the transcript replaces them, today's sections live here. -->
   <!-- A scroll region from 900 px, so it takes keyboard focus (tabindex) and has a name. -->
   <div id="terminal" class="terminal" data-region="terminal" role="region" tabindex="0" aria-labelledby="terminal-title">
@@ -35,7 +40,6 @@ const nameFit = fitBucket(person.name, 6);
         {person.cv ? <a class="link" href={person.cv}>{ui.hero.cv}</a> : <a class="link" href="#contato">{ui.hero.contact}</a>}
       </div>
     </div>
-    <Iris lang={lang} />
   </header>
 
   <Marquee lang={lang} />
