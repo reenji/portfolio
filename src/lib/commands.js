@@ -7,6 +7,8 @@
 
 // ls lists a folder; each folder is the same as the command of the same name.
 const FOLDERS = { projetos: 'projetos' };
+// stack shows one group with a flag, in either language.
+const STACK_FLAGS = { '--linguagens': 'languages', '--languages': 'languages', '--ferramentas': 'tools', '--tools': 'tools' };
 
 // Each command, with the words that start it in both languages. A command that takes an argument
 // reads it in arg(text, slugs); one that needs it says so (needsArg).
@@ -25,6 +27,11 @@ export const COMMANDS = [
       const slug = text.replace(/^projetos\/(.+)\.md$/, '$1');
       return slugs.includes(slug) ? { id: 'cat', arg: slug } : { error: 'bad-arg', word: text };
     },
+  },
+  {
+    id: 'stack',
+    words: ['stack'],
+    arg: (text) => (STACK_FLAGS[text] ? { id: 'stack', arg: STACK_FLAGS[text] } : { error: 'bad-arg', word: text }),
   },
   {
     id: 'ls',
