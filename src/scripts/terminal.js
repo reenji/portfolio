@@ -1,4 +1,5 @@
 import { complete, parseCommand } from '../lib/commands.js';
+import { setTheme } from './theme.js';
 
 // The terminal on the home page. Every answer is already in the HTML, as a section; without this
 // script they all show, one after the other. On the desk (900 px and wider) the session starts
@@ -84,6 +85,9 @@ export function setupTerminal() {
   // The commands that act instead of showing an answer.
   const actions = {
     clear: () => sections.forEach((section) => { section.hidden = true; }),
+    tema: (theme) => setTheme(theme),
+    // The same link as the top bar's language choice, so the choice is remembered the same way.
+    lang: (locale) => document.querySelector(`[data-topbar] [data-lang="${locale}"]`)?.click(),
   };
 
   // Runs one command, typed or picked: its answer moves to the end of the transcript.
