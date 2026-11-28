@@ -9,6 +9,8 @@
 export const COMMANDS = [
   { id: 'help', words: ['help', 'ajuda'] },
   { id: 'whoami', words: ['whoami', 'sobre'] },
+  // Like neofetch: a name after it changes nothing.
+  { id: 'fetch', words: ['fetch'] },
 ];
 
 // Reads one command. The first word picks the command; the rest is its argument.
