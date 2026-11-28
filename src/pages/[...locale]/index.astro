@@ -1,6 +1,7 @@
 ---
 import Iris from "../../components/Iris.astro";
 import CmdLine from "../../components/terminal/CmdLine.astro";
+import Fetch from "../../components/terminal/Fetch.astro";
 import Whoami from "../../components/terminal/Whoami.astro";
 import Marquee from "../../components/Marquee.astro";
 import WorkList from "../../components/WorkList.astro";
@@ -22,7 +23,6 @@ const nameFit = fitBucket(person.name, 6);
 // The answers still to be written, in transcript order, with what each was typed as. Each one
 // becomes its own component.
 const commands: [string, string][] = [
-  ["fetch", `fetch ${person.name}`],
   ["projetos", "ls projetos/"],
   ...projects.map(({ slug }): [string, string] => [`cat-${slug}`, `cat projetos/${slug}.md`]),
   ["stack", "stack"],
@@ -85,6 +85,7 @@ const commands: [string, string][] = [
 
   <div class="transcript">
     <Whoami lang={lang} />
+    <Fetch lang={lang} projects={projects} />
     {
       commands.map(([id, input]) => (
         <section class="cmd" id={`cmd-${id}`} data-cmd={id} aria-labelledby={`cmd-${id}-title`}>
