@@ -19,7 +19,9 @@ const projects = await projectsFor(lang);
 const nameFit = fitBucket(person.name, 6);
 ---
 
-<Base lang={lang} path="/">
+<Base lang={lang} path="/" desk>
+  <!-- The terminal area. Until the transcript replaces them, today's sections live here. -->
+  <div id="terminal" class="terminal" data-region="terminal">
   <header class="hero">
     <div class="hero-text">
       <p class="status" data-intro="1"><i aria-hidden="true"></i>{ui.hero.status}</p>
@@ -61,4 +63,5 @@ const nameFit = fitBucket(person.name, 6);
       }
     </div>
   </section>
+  </div>
 </Base>

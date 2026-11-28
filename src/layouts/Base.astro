@@ -17,6 +17,7 @@ const {
   pageDescription,
   includeCanonical = true,
   minimal = false,
+  desk = false,
 } = Astro.props as {
   lang: Locale;
   // Route without the language prefix, e.g. "/projetos/jarvis/".
@@ -27,6 +28,8 @@ const {
   includeCanonical?: boolean;
   // Without navigation and contact, for the 404 page.
   minimal?: boolean;
+  // The home: main becomes the desk grid (desk.css).
+  desk?: boolean;
 };
 const ui = copyFor(lang);
 const title = pageTitle ?? ui.meta.title;
@@ -74,7 +77,7 @@ const socialImage = absoluteUrl(lang === "en" ? "/social-card-en.png" : "/social
   <body>
     <a class="skip-link" href="#conteudo">{ui.a11y.skipLink}</a>
     {!minimal && <TopBar lang={lang} path={path} />}
-    <main id="conteudo">
+    <main id="conteudo" class={desk ? "desk" : undefined} data-desk={desk ? "" : undefined}>
       <slot />
     </main>
     {!minimal && <Contact lang={lang} />}

@@ -1,4 +1,5 @@
-/* The desk: the terminal portfolio's own pieces, on the tokens in tokens.css. Order: top bar. */
+/* The desk: the terminal portfolio's own pieces, on the tokens in tokens.css. Order: top bar,
+   the desk grid. */
 
 /* ---------- top bar: the frame's top edge, with the name on the left and the tools on the right ---------- */
 .topbar { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; padding: 0 var(--pad); border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 400 var(--t-1)/1 var(--mono); }
@@ -19,3 +20,7 @@
   .topbar-tools { gap: 4px; }
   .topbar .theme-toggle { width: 44px; height: 44px; margin: 0 -6px 0 0; }
 }
+
+/* ---------- the desk: a grid of named areas on the home ---------- */
+.desk { display: grid; grid-template-areas: "topbar" "wheel" "panel" "terminal" "face" "status" "hud"; }
+.terminal { grid-area: terminal; min-width: 0; }
