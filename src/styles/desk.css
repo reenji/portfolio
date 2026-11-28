@@ -26,7 +26,7 @@
    56 px row), face and iris, the terminal, the status bar last. The wheel and the drawn keyboard
    and mouse are not on phones. */
 .desk { display: grid; grid-template-areas: "topbar" "face" "panel" "terminal" "status"; grid-template-columns: minmax(0, 1fr); grid-template-rows: 56px; }
-.terminal { grid-area: terminal; min-width: 0; }
+.terminal { position: relative; grid-area: terminal; min-width: 0; }
 
 /* From 900 px: one screen, the terminal scrolling inside its area. The top bar is fixed over its
    row. From 900 to 1199 px there is no face column: the face moves into the panel. */
