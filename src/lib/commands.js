@@ -8,6 +8,7 @@
 // Each command, with the words that start it in both languages.
 export const COMMANDS = [
   { id: 'help', words: ['help', 'ajuda'] },
+  { id: 'whoami', words: ['whoami', 'sobre'] },
 ];
 
 // Reads one command. The first word picks the command; the rest is its argument.
