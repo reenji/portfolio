@@ -11,8 +11,8 @@ export default async function topbar({ base, open, site, desktop }) {
       const bar = page.locator('header.topbar[data-topbar]');
       assert.equal(await bar.count(), 1, `${path} has one top bar at ${label} px`);
       assert.equal(await bar.locator('a.topbar-name').getAttribute('href'), home, `${path} name links to its home at ${label} px`);
-      assert.equal(await bar.locator('a.topbar-name').textContent(), site.name, `${path} top bar shows the name`);
-      assert.equal(await bar.locator('a.topbar-github').getAttribute('href'), site.github, `${path} top bar links to GitHub`);
+      assert.equal(await bar.locator('a.topbar-name').textContent(), site.person.name, `${path} top bar shows the name`);
+      assert.equal(await bar.locator('a.topbar-github').getAttribute('href'), site.person.github, `${path} top bar links to GitHub`);
       assert.equal(await bar.locator('.lang a').count(), 2, `${path} top bar offers both languages`);
       assert.equal(await bar.locator('[data-theme-toggle]').count(), 1, `${path} top bar has the theme button`);
       const boxes = await bar.evaluate((header) => {
