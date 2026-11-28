@@ -72,4 +72,17 @@ export default async function desk({ base, open, site, desktop }) {
     assert.deepEqual([panel.area, panel.iris, panel.caption], ['panel', true, true], `The panel holds the iris and its caption at ${label} px`);
     assert.ok(panel.bottom <= panel.terminal + 1, `The panel is above the terminal at ${label} px`);
   }
+
+  // The panel leaves the screen to the terminal: at most a third of the height on the desk, and
+  // inside the 16 px gutter on a phone.
+  for (const [label, target] of [['1440', wide], ['1024', medium], ['390', phone]]) {
+    await target.goto(`${base}/`);
+    const box = await target.evaluate(() => {
+      const eye = document.querySelector('.panel [data-iris]').getBoundingClientRect();
+      const panel = document.querySelector('.panel').getBoundingClientRect();
+      return { panel: panel.height, left: eye.left, right: innerWidth - eye.right, height: innerHeight };
+    });
+    if (label !== '390') assert.ok(box.panel <= box.height / 3, `The panel takes at most a third of the screen at ${label} px (${Math.round(box.panel)} of ${box.height})`);
+    else assert.ok(box.left >= 16 && box.right >= 16, `The iris keeps the 16 px gutter at ${label} px`);
+  }
 }
