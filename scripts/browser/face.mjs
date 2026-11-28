@@ -210,4 +210,16 @@ export default async function face({ base, open, desktop }) {
     await target.waitForTimeout(100);
     assert.equal(await line(target), null, `No line on ${label}`);
   }
+
+  // face:state tells the rest of the desk what the eye is doing: tracking while the cursor moves,
+  // still 3 s after it stops.
+  await page.goto(`${base}/`);
+  await page.evaluate(() => {
+    window.faceStates = [];
+    document.addEventListener('face:state', (event) => window.faceStates.push(event.detail.state));
+  });
+  await page.mouse.move(300, 600);
+  await page.mouse.move(320, 620);
+  await page.waitForTimeout(3300);
+  assert.deepEqual(await page.evaluate(() => window.faceStates), ['tracking', 'still'], 'The eye tracks the moving cursor, then goes still after 3 s');
 }
