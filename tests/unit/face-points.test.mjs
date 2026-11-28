@@ -30,3 +30,9 @@ test('cells darker than the threshold give no point', () => {
   assert.equal(facePoints(gray, 6, 2, { step: 2, threshold: 100 }).length, 2);
   assert.equal(facePoints(gray, 6, 2, { step: 2, threshold: 0 }).length, 3);
 });
+
+test('brightness becomes a bucket from 0 to 9', () => {
+  // 0, 128 and 255 on average: buckets 0, 5 and 9.
+  const gray = image(6, 2, (x) => [0, 128, 255][Math.floor(x / 2)]);
+  assert.deepEqual(facePoints(gray, 6, 2, { step: 2, threshold: 0 }).map(([, , b]) => b), [0, 5, 9]);
+});
