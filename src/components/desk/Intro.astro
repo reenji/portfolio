@@ -1,9 +1,12 @@
 ---
 import source from "../../lib/iris.js?raw";
+import { copyFor } from "../../i18n/copy";
+import type { Locale } from "../../i18n/paths";
 
 // The opening, on a first visit: an editor with this repository's own iris.js, the code that
 // draws the commit iris, read at build time. The page script shows it and plays it (intro.js);
 // until then it is hidden, and screen readers never get it: they get the page itself.
+const { lang } = Astro.props as { lang: Locale };
 const LINES = 24;
 const lines = source.split("\n").slice(0, LINES);
 ---
@@ -25,4 +28,4 @@ const lines = source.split("\n").slice(0, LINES);
 </div><!-- /intro -->
 <!-- Outside the overlay, which screen readers never get, so the keyboard and screen readers can
      reach it. Shown with the opening. -->
-<button class="intro-skip" type="button" data-intro-skip hidden>skip</button>
+<button class="intro-skip" type="button" data-intro-skip hidden>{copyFor(lang).intro.skip}</button>

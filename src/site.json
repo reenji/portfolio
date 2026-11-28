@@ -76,6 +76,9 @@
         "projects": "projetos",
         "releases": "versões publicadas"
       },
+      "intro": {
+        "skip": "Pular a abertura"
+      },
       "face": {
         "alt": "O rosto de reenji desenhado em pontos de luz, da testa à ponta do nariz",
         "caption": "o rosto, em pontos tirados de uma foto",

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
-import { decodeHtml, locales, page, read } from './helpers.mjs';
+import { decodeHtml, locales, page, read, site } from './helpers.mjs';
 
 // How many lines of src/lib/iris.js the opening's editor shows.
 export const INTRO_LINES = 24;
@@ -24,5 +24,12 @@ export default function checkIntro() {
     assert.deepEqual(['intro-mode', 'intro-file', 'intro-position'].map((name) => decodeHtml(status.match(new RegExp(`<span class="${name}">([^<]*)</span>`))?.[1] ?? '')), ['NORMAL', 'src/lib/iris.js', '1:1'], `${lang} opening has the editor's status line`);
     // Under it, the command line with the command the opening types: run iris.js.
     assert.equal(decodeHtml(intro.match(/<p class="intro-command"><code class="intro-typed">([^<]*)<\/code><\/p>/)?.[1] ?? ''), ':!node iris.js', `${lang} opening has its command line`);
+  }
+
+  // The skip button says what it does in the page's language.
+  for (const { lang } of locales) {
+    if (lang === 'en') continue;
+    const label = page(lang, '/').html.match(/<button class="intro-skip"[^>]*>([^<]*)<\/button>/)?.[1];
+    assert.equal(decodeHtml(label ?? '').trim(), site.locales[lang].intro.skip, `${lang} skip button is labelled`);
   }
 }
