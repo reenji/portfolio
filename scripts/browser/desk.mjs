@@ -57,4 +57,17 @@ export default async function desk({ base, open, site, desktop }) {
     await wide.goto(base + path);
     assert.equal(await wide.locator('#terminal-title').textContent(), site.locales[lang].desk.terminal, `${lang} terminal is named`);
   }
+
+  // The panel sits over the terminal and holds the commit iris with its caption.
+  for (const [label, target] of [['1440', wide], ['390', phone]]) {
+    await target.goto(`${base}/`);
+    const panel = await target.evaluate(() => {
+      const section = document.querySelector('section.panel[data-region="panel"]');
+      if (!section) return null;
+      return { area: getComputedStyle(section).gridArea, iris: !!section.querySelector('[data-iris]'), caption: !!section.querySelector('.eye-caption [data-count]'), bottom: section.getBoundingClientRect().bottom, terminal: document.querySelector('#terminal').getBoundingClientRect().top };
+    });
+    assert.ok(panel, `The home has a panel at ${label} px`);
+    assert.deepEqual([panel.area, panel.iris, panel.caption], ['panel', true, true], `The panel holds the iris and its caption at ${label} px`);
+    assert.ok(panel.bottom <= panel.terminal + 1, `The panel is above the terminal at ${label} px`);
+  }
 }
