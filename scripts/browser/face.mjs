@@ -172,4 +172,14 @@ export default async function face({ base, open, desktop }) {
     assert.equal(frame.corners, 4, `The eye frame has its four corner marks at ${label} px`);
   }
   await page.setViewportSize(desktop.viewport);
+
+  // Beside the eye, readouts follow the cursor: its place in the window, from 0 to 1.
+  await page.goto(`${base}/`);
+  const readouts = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.face-hud [data-readout]')].map((item) => [item.dataset.readout, item.textContent.trim()])));
+  await page.mouse.move(360, 450);
+  await page.waitForTimeout(100);
+  assert.deepEqual(await readouts(), { x: '0.25', y: '0.50' }, 'The readouts give the cursor at a quarter across and halfway down');
+  await page.mouse.move(1080, 90);
+  await page.waitForTimeout(100);
+  assert.deepEqual(await readouts(), { x: '0.75', y: '0.10' }, 'The readouts follow the cursor');
 }
