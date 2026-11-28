@@ -24,6 +24,18 @@ export const transcript = (name) => [
 // produced it: the prompt, then the command.
 export default function checkTerminal() {
   const { name } = site.person;
+  // The terminal area holds the transcript and nothing else: the answers in the order a visitor
+  // would type them, and none of the old editorial sections.
+  for (const { lang } of locales) {
+    const home = page(lang, '/').html;
+    const area = home.slice(home.search(/<div\b[^>]*\bid="terminal"/), home.indexOf('</main>'));
+    const order = transcript(name).map(([id]) => area.search(new RegExp(`<section\\b[^>]*\\bid="cmd-${id}"`)));
+    assert.ok(order.every((at, index) => at >= 0 && (index === 0 || at > order[index - 1])), `${lang} terminal area holds the answers in transcript order`);
+    for (const [label, pattern] of [['hero', /class="hero"/], ['work list', /\bid="trabalhos"/], ['about section', /\bid="sobre"/], ['technology band', /data-marquee/], ['skills section', /skills-section/]]) {
+      assert.doesNotMatch(home, pattern, `${lang} home no longer has the ${label}`);
+    }
+    assert.doesNotMatch(home, /<footer class="contact"/, `${lang} home no longer has the contact footer`);
+  }
   for (const { lang } of locales) {
     const home = page(lang, '/').html;
     for (const [id, input] of transcript(name)) {
