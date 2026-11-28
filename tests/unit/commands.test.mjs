@@ -92,3 +92,10 @@ test('capitals and extra spaces do not matter', () => {
   assert.deepEqual(parse('LS  Projetos/'), { id: 'projetos' });
   assert.deepEqual(parse(' :Theme Dark'), { id: 'tema', arg: 'escuro' });
 });
+
+test('a prefix completes to the command words it starts, in both languages', () => {
+  assert.deepEqual(complete('he', slugs), ['help']);
+  assert.deepEqual(complete('c', slugs), ['cat', 'clear', 'contact', 'contato']);
+  assert.deepEqual(complete('TE', slugs), ['tema']);
+  assert.deepEqual(complete('xyz', slugs), []);
+});
