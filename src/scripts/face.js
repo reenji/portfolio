@@ -30,4 +30,6 @@ export function setupFace() {
     figure.classList.add('is-drawn');
   };
   draw();
+  // A new size (window, layout, rotation) redraws at that size.
+  new ResizeObserver(() => draw()).observe(canvas);
 }
