@@ -10,7 +10,7 @@ const layout = (page) => page.evaluate(() => {
 });
 
 // The home is a desk: a grid of named areas, with the terminal in the middle.
-export default async function desk({ base, open, desktop }) {
+export default async function desk({ base, open, site, desktop }) {
   // From 1200 px: one screen, the wheel on the left, the panel over the terminal, the face on
   // the right, the status bar and the drawn keyboard and mouse below.
   const wide = await open(desktop);
@@ -51,4 +51,10 @@ export default async function desk({ base, open, desktop }) {
   await wide.keyboard.press('PageDown');
   await wide.waitForFunction(() => document.querySelector('#terminal').scrollTop > 0, null, { timeout: 2000 }).catch(() => assert.fail('PageDown scrolls the focused terminal'));
   assert.equal(await wide.evaluate(() => scrollY), 0, 'The page itself does not scroll at 1440 px');
+
+  // The terminal's name is read in the page's language.
+  for (const [path, lang] of [['/', 'pt-BR']]) {
+    await wide.goto(base + path);
+    assert.equal(await wide.locator('#terminal-title').textContent(), site.locales[lang].desk.terminal, `${lang} terminal is named`);
+  }
 }

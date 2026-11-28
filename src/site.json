@@ -20,6 +20,9 @@
       "theme": {
         "light": "Tema claro"
       },
+      "desk": {
+        "terminal": "Sessão do terminal"
+      },
       "topbar": {
         "label": "Atalhos",
         "home": ", voltar ao início",
