@@ -4,5 +4,8 @@
 //
 // stackGroups(groups: { id, title, items }[]) → { languages: group | null, tools: group[] }
 export function stackGroups(groups) {
-  return { languages: null, tools: [] };
+  return {
+    languages: groups.find(({ id }) => id === 'linguagens') ?? null,
+    tools: groups.filter(({ id }) => id !== 'linguagens'),
+  };
 }
