@@ -93,4 +93,20 @@ export default async function desk({ base, open, site, desktop }) {
     const page = await target.evaluate(() => ({ height: document.documentElement.scrollHeight, view: innerHeight }));
     assert.ok(page.height <= page.view, `The desk page does not scroll at ${label} px (${page.height} of ${page.view})`);
   }
+
+  // The face: its own column right of the terminal from 1200 px, at the right end of the panel's
+  // row from 900 to 1199 px, and smaller above the panel on a phone. It never covers the iris.
+  const place = (target) => target.evaluate(() => {
+    const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
+    return { face: box('.face'), terminal: box('#terminal'), panel: box('.panel'), iris: box('.panel [data-iris]'), view: innerWidth };
+  });
+  for (const [label, target] of [['1440', wide], ['1024', medium], ['390', phone]]) {
+    await target.goto(`${base}/`);
+    const { face, terminal, panel, iris, view } = await place(target);
+    const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    assert.ok(face.width > 0 && face.right <= view && !overlaps(face, iris), `The face shows without covering the iris at ${label} px`);
+    if (label === '1440') assert.ok(face.left >= terminal.right - 1, 'The face has its own column right of the terminal at 1440 px');
+    if (label === '1024') assert.ok(face.top >= panel.top - 1 && face.bottom <= panel.bottom + 1 && face.left > iris.right, 'The face sits in the panel row, right of the iris, at 1024 px');
+    if (label === '390') assert.ok(face.bottom <= panel.top + 1 && face.width <= 260, 'The face is smaller, above the panel, on a phone');
+  }
 }
