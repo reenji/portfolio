@@ -198,6 +198,16 @@ export function setupTerminal() {
     event.preventDefault();
     run(link.dataset.run);
   });
+  // : focuses the prompt, as in an editor. Like every character shortcut it works only with the
+  // focus inside the desk, and never while typing in a field (WCAG 2.1.4).
+  const desk = terminal.closest('[data-desk]');
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== ':' || event.ctrlKey || event.metaKey || event.altKey || !input) return;
+    const active = document.activeElement;
+    if (!desk?.contains(active) || active.matches('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    input.focus();
+  });
   // The rest of the desk (the wheel, the keyboard) runs commands through desk:run.
   document.addEventListener('desk:run', (event) => {
     if (typeof event.detail?.input === 'string') run(event.detail.input);
