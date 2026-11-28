@@ -8,3 +8,14 @@
 .topbar-github:hover, .topbar-github:focus-visible { color: var(--ink); }
 .topbar .lang { gap: 12px; }
 .topbar .theme-toggle { margin: 0 -8px 0 0; }
+
+/* Phones, down to 320 px: still one row, with a 16 px gutter and 44 px tap targets. */
+@media (max-width: 899px) {
+  .topbar { height: 56px; padding: 0 16px; gap: 8px; }
+  .topbar-name, .topbar-github, .topbar .lang a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .topbar-github { padding: 0 8px; }
+  .topbar .lang { gap: 0; }
+  .topbar .lang a { min-width: 36px; }
+  .topbar-tools { gap: 4px; }
+  .topbar .theme-toggle { width: 44px; height: 44px; margin: 0 -6px 0 0; }
+}

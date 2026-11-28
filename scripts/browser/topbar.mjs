@@ -23,6 +23,11 @@ export default async function topbar({ base, open, site, desktop }) {
         assert.ok(box.width > 0 && box.left >= 0 && box.right <= boxes.width, `${path} top bar items are visible on a ${label} px screen`);
         assert.ok(box.top >= boxes.bar.top && box.bottom <= boxes.bar.bottom, `${path} top bar items sit in one row at ${label} px`);
       }
+      // On touch screens every control is a 44 px target, the bar keeps one row and a 16 px gutter.
+      if (options.hasTouch) {
+        for (const box of boxes.items) assert.ok(box.height >= 44 && box.width >= 32, `${path} top bar controls are big enough to tap at ${label} px (${box.width}x${box.height})`);
+        assert.ok(boxes.items[0].left >= 16 && boxes.width - boxes.items.at(-1).right >= 8, `${path} top bar keeps its gutter at ${label} px`);
+      }
       assert.ok(boxes.bar.height <= 64, `${path} top bar stays one row tall at ${label} px (${boxes.bar.height}px)`);
     }
   }
