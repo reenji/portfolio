@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 /* scroll-padding-top keeps anchor targets and focused elements clear of the fixed navigation. */
 html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--mono); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 img, svg { display: block; }
@@ -182,6 +182,11 @@ html:not(.js) .theme-toggle { display: none; }
 .not-found .lang { margin-top: 40px; color: var(--ink); }
 
 /* ---------- narrow screens and touch screens ---------- */
+/* Below 900 px the desk becomes one scrolling session, read at 14 px. */
+@media (max-width: 899px) {
+  body { font-size: 14px; }
+}
+
 @media (max-width: 860px) {
   .nav { padding-block: 14px; color: var(--ink); background: color-mix(in srgb, var(--bg) 90%, transparent); mix-blend-mode: normal; pointer-events: auto; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .nav-menu { gap: 4px 16px; font-size: 14px; }
