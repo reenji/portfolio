@@ -222,4 +222,19 @@ export default async function face({ base, open, desktop }) {
   await page.mouse.move(320, 620);
   await page.waitForTimeout(3300);
   assert.deepEqual(await page.evaluate(() => window.faceStates), ['tracking', 'still'], 'The eye tracks the moving cursor, then goes still after 3 s');
+
+  // The eye frame blinks when the cursor enters it.
+  await page.goto(`${base}/`);
+  await page.evaluate(() => {
+    window.faceStates = [];
+    document.addEventListener('face:state', (event) => window.faceStates.push(event.detail.state));
+  });
+  const centre = await page.evaluate(() => {
+    const box = document.querySelector('.face-eye').getBoundingClientRect();
+    return [box.left + box.width / 2, box.top + box.height / 2];
+  });
+  await page.mouse.move(centre[0] - 200, centre[1]);
+  await page.mouse.move(centre[0], centre[1], { steps: 4 });
+  const blinked = await page.waitForFunction(() => document.querySelector('.face-hud').classList.contains('is-blinking'), null, { timeout: 1000 }).then(() => true, () => false);
+  assert.ok(blinked && (await page.evaluate(() => window.faceStates.includes('blinking'))), 'The eye frame blinks when the cursor enters it');
 }
