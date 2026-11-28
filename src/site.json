@@ -20,6 +20,11 @@
       "theme": {
         "light": "Tema claro"
       },
+      "terminal": {
+        "whoami": {
+          "about": "sobre mim"
+        }
+      },
       "desk": {
         "terminal": "Sessão do terminal",
         "panel": "Painel de commits"
