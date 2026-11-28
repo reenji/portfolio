@@ -82,4 +82,26 @@ export default function checkTerminal() {
     assert.ok(text(listing).includes(copy.count.replace('{n}', slugs.length)), `${lang} project listing counts the projects`);
     assert.ok(text(listing).includes(copy.hint), `${lang} project listing says how to open one`);
   }
+
+  // cat projetos/<slug>.md: the summary, the facts (year, status, stack, links), the git log of
+  // its history, and a link to the project page.
+  for (const { lang, prefix, folder } of locales) {
+    const home = page(lang, '/').html;
+    for (const slug of slugs) {
+      const cat = command(home, `cat-${slug}`);
+      const head = read(join('src', 'content', 'projects', folder, `${slug}.md`)).match(/^---\n([\s\S]*?)\n---/)[1];
+      const field = (name) => head.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1].trim();
+      const { summary, hasHistory } = frontMatter(folder, slug);
+      assert.ok(text(cat).includes(summary), `${lang} cat ${slug} prints the summary`);
+      const fact = (key) => cat.match(new RegExp(`<div class="fact" data-key="${key}">\\s*<dt>[^<]+</dt>\\s*<dd>([\\s\\S]*?)</dd>`))?.[1];
+      assert.equal(text(fact('year') ?? '').trim(), field('year'), `${lang} cat ${slug} gives the year`);
+      if (field('status')) assert.equal(text(fact('status') ?? '').trim(), field('status'), `${lang} cat ${slug} gives the status`);
+      const stack = field('stack')?.replace(/^\[|\]$/g, '').split(',').map((item) => item.trim()) ?? [];
+      for (const item of stack) assert.ok(text(fact('stack') ?? '').includes(item), `${lang} cat ${slug} lists ${item} in the stack`);
+      const hrefs = [...head.matchAll(/^\s+href:\s*(\S+)$/gm)].map((match) => match[1]);
+      for (const href of hrefs) assert.ok((fact('links') ?? '').includes(`href="${href}"`), `${lang} cat ${slug} links to ${href}`);
+      assert.equal(/<ol class="log">/.test(cat), hasHistory, `${lang} cat ${slug} prints the git log of its history when it has one`);
+      assert.match(cat, new RegExp(`<a\\b[^>]*href="${prefix}/projetos/${slug}/"`), `${lang} cat ${slug} links to the project page`);
+    }
+  }
 }
