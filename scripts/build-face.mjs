@@ -35,7 +35,10 @@ export async function buildFace({ input, json, svg, crop, eye, step, threshold, 
     height: Math.round(crop.height * height),
   };
   let gray = image.extract(box).grayscale();
-  if (contrast) gray = gray.clahe({ width: 48, height: 48, maxSlope: 4 });
+  // The contrast window is a tenth of the crop's shorter side (48 px on the photo), never larger
+  // than the image, which sharp refuses.
+  const window = Math.max(2, Math.floor(Math.min(box.width, box.height) / 10));
+  if (contrast) gray = gray.clahe({ width: window, height: window, maxSlope: 4 });
   const { data, info } = await gray.raw().toBuffer({ resolveWithObject: true });
   const points = facePoints(data, info.width, info.height, { step, threshold, ceiling });
   writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, eye: eye ? inCrop(eye, crop) : null, points })}\n`);
