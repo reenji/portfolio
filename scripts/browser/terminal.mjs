@@ -163,4 +163,15 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   await run(page, 'whoami');
   await page.waitForFunction(() => !document.querySelector('#cmd-whoami').hidden);
   assert.deepEqual(await shown(page), ['whoami'], 'After clear the next answer starts a fresh transcript');
+
+  // :tema and lang act on the page: the theme switches as the top bar's button would, and is
+  // saved; the language switch goes to the same page in the other language.
+  await page.goto(`${base}/`);
+  await run(page, ':tema claro');
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('tema'), document.querySelector('[data-theme-toggle]').getAttribute('aria-pressed')]), ['claro', 'claro', 'true'], ':tema claro switches to the light theme and saves it');
+  await run(page, 'theme dark');
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.dataset.theme ?? null, localStorage.getItem('tema')]), [null, 'escuro'], 'theme dark switches back and saves it');
+  await Promise.all([page.waitForURL(`${base}/en/`, { timeout: 5000 }), run(page, 'lang en')]);
+  assert.equal(await page.getAttribute('html', 'lang'), 'en', 'lang en goes to the English page');
+  assert.ok((await page.context().cookies()).some(({ name, value }) => name === 'site-locale' && value === 'en'), 'lang en remembers the choice like the language links');
 }
