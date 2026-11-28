@@ -15,9 +15,17 @@ function setupReadouts(figure) {
   const x = figure.querySelector('[data-readout="x"]');
   const y = figure.querySelector('[data-readout="y"]');
   if (!x || !y) return;
+  // A mouse sends many moves a frame: keep the last one, write it once per frame.
+  let pointer = null;
+  let queued = 0;
+  const write = () => {
+    queued = 0;
+    x.textContent = (pointer.clientX / innerWidth).toFixed(2);
+    y.textContent = (pointer.clientY / innerHeight).toFixed(2);
+  };
   addEventListener('pointermove', (event) => {
-    x.textContent = (event.clientX / innerWidth).toFixed(2);
-    y.textContent = (event.clientY / innerHeight).toFixed(2);
+    pointer = event;
+    if (!queued) queued = requestAnimationFrame(write);
   }, { passive: true });
 }
 
