@@ -190,6 +190,19 @@ export function setupTerminal() {
     input.value = history[place] ?? '';
   });
 
+  // Links that run a command (help's, the one in an error) run it instead of jumping to its anchor,
+  // which is where they lead without this script.
+  transcript.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-run]');
+    if (!link) return;
+    event.preventDefault();
+    run(link.dataset.run);
+  });
+  // The rest of the desk (the wheel, the keyboard) runs commands through desk:run.
+  document.addEventListener('desk:run', (event) => {
+    if (typeof event.detail?.input === 'string') run(event.detail.input);
+  });
+
   reset();
   // A link to an answer, shared or from a project page, shows it.
   const linked = byId.get(decodeURIComponent(location.hash).replace(/^#cmd-/, ''));
