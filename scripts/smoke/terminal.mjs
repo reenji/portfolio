@@ -149,5 +149,11 @@ export default function checkTerminal() {
       assert.match(help, new RegExp(`<a\\b(?=[^>]*\\bdata-run="${input}")(?=[^>]*\\bhref="#cmd-${id}")[^>]*>`), `${lang} help links ${input} to its answer`);
     }
     for (const word of ['cat', 'tema', 'lang', 'clear']) assert.ok(text(help).includes(word), `${lang} help names ${word}`);
+    // Each command says what it does, in the page's language.
+    if (lang === 'en') continue;
+    for (const [key, description] of Object.entries(site.locales[lang].help)) {
+      const row = help.match(new RegExp(`<div class="help-row" data-key="${key}">([\\s\\S]*?)</div>`))?.[1];
+      assert.equal(text(row?.match(/<dd>([\s\S]*?)<\/dd>/)?.[1] ?? '').trim(), description, `${lang} help describes ${key}`);
+    }
   }
 }

@@ -36,6 +36,18 @@
           "open": "abrir a página do projeto"
         }
       },
+      "help": {
+        "help": "esta lista",
+        "whoami": "quem eu sou e o que faço",
+        "fetch": "os números do histórico do Git",
+        "projetos": "a lista de projetos",
+        "cat": "um projeto: resumo, ficha e histórico",
+        "stack": "linguagens e ferramentas",
+        "links": "onde me encontrar",
+        "tema": "troca o tema",
+        "lang": "troca o idioma",
+        "clear": "limpa o terminal"
+      },
       "links": {
         "email": "e-mail",
         "github": "github",
