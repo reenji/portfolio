@@ -194,7 +194,7 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.deepEqual([bad.echo, bad.message.includes('fr'), bad.help], ['lang fr', true, true], 'A wrong argument prints an error');
 
   // The errors speak the page's language.
-  for (const [path, lang] of [['/', 'pt-BR']]) {
+  for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
     const copy = site.locales[lang].terminal.errors;
     await page.goto(base + path);
     const fill = (template, word) => template.replace('{word}', word).replace('{help}', 'help');

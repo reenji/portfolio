@@ -132,6 +132,11 @@
         "light": "Light theme"
       },
       "terminal": {
+        "errors": {
+          "unknown": "command not found: {word}. Type {help} to see the commands.",
+          "missing": "{word}: missing argument. Type {help} to see how to use it.",
+          "bad": "invalid argument: {word}. Type {help} to see the options."
+        },
         "prompt": {
           "label": "Type a command",
           "placeholder": "type help and press Enter"
