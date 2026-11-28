@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // The home page's own motion: the iris opening and its counter, the blink when the cursor reaches
-// the eye, the technology band's pause button and the project preview.
+// the eye and the project preview.
 export default async function opening({ base, open, desktop }) {
   const page = await open(desktop);
 
@@ -22,14 +22,6 @@ export default async function opening({ base, open, desktop }) {
   await page.locator('[data-iris]').hover();
   await page.waitForFunction(() => document.querySelector('[data-iris]').classList.contains('is-blinking'), null, { timeout: 2000 })
     .catch(() => assert.fail('The eye does not blink when the cursor reaches it'));
-
-  // The technology band moves for longer than five seconds, so the keyboard can pause it.
-  const bandToggle = page.locator('[data-marquee-toggle]');
-  assert.equal(await bandToggle.getAttribute('aria-pressed'), 'false', 'The band starts moving');
-  await bandToggle.focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await bandToggle.getAttribute('aria-pressed'), 'true', 'The keyboard pauses the band');
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.marquee-track')).animationPlayState), 'paused', 'A paused band stops moving');
 
   // Hovering a project shows its own preview.
   await page.locator('#trabalhos').scrollIntoViewIfNeeded();

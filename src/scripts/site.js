@@ -71,19 +71,6 @@ function splitTitles() {
   });
 }
 
-// The technology band moves for more than five seconds, so it has a pause button (WCAG 2.2.2)
-// besides pausing under the cursor.
-function setupMarquee() {
-  const band = document.querySelector('[data-marquee]');
-  const toggle = band?.querySelector('[data-marquee-toggle]');
-  if (!toggle) return;
-  toggle.addEventListener('click', () => {
-    const paused = toggle.getAttribute('aria-pressed') !== 'true';
-    toggle.setAttribute('aria-pressed', String(paused));
-    band.classList.toggle('is-paused', paused);
-  });
-}
-
 // The eye: outline drawn, iris swept clockwise while the commit counter runs, then the pupil and
 // a blink. Afterwards it follows the cursor over the hero and blinks when the cursor reaches it.
 function setupIris() {
@@ -244,7 +231,6 @@ function setupPreview() {
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
 setupLanguage();
-setupMarquee();
 setupNotFound();
 splitTitles();
 setupScrub();
