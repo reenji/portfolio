@@ -202,4 +202,19 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     assert.equal((await error('cat')).message, fill(copy.missing, 'cat'), `${lang} missing argument error`);
     assert.equal((await error('tema azul')).message, fill(copy.bad, 'azul'), `${lang} wrong argument error`);
   }
+
+  // help's links run their command, as if typed, and so does the help link in an error; the rest
+  // of the desk runs commands through desk:run.
+  await page.goto(`${base}/`);
+  const last = () => page.evaluate(() => document.querySelector('#terminal .transcript').lastElementChild.dataset.cmd ?? null);
+  await run(page, 'help');
+  await page.click('#cmd-help a[data-run="stack"]');
+  await page.waitForFunction(() => document.querySelector('#terminal .transcript').lastElementChild.dataset.cmd === 'stack', null, { timeout: 2000 }).catch(() => {});
+  assert.equal(await last(), 'stack', 'A help link runs its command');
+  assert.equal(new URL(page.url()).hash, '', 'Running from a help link does not jump to the anchor');
+  await error('vim');
+  await page.click('#terminal .transcript > :last-child .cmd-error a[data-run="help"]');
+  assert.equal(await last(), 'help', 'The help link in an error runs help');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('desk:run', { detail: { input: 'sobre' } })));
+  assert.equal(await last(), 'whoami', 'desk:run runs a command from elsewhere on the desk');
 }
