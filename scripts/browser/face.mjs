@@ -34,7 +34,9 @@ const ink = (page) => page.evaluate(() => {
 const line = (page) => page.evaluate(() => {
   const element = document.querySelector('svg.face-line line');
   const eye = document.querySelector('.face-eye').getBoundingClientRect();
-  if (!element || getComputedStyle(element.ownerSVGElement).display === 'none') return null;
+  if (!element) return null;
+  const style = getComputedStyle(element.ownerSVGElement);
+  if (style.display === 'none' || style.visibility === 'hidden') return null;
   const at = (name) => Number(element.getAttribute(name));
   return { from: [at('x1'), at('y1')], to: [at('x2'), at('y2')], eye: [eye.left + eye.width / 2, eye.top + eye.height / 2], dashed: getComputedStyle(element).strokeDasharray !== 'none' };
 });
@@ -199,4 +201,13 @@ export default async function face({ base, open, desktop }) {
   const drawn = await line(page);
   assert.ok(drawn, 'A line runs from the eye to the cursor');
   assert.ok(drawn.dashed && Math.hypot(drawn.to[0] - 400, drawn.to[1] - 600) < 2 && Math.hypot(drawn.from[0] - drawn.eye[0], drawn.from[1] - drawn.eye[1]) < 2, 'The dashed line joins the eye and the cursor');
+
+  // No line on a touch screen, where there is no cursor to point at, nor with reduced motion.
+  for (const [label, options] of [['a touch screen', { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }], ['reduced motion', { ...desktop, reducedMotion: 'reduce' }]]) {
+    const target = await open(options);
+    await target.goto(`${base}/`);
+    await target.mouse.move(400, 500);
+    await target.waitForTimeout(100);
+    assert.equal(await line(target), null, `No line on ${label}`);
+  }
 }
