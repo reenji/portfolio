@@ -300,4 +300,15 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     await run(page, 'vim');
     assert.equal(await said(), site.locales[lang].terminal.errors.unknown.replace('{word}', 'vim').replace('{help}', 'help'), `${lang} an error is read out`);
   }
+
+  // stack's flags show one part: --linguagens the languages, --ferramentas the other groups;
+  // a bare stack shows both.
+  await page.goto(`${base}/`);
+  const parts = () => page.evaluate(() => [...document.querySelectorAll('#cmd-stack [data-part]')].filter((part) => !part.hidden).map((part) => part.dataset.part));
+  await run(page, 'stack --linguagens');
+  assert.deepEqual(await parts(), ['languages'], 'stack --linguagens shows only the languages');
+  await run(page, 'stack --tools');
+  assert.deepEqual(await parts(), ['tools'], 'stack --tools shows only the tool groups');
+  await run(page, 'stack');
+  assert.deepEqual(await parts(), ['languages', 'tools'], 'stack shows both parts');
 }
