@@ -6,6 +6,7 @@ import { parseCommand } from '../lib/commands.js';
 // elsewhere on the desk.
 
 const DESK = '(min-width: 900px)';
+const REDUCE = '(prefers-reduced-motion: reduce)';
 // The command line types itself in at this pace, and never takes longer than TYPE_MAX.
 const TYPE_STEP = 35;
 const TYPE_MAX = 600;
@@ -69,7 +70,7 @@ export function setupTerminal() {
     const section = 'id' in command ? answerFor(command) : null;
     if (!section) return;
     show(section);
-    type(section);
+    if (!matchMedia(REDUCE).matches) type(section);
   };
 
   form?.addEventListener('submit', (event) => {
