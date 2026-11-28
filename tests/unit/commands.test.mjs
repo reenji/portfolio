@@ -53,3 +53,14 @@ test('stack shows everything, or one group by its flag in either language', () =
 test('the links listing has four spellings', () => {
   for (const input of ['ls links/', 'links', 'contato', 'contact']) assert.deepEqual(parse(input), { id: 'links' }, input);
 });
+
+test('the theme command takes light or dark in either language, with or without a colon', () => {
+  for (const input of ['tema claro', 'theme light', ':tema claro', ':theme light']) assert.deepEqual(parse(input), { id: 'tema', arg: 'claro' }, input);
+  for (const input of ['tema escuro', 'theme dark', ':tema escuro', ':theme dark']) assert.deepEqual(parse(input), { id: 'tema', arg: 'escuro' }, input);
+});
+
+test('the theme command asks for a theme and reports one it does not have', () => {
+  assert.deepEqual(parse('tema'), { error: 'missing-arg', word: 'tema' });
+  assert.deepEqual(parse(':theme'), { error: 'missing-arg', word: 'theme' });
+  assert.deepEqual(parse('tema azul'), { error: 'bad-arg', word: 'azul' });
+});
