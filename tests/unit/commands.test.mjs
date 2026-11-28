@@ -9,3 +9,8 @@ test('help and ajuda ask for the command list', () => {
   assert.deepEqual(parse('help'), { id: 'help' });
   assert.deepEqual(parse('ajuda'), { id: 'help' });
 });
+
+test('whoami and sobre ask who the owner is', () => {
+  assert.deepEqual(parse('whoami'), { id: 'whoami' });
+  assert.deepEqual(parse('sobre'), { id: 'whoami' });
+});
