@@ -1,0 +1,9 @@
+/* The opening: an editor over the whole window with this repository's iris.js. Line numbers in a
+   muted gutter, comments dimmed, code in ink, like a terminal editor. */
+.intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 var(--t-2)/1.6 var(--mono); }
+.intro[hidden] { display: none; }
+.intro-code { flex: 1; min-height: 0; margin: 0; padding: 16px 0 0; overflow: hidden; list-style: none; }
+.intro-line { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 2ch; white-space: pre; }
+.intro-number { color: var(--trace); text-align: right; }
+.intro-line code { overflow: hidden; font: inherit; text-overflow: clip; }
+.intro-comment { color: var(--muted); }
