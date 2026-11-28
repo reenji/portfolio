@@ -3,6 +3,11 @@
 // languages.
 //
 // stackGroups(groups: { id, title, items }[]) → { languages: group | null, tools: group[] }
+/**
+ * @typedef {{ id: string, title: string, items: string[] }} SkillGroup
+ * @param {SkillGroup[]} groups
+ * @returns {{ languages: SkillGroup | null, tools: SkillGroup[] }}
+ */
 export function stackGroups(groups) {
   return {
     languages: groups.find(({ id }) => id === 'linguagens') ?? null,
