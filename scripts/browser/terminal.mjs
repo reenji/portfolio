@@ -25,4 +25,19 @@ export default async function terminal({ base, open, site, desktop }) {
     assert.ok(prompt.label.endsWith(copy.label), `${lang} prompt label says what it is for`);
     assert.equal(await page.getAttribute('#prompt-input', 'placeholder'), copy.placeholder, `${lang} prompt suggests a first command`);
   }
+
+  // A block cursor in place of the thin caret, one character wide, in ink; the field itself has no
+  // box, so the prompt reads as a line of the terminal.
+  await page.goto(`${base}/`);
+  const look = await page.evaluate(() => {
+    const input = getComputedStyle(document.querySelector('#prompt-input'));
+    const cursor = document.querySelector('.prompt-cursor').getBoundingClientRect();
+    const ch = document.querySelector('.prompt-cursor');
+    return { caret: input.caretColor, border: input.borderTopStyle, background: input.backgroundColor, cursor: cursor.width > 6 && cursor.width < 12 && cursor.height > 12, fill: getComputedStyle(ch).backgroundColor === getComputedStyle(document.body).color };
+  });
+  assert.deepEqual(look, { caret: 'rgba(0, 0, 0, 0)', border: 'none', background: 'rgba(0, 0, 0, 0)', cursor: true, fill: true }, 'The prompt has a block cursor and no field box');
+  // Without JavaScript nothing would run what is typed, so there is no prompt.
+  const still = await open({ ...desktop, javaScriptEnabled: false });
+  await still.goto(`${base}/`);
+  assert.equal(await still.evaluate(() => getComputedStyle(document.querySelector('[data-prompt]')).display), 'none', 'Without JavaScript the prompt is hidden');
 }
