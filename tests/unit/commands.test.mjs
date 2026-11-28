@@ -29,3 +29,14 @@ test('ls needs a folder it knows', () => {
   assert.deepEqual(parse('ls'), { error: 'missing-arg', word: 'ls' });
   assert.deepEqual(parse('ls fotos/'), { error: 'bad-arg', word: 'fotos/' });
 });
+
+test('cat opens a project by its slug or by its file', () => {
+  assert.deepEqual(parse('cat jarvis'), { id: 'cat', arg: 'jarvis' });
+  assert.deepEqual(parse('cat projetos/rokid.md'), { id: 'cat', arg: 'rokid' });
+});
+
+test('cat reports a project it does not have, and asks for one when none is given', () => {
+  assert.deepEqual(parse('cat netflix'), { error: 'bad-arg', word: 'netflix' });
+  assert.deepEqual(parse('cat projetos/netflix.md'), { error: 'bad-arg', word: 'projetos/netflix.md' });
+  assert.deepEqual(parse('cat'), { error: 'missing-arg', word: 'cat' });
+});
