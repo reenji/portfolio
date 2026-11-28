@@ -232,4 +232,17 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   await page.fill('#prompt-input', '');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.querySelector('#terminal').contains(document.activeElement)), false, 'Tab leaves the terminal area from an empty prompt');
+
+  // On a phone the session is the page: every answer stays where it is, in the page's order, and
+  // a command scrolls to its answer, clear of the top bar.
+  const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await phone.goto(`${base}/`);
+  const order = ['whoami', 'fetch', 'projetos', ...slugs.map((slug) => `cat-${slug}`), 'stack', 'links', 'help'];
+  assert.deepEqual(await shown(phone), order, 'A phone shows every answer in the order of the page');
+  await run(phone, 'stack');
+  await phone.waitForFunction(() => {
+    const title = document.querySelector('#cmd-stack-title').getBoundingClientRect();
+    return title.top >= 56 && title.top < innerHeight / 2;
+  }, null, { timeout: 3000 }).catch(() => assert.fail('A command on a phone scrolls to its answer, clear of the top bar'));
+  assert.deepEqual(await shown(phone), order, 'A command on a phone leaves the answers in order');
 }
