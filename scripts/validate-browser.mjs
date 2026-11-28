@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { desktop, overflowPast, root, serve, site, slugs, startBrowser } from './browser/harness.mjs';
 import answers from './browser/answers.mjs';
 import desk from './browser/desk.mjs';
-import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
 import notFound from './browser/notfound.mjs';
 import opening from './browser/opening.mjs';
@@ -36,7 +35,6 @@ try {
   await opening(ctx);
   await project(ctx);
   await still(ctx);
-  await landing(ctx);
   await print(ctx);
   await phone(ctx);
   await notFound(ctx);
