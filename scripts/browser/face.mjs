@@ -137,4 +137,23 @@ export default async function face({ base, open, desktop }) {
     return target.evaluate(() => getComputedStyle(document.querySelector('.face-still')).filter);
   })();
   assert.deepEqual([still.shown, filter], [true, 'invert(1)'], 'On the light theme the still face is inverted');
+
+  // A phone draws every other point: half the work, on a face a third the size.
+  const characters = async (options) => {
+    const target = await open({ ...options, reducedMotion: 'reduce' });
+    await target.addInitScript(() => {
+      window.drawnCharacters = 0;
+      const fill = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function count(...args) {
+        window.drawnCharacters += 1;
+        return fill.apply(this, args);
+      };
+    });
+    await target.goto(`${base}/`);
+    await target.waitForFunction(() => document.querySelector('.face').classList.contains('is-drawn'));
+    return target.evaluate(() => window.drawnCharacters);
+  };
+  const wide = await characters(desktop);
+  const small = await characters({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  assert.ok(small <= wide / 2 + 1 && small > 0, `A phone draws fewer points (${small} of ${wide})`);
 }
