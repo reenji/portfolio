@@ -19,4 +19,23 @@ export default async function intro({ base, open, desktop }) {
   await page.goto(`${base}/`);
   assert.ok(await ended(page), 'The opening ends');
   assert.deepEqual(await page.evaluate(() => window.introSteps), ['editor', 'command', 'face', 'eye', 'iris', 'desk'], 'The opening plays its steps in order');
+
+  // A key, a click, a tap or a scroll skips to the desk at once.
+  const skips = {
+    key: (target) => target.keyboard.press('Escape'),
+    click: (target) => target.mouse.click(600, 400),
+    scroll: (target) => target.mouse.wheel(0, 200),
+  };
+  for (const [label, act] of Object.entries(skips)) {
+    const target = await open(desktop, { intro: true });
+    await target.goto(`${base}/`);
+    await target.waitForTimeout(400);
+    await act(target);
+    assert.equal(await target.evaluate(() => document.querySelector('[data-intro]').hidden), true, `A ${label} skips the opening`);
+  }
+  const touch = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, { intro: true });
+  await touch.goto(`${base}/`);
+  await touch.waitForTimeout(400);
+  await touch.touchscreen.tap(200, 400);
+  assert.equal(await touch.evaluate(() => document.querySelector('[data-intro]').hidden), true, 'A tap skips the opening');
 }
