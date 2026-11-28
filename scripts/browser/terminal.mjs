@@ -40,4 +40,11 @@ export default async function terminal({ base, open, site, desktop }) {
   const still = await open({ ...desktop, javaScriptEnabled: false });
   await still.goto(`${base}/`);
   assert.equal(await still.evaluate(() => getComputedStyle(document.querySelector('[data-prompt]')).display), 'none', 'Without JavaScript the prompt is hidden');
+
+  // The cursor blinks, then stops after 5 s (a blink that never stops distracts).
+  await page.goto(`${base}/`);
+  assert.ok(await page.evaluate(() => document.querySelector('.prompt-cursor').getAnimations().some((animation) => animation.playState === 'running')), 'The cursor blinks at first');
+  await page.waitForFunction(() => document.querySelector('.prompt-cursor').getAnimations().every((animation) => animation.playState !== 'running'), null, { timeout: 6500 })
+    .catch(() => assert.fail('The cursor stops blinking after 5 s'));
+  assert.ok(await page.evaluate(() => performance.now()) >= 4900, 'The cursor blinks for 5 s');
 }
