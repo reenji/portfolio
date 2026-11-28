@@ -59,4 +59,16 @@ export default async function intro({ base, open, desktop }) {
   await again.reload();
   await again.waitForTimeout(200);
   assert.equal(await again.evaluate(() => document.querySelector('[data-intro]').hidden), true, 'The opening does not run again after a reload');
+
+  // With session storage blocked the opening still ends, and the page works, without an error.
+  const blocked = await open(desktop, { intro: true });
+  const errors = [];
+  blocked.on('pageerror', (error) => errors.push(error.message));
+  await blocked.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Storage is blocked', 'SecurityError'); } });
+  });
+  await blocked.goto(`${base}/`);
+  const over = await ended(blocked);
+  assert.deepEqual([over, errors], [true, []], 'With session storage blocked the opening ends without an error');
+  assert.equal(await blocked.evaluate(() => document.documentElement.classList.contains('is-ready')), true, 'With session storage blocked the rest of the page runs');
 }
