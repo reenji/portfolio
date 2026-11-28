@@ -14,3 +14,9 @@ test('whoami and sobre ask who the owner is', () => {
   assert.deepEqual(parse('whoami'), { id: 'whoami' });
   assert.deepEqual(parse('sobre'), { id: 'whoami' });
 });
+
+test('fetch shows the numbers, whatever name follows it', () => {
+  assert.deepEqual(parse('fetch'), { id: 'fetch' });
+  assert.deepEqual(parse('fetch reenji'), { id: 'fetch' });
+  assert.deepEqual(parse('fetch qualquer-coisa'), { id: 'fetch' });
+});
