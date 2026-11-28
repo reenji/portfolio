@@ -75,6 +75,19 @@ export function setupIntro() {
       canvas.style.transformOrigin = `${face.eye.x * 100}% ${face.eye.y * 100}%`;
       canvas.classList.add('is-zoomed');
     },
+    // The eye becomes the commit iris: a copy of the panel's iris opens in the stage, its strokes
+    // radiating out from the pupil. The copy drops its defs and uses the panel's (one id each).
+    iris: () => {
+      const source = document.querySelector('.panel [data-iris]');
+      if (!source) return;
+      const iris = source.cloneNode(true);
+      iris.querySelector('defs')?.remove();
+      iris.removeAttribute('data-iris');
+      iris.classList.add('intro-iris');
+      iris.querySelectorAll('path[data-tone], .iris-pupil').forEach((part) => part.classList.add('is-on'));
+      stage.append(iris);
+      requestAnimationFrame(() => iris.classList.add('is-open'));
+    },
     desk: () => intro.classList.add('is-leaving'),
   };
 
