@@ -49,3 +49,7 @@ test('stack shows everything, or one group by its flag in either language', () =
   assert.deepEqual(parse('stack --tools'), { id: 'stack', arg: 'tools' });
   assert.deepEqual(parse('stack --tudo'), { error: 'bad-arg', word: '--tudo' });
 });
+
+test('the links listing has four spellings', () => {
+  for (const input of ['ls links/', 'links', 'contato', 'contact']) assert.deepEqual(parse(input), { id: 'links' }, input);
+});
