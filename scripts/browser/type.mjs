@@ -12,7 +12,7 @@ export default async function type({ base, open, desktop }) {
   // Geist Sans is kept for the name and the project titles; every other heading is mono.
   const familyOf = (target, selector) => target.evaluate((css) => getComputedStyle(document.querySelector(css)).fontFamily, selector);
   await page.goto(`${base}/`);
-  for (const selector of ['.topbar-name', '.name', '.work-title']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
+  for (const selector of ['.topbar-name', '.name', '.whoami-name', '.work-title']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
   assert.match(await familyOf(page, '.h2'), /^"?Geist Mono"?,/, 'Section headings are in Geist Mono');
   await page.goto(`${base}/projetos/jarvis/`);
   assert.match(await familyOf(page, '.case-title'), /^"?Geist"?,/, 'The project title is in Geist Sans');

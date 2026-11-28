@@ -7,3 +7,12 @@
 .cmd-prompt { color: var(--muted); }
 .cmd-prompt::after { content: " ›"; }
 .cmd-input { color: var(--ink); font: inherit; }
+
+/* whoami: the name large, in Geist Sans, the one place besides the project titles. A name longer
+   than six letters is capped by data-fit (src/lib/fit.js) so its longest word fits the column. */
+#cmd-whoami { container-type: inline-size; }
+.whoami-name { margin: 8px 0 12px; font: 600 var(--t-6)/.9 var(--sans); letter-spacing: -.05em; }
+.whoami-name[data-fit] { font-size: min(var(--t-6), calc(190cqi / var(--fit))); }
+.whoami-role { margin: 0 0 12px; font-size: var(--t-3); }
+.whoami-intro, .whoami-about { max-width: 64ch; margin: 0 0 12px; }
+.cmd-comment { margin: 20px 0 4px; color: var(--muted); }
