@@ -3,14 +3,19 @@
 // assets-src/ and never ships: only this script reads it, with sharp, when run by hand
 // (npm run rosto).
 //
-// buildFace({ input, json, svg, crop, step, threshold }) → Promise<{ points: number }>
+// buildFace({ input, json, svg, crop, eye, step, threshold }) → Promise<{ points: number }>
 import { writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { facePoints } from '../src/lib/face-points.js';
 
 // The crop is a box in fractions of the photo (left, top, width, height): the head above the
 // mouth, leaving out what is below it.
-export async function buildFace({ input, json, crop, step, threshold }) {
+// The eye (x, y and radius, in fractions of the photo) is written in the crop's fractions, where
+// the desk draws its frame.
+const round = (value) => Math.round(value * 1000) / 1000;
+const inCrop = (eye, crop) => ({ x: round((eye.x - crop.left) / crop.width), y: round((eye.y - crop.top) / crop.height), r: round(eye.r / crop.width) });
+
+export async function buildFace({ input, json, crop, eye, step, threshold }) {
   const image = sharp(input);
   const { width, height } = await image.metadata();
   const box = {
@@ -21,6 +26,6 @@ export async function buildFace({ input, json, crop, step, threshold }) {
   };
   const { data, info } = await image.extract(box).grayscale().raw().toBuffer({ resolveWithObject: true });
   const points = facePoints(data, info.width, info.height, { step, threshold });
-  writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, points })}\n`);
+  writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, eye: eye ? inCrop(eye, crop) : null, points })}\n`);
   return { points: points.length };
 }
