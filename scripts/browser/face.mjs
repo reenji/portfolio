@@ -57,4 +57,11 @@ export default async function face({ base, open, desktop }) {
   await phone.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await phone.waitForTimeout(200);
   assert.equal(await changes(phone), false, 'The face stops drawing off screen');
+
+  // With reduced motion the face is drawn once, still.
+  const calm = await open({ ...desktop, reducedMotion: 'reduce' });
+  await calm.goto(`${base}/`);
+  await calm.waitForFunction(() => document.querySelector('.face').classList.contains('is-drawn'));
+  assert.ok((await picture(calm)).inked > 1000, 'With reduced motion the face is drawn');
+  assert.equal(await changes(calm), false, 'With reduced motion the face stays still');
 }
