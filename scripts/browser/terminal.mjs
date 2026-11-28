@@ -57,6 +57,7 @@ export default async function terminal({ base, open, site, desktop }) {
   assert.deepEqual(await shown(page), ['whoami', 'fetch', 'links'], 'The desk starts with whoami, fetch and links');
 
   // A link to an answer (shared, or from a project page) shows that answer on load, last, in view.
+  await page.goto('about:blank');
   await page.goto(`${base}/#cmd-cat-jarvis`);
   assert.deepEqual(await shown(page), ['whoami', 'fetch', 'links', 'cat-jarvis'], 'A link to cat jarvis shows it on load, after the start answers');
   assert.ok(await page.evaluate(() => {

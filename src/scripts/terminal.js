@@ -22,5 +22,15 @@ export function setupTerminal() {
     const order = desk ? [...START.map((id) => byId.get(id)), ...sections.filter((section) => !START.includes(section.dataset.cmd))] : sections;
     transcript.append(...order.filter(Boolean));
   };
+  // Shows an answer at the end of the transcript, its command line in view.
+  const show = (section) => {
+    section.hidden = false;
+    transcript.append(section);
+    section.scrollIntoView({ block: 'start' });
+  };
+
   reset();
+  // A link to an answer, shared or from a project page, shows it.
+  const linked = byId.get(decodeURIComponent(location.hash).replace(/^#cmd-/, ''));
+  if (linked) show(linked);
 }
