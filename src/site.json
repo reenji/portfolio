@@ -32,7 +32,8 @@
           "year": "ano",
           "status": "situação",
           "stack": "stack",
-          "links": "links"
+          "links": "links",
+          "open": "abrir a página do projeto"
         }
       },
       "fetch": {
@@ -136,7 +137,8 @@
           "year": "year",
           "status": "status",
           "stack": "stack",
-          "links": "links"
+          "links": "links",
+          "open": "open the project page"
         }
       },
       "fetch": {
