@@ -288,4 +288,16 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
     await target.waitForTimeout(800);
     assert.ok(await inSight(), `The prompt stays in sight after a long answer at ${label} px`);
   }
+
+  // Screen readers hear what a command did: one polite live region, empty on load, says which
+  // answer was shown or reads the error.
+  for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
+    await page.goto(base + path);
+    const said = () => page.evaluate(() => document.querySelector('[data-prompt] [data-announce][aria-live="polite"]')?.textContent ?? null);
+    assert.equal(await said(), '', `${lang} the live region starts empty`);
+    await run(page, 'stack');
+    assert.equal(await said(), site.locales[lang].terminal.prompt.shown.replace('{command}', 'stack'), `${lang} running a command says its answer was shown`);
+    await run(page, 'vim');
+    assert.equal(await said(), site.locales[lang].terminal.errors.unknown.replace('{word}', 'vim').replace('{help}', 'help'), `${lang} an error is read out`);
+  }
 }
