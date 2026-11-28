@@ -21,4 +21,19 @@ export default async function face({ base, open, desktop }) {
   await page.goto(`${base}/`);
   await page.waitForFunction(() => document.querySelector('.face')?.classList.contains('is-drawn'), null, { timeout: 3000 }).catch(() => {});
   assert.ok((await picture(page)).inked > 1000, 'The canvas draws the face after load');
+
+  // A new size redraws the face at that size, sharp: as many canvas pixels as device pixels.
+  const sized = () => page.evaluate(() => {
+    const canvas = document.querySelector('[data-face-canvas]');
+    return { width: canvas.width, expected: Math.round(canvas.clientWidth * devicePixelRatio) };
+  });
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('[data-face-canvas]');
+    return canvas.width === Math.round(canvas.clientWidth * devicePixelRatio);
+  }, null, { timeout: 2000 }).catch(() => {});
+  const after = await sized();
+  assert.equal(after.width, after.expected, 'The face redraws at its new size after a resize');
+  assert.ok((await picture(page)).inked > 300, 'The redrawn face is drawn');
+  await page.setViewportSize(desktop.viewport);
 }
