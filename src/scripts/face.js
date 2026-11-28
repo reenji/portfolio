@@ -40,8 +40,28 @@ function setupReadouts(figure) {
   document.body.append(overlay);
   const eye = figure.querySelector('.face-eye');
 
+  // Entering the eye frame makes it blink, once per entry.
+  const hud = figure.querySelector('.face-hud');
+  let inside = false;
+  const blink = () => {
+    hud.classList.remove('is-blinking');
+    void hud.getBoundingClientRect();
+    hud.classList.add('is-blinking');
+    announceFace('blinking');
+    setTimeout(() => {
+      hud.classList.remove('is-blinking');
+      announceFace('tracking');
+    }, 300);
+  };
+
   const write = () => {
     queued = 0;
+    if (eye && hud) {
+      const frame = eye.getBoundingClientRect();
+      const now = pointer.clientX >= frame.left && pointer.clientX <= frame.right && pointer.clientY >= frame.top && pointer.clientY <= frame.bottom;
+      if (now && !inside) blink();
+      inside = now;
+    }
     x.textContent = (pointer.clientX / innerWidth).toFixed(2);
     y.textContent = (pointer.clientY / innerHeight).toFixed(2);
     if (!eye || !drawsLine) return;
@@ -56,7 +76,7 @@ function setupReadouts(figure) {
   addEventListener('pointermove', (event) => {
     pointer = event;
     if (!queued) queued = requestAnimationFrame(write);
-    announceFace('tracking');
+    if (faceState !== 'blinking') announceFace('tracking');
     clearTimeout(resting);
     resting = setTimeout(() => announceFace('still'), STILL_AFTER_MS);
   }, { passive: true });

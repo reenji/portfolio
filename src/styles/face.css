@@ -43,3 +43,9 @@ html[data-theme="claro"] .face-still { filter: invert(1); }
 .face-line { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
 .face-line.is-on { visibility: visible; }
 .face-line line { stroke: var(--trace); stroke-width: 1; stroke-dasharray: 3 5; }
+
+/* The eye frame blinks: it closes to a line and opens again. */
+@media (prefers-reduced-motion: no-preference) {
+  .face-hud.is-blinking .face-eye, .face-hud.is-blinking .face-corner { animation: face-blink .3s ease-in-out; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes face-blink { 50% { transform: scaleY(.05); } }
