@@ -8,6 +8,8 @@
 // ls lists a folder; each folder is the same as the command of the same name.
 const FOLDERS = { projetos: 'projetos', links: 'links' };
 // stack shows one group with a flag, in either language.
+// The two themes, named in either language.
+const THEMES = { claro: 'claro', light: 'claro', escuro: 'escuro', dark: 'escuro' };
 const STACK_FLAGS = { '--linguagens': 'languages', '--languages': 'languages', '--ferramentas': 'tools', '--tools': 'tools' };
 
 // Each command, with the words that start it in both languages. A command that takes an argument
@@ -35,6 +37,12 @@ export const COMMANDS = [
   },
   { id: 'links', words: ['links', 'contato', 'contact'] },
   {
+    id: 'tema',
+    words: ['tema', 'theme'],
+    needsArg: true,
+    arg: (text) => (THEMES[text] ? { id: 'tema', arg: THEMES[text] } : { error: 'bad-arg', word: text }),
+  },
+  {
     id: 'ls',
     words: ['ls'],
     needsArg: true,
@@ -45,9 +53,10 @@ export const COMMANDS = [
   },
 ];
 
-// Reads one command. The first word picks the command; the rest is its argument.
+// Reads one command. The first word picks the command; the rest is its argument. A colon in front,
+// as in an editor (":tema claro"), is ignored.
 export function parseCommand(input, slugs) {
-  const [word, ...rest] = input.split(' ');
+  const [word, ...rest] = input.replace(/^:/, '').split(' ');
   const text = rest.join(' ');
   const command = COMMANDS.find(({ words }) => words.includes(word));
   if (!command) return { error: 'unknown', word: input };
