@@ -126,4 +126,16 @@ export default function checkTerminal() {
     const copy = site.locales[lang].stack;
     assert.ok(stack.indexOf(`# ${copy.languages}`) >= 0 && stack.indexOf(`# ${copy.languages}`) < stack.indexOf(`# ${copy.tools}`), `${lang} stack names its two parts in order`);
   }
+
+  // ls links/: one row per contact that is filled in src/site.json, none for an empty one.
+  const contacts = { email: (value) => `mailto:${value}`, github: (value) => value, linkedin: (value) => value, cv: (value) => value };
+  for (const { lang } of locales) {
+    const links = command(page(lang, '/').html, 'links');
+    for (const [key, href] of Object.entries(contacts)) {
+      const value = site.person[key];
+      const row = links.match(new RegExp(`<li class="link-row" data-key="${key}">([\\s\\S]*?)</li>`))?.[1];
+      if (value) assert.ok(row?.includes(`href="${href(value)}"`), `${lang} ls links/ links to the ${key}`);
+      else assert.equal(row, undefined, `${lang} ls links/ leaves out the empty ${key}`);
+    }
+  }
 }
