@@ -15,7 +15,14 @@ import { facePoints } from '../src/lib/face-points.js';
 const round = (value) => Math.round(value * 1000) / 1000;
 const inCrop = (eye, crop) => ({ x: round((eye.x - crop.left) / crop.width), y: round((eye.y - crop.top) / crop.height), r: round(eye.r / crop.width) });
 
-export async function buildFace({ input, json, crop, eye, step, threshold }) {
+// The still face, for pages without JavaScript: one light dot per point, larger where brighter, on
+// a transparent ground. The page inverts it on the light theme.
+const stillSvg = (width, height, points, step) => {
+  const dots = points.map(([x, y, b]) => `<circle cx="${round(x * width)}" cy="${round(y * height)}" r="${round((step / 2) * (0.25 + (b / 9) * 0.6))}"/>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" fill="#fafaf8">${dots.join('')}</svg>\n`;
+};
+
+export async function buildFace({ input, json, svg, crop, eye, step, threshold }) {
   const image = sharp(input);
   const { width, height } = await image.metadata();
   const box = {
@@ -27,5 +34,6 @@ export async function buildFace({ input, json, crop, eye, step, threshold }) {
   const { data, info } = await image.extract(box).grayscale().raw().toBuffer({ resolveWithObject: true });
   const points = facePoints(data, info.width, info.height, { step, threshold });
   writeFileSync(json, `${JSON.stringify({ w: info.width, h: info.height, eye: eye ? inCrop(eye, crop) : null, points })}\n`);
+  writeFileSync(svg, stillSvg(info.width, info.height, points, step));
   return { points: points.length };
 }
