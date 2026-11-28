@@ -36,6 +36,12 @@
           "open": "abrir a página do projeto"
         }
       },
+      "links": {
+        "email": "e-mail",
+        "github": "github",
+        "linkedin": "linkedin",
+        "cv": "currículo"
+      },
       "stack": {
         "languages": "linguagens: stack --linguagens",
         "tools": "ferramentas: stack --ferramentas"

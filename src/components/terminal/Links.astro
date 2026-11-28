@@ -1,16 +1,19 @@
 ---
 import CmdLine from "./CmdLine.astro";
-import { person } from "../../i18n/copy";
+import { copyFor, person } from "../../i18n/copy";
+import type { Locale } from "../../i18n/paths";
 
 // ls links/: the contacts filled in src/site.json, nothing for an empty one. The email, when there
 // is one, leads.
+const { lang } = Astro.props as { lang: Locale };
+const labels = copyFor(lang).links;
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const rows = [
-  person.email && { key: "email", href: `mailto:${person.email}`, text: person.email },
-  person.github && { key: "github", href: person.github, text: bare(person.github) },
-  person.linkedin && { key: "linkedin", href: person.linkedin, text: bare(person.linkedin) },
-  person.cv && { key: "cv", href: person.cv, text: bare(person.cv) },
-].filter((row): row is { key: string; href: string; text: string } => Boolean(row));
+  person.email && { key: "email" as const, href: `mailto:${person.email}`, text: person.email },
+  person.github && { key: "github" as const, href: person.github, text: bare(person.github) },
+  person.linkedin && { key: "linkedin" as const, href: person.linkedin, text: bare(person.linkedin) },
+  person.cv && { key: "cv" as const, href: person.cv, text: bare(person.cv) },
+].filter((row): row is { key: keyof typeof labels; href: string; text: string } => Boolean(row));
 ---
 
 <section class="cmd" id="cmd-links" data-cmd="links" aria-labelledby="cmd-links-title">
@@ -19,7 +22,7 @@ const rows = [
     {
       rows.map(({ key, href, text }) => (
         <li class="link-row" data-key={key}>
-          <span class="link-key">{key}</span>
+          <span class="link-key">{labels[key]}</span>
           <a class="link" href={href} translate="no">{text}</a>
         </li>
       ))
