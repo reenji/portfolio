@@ -24,4 +24,8 @@ export default async function type({ base, open, desktop }) {
   const phone = await open({ viewport: { width: 390, height: 844 } });
   await phone.goto(`${base}/`);
   assert.equal(await size(phone), '14px', 'Body text is 14 px on phones');
+
+  // The type scale: --t-1 to --t-6 are 13, 15, 18, 24, 40 and 72 px.
+  const scale = await page.evaluate(() => [1, 2, 3, 4, 5, 6].map((step) => getComputedStyle(document.documentElement).getPropertyValue(`--t-${step}`).trim()));
+  assert.deepEqual(scale, ['13px', '15px', '18px', '24px', '40px', '72px'], 'The type scale has six steps');
 }
