@@ -151,6 +151,11 @@ export function setupTerminal() {
     else type(section);
   };
 
+  // The block cursor stands on the caret's column (--col, read by terminal.css).
+  const cursor = form?.querySelector('.prompt-cursor');
+  const placeCursor = () => cursor?.style.setProperty('--col', String(input.selectionStart ?? input.value.length));
+  for (const type of ['input', 'keyup', 'click', 'select', 'focus']) input?.addEventListener(type, placeCursor);
+
   // What was typed, oldest first; place is where up and down are in it (its length: the new line).
   const history = [];
   let place = 0;
@@ -159,6 +164,7 @@ export function setupTerminal() {
     event.preventDefault();
     const text = input.value;
     input.value = '';
+    placeCursor();
     if (!text.trim()) return;
     history.push(text);
     place = history.length;
@@ -181,6 +187,7 @@ export function setupTerminal() {
       if (completed.length <= input.value.trimStart().length) return;
       event.preventDefault();
       input.value = completed;
+      placeCursor();
       return;
     }
     // Up and down walk the history, as in a shell; past the newest the line is empty again.
@@ -189,6 +196,7 @@ export function setupTerminal() {
     event.preventDefault();
     place = Math.max(0, Math.min(history.length, place + (event.key === 'ArrowUp' ? -1 : 1)));
     input.value = history[place] ?? '';
+    placeCursor();
   });
 
   // Links that run a command (help's, the one in an error) run it instead of jumping to its anchor,
