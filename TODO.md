@@ -13,7 +13,18 @@ Plano: `docs/superpowers/plans/2026-11-27-terminal-02-rosto-e-abertura.md`.
 - [x] Moldura do olho com cantos, leituras do cursor, linha tracejada só com mouse e sem movimento reduzido, `face:state` e piscada ao entrar na moldura (`face.mjs`).
 - [x] Abertura de até 4 s com o `iris.js` deste repositório, uma vez por sessão, pulável por tecla, clique, toque, rolagem ou botão; sem abertura com movimento reduzido ou num link para uma resposta; nada atrás dela recebe foco, e depois o foco vai para o terminal; funciona com `sessionStorage` bloqueado (`intro.mjs`, `tests/unit/intro.test.mjs`, `smoke/intro.mjs`).
 - [x] `npm run check`, `build`, `test:smoke`, `test:browser`, `test:unit`, `test:locale` e `test:headers` passam no ambiente de desenvolvimento.
-- [ ] Revisão do fim da feat.
+- [x] Revisão do fim da feat (revisor no Opus), em 28/11/2026. Corrigido, cada item com um teste que falhava antes: o rosto cobria a legenda da íris de 900 a 1199 px; uma visita que começava num link para uma resposta deixava a abertura cair no meio dela depois; o rosto lia estilos a cada quadro e desenhava atrás da abertura; o teste de teclado da abertura não conseguia falhar.
+
+### Menores da feat 2, para depois
+
+- [ ] Com JavaScript, leitores de tela perdem o texto alternativo do rosto (`visibility: hidden` na imagem parada); a legenda continua nomeando a figura.
+- [ ] As leituras do cursor forçam um layout por movimento; a linha tracejada fica parada quando o cursor sai da janela e não acompanha a rolagem.
+- [ ] No celular as leituras ficam em 0.00; esconder com `(pointer: coarse)`.
+- [ ] O canvas da abertura não tem a mesma proteção do rosto contra `getContext` nulo ou com erro.
+- [ ] O tamanho dos caracteres supõe `step` 5; gravar o `step` no `rosto.json`.
+- [ ] A checagem "a foto não vai para o site" olha só dois caminhos; comparar os bytes de todo o `dist/`.
+- [ ] Os pontos do rosto (cerca de 50 KB) vão no script de todas as páginas; um `import()` só na inicial pouparia isso.
+- [ ] De 900 a 1199 px as leituras do cursor encostam na base do rosto.
 
 ## Terminal, feat 1 (fundação, painel e terminal), verificado em 28/11/2026
 
