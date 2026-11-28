@@ -93,4 +93,13 @@ export default async function intro({ base, open, desktop }) {
   assert.ok(reached.every((name) => name === 'skip' || name === 'body'), `Only the skip button takes the focus during the opening (${reached})`);
   await keys.keyboard.press('Escape');
   assert.equal(await keys.evaluate(() => document.querySelector('#terminal').contains(document.activeElement)), true, 'After the opening the focus is in the terminal');
+
+  // Arriving by a link to an answer counts as the session's visit: going home afterwards does not
+  // drop the opening in the middle of it.
+  const linked = await open(desktop, { intro: true });
+  await linked.goto(`${base}/#cmd-projetos`);
+  await linked.goto('about:blank');
+  await linked.goto(`${base}/`);
+  await linked.waitForTimeout(200);
+  assert.equal(await linked.evaluate(() => document.querySelector('[data-intro]').hidden), true, 'After arriving by a link, the home does not play the opening');
 }
