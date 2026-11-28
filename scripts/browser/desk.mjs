@@ -30,4 +30,13 @@ export default async function desk({ base, open, desktop }) {
   const mid = await layout(medium);
   assert.equal(mid.areas, areas(['topbar topbar', 'wheel panel', 'wheel terminal', 'status status', 'hud hud']), 'The desk drops the face column at 1024 px');
   assert.equal(Math.round(mid.height), mid.view.height, 'The desk is one screen tall at 1024 px');
+
+  // Below 900 px the desk is one scrolling session: top bar, face and iris, the terminal, the
+  // status bar last. No wheel and no drawn keyboard; the page scrolls, not the terminal.
+  const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await phone.goto(`${base}/`);
+  const column = await layout(phone);
+  assert.equal(column.areas, areas(['topbar', 'face', 'panel', 'terminal', 'status']), 'The desk is one column at 390 px');
+  assert.ok(column.height > column.view.height, 'The desk scrolls with the page at 390 px');
+  assert.equal(await phone.evaluate(() => getComputedStyle(document.querySelector('#terminal')).overflowY), 'visible', 'The terminal does not scroll inside at 390 px');
 }
