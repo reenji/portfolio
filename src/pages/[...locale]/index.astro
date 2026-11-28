@@ -1,6 +1,7 @@
 ---
 import Iris from "../../components/Iris.astro";
 import Face from "../../components/desk/Face.astro";
+import Intro from "../../components/desk/Intro.astro";
 import Fetch from "../../components/terminal/Fetch.astro";
 import Help from "../../components/terminal/Help.astro";
 import Links from "../../components/terminal/Links.astro";
@@ -48,4 +49,6 @@ const projects = await projectsFor(lang);
     </div>
     <Prompt lang={lang} />
   </div>
+
+  <Intro />
 </Base>

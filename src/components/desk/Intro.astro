@@ -1,0 +1,19 @@
+---
+import source from "../../lib/iris.js?raw";
+
+// The opening, on a first visit: an editor with this repository's own iris.js, the code that
+// draws the commit iris, read at build time. The page script shows it and plays it (intro.js);
+// until then it is hidden, and screen readers never get it: they get the page itself.
+const LINES = 24;
+const lines = source.split("\n").slice(0, LINES);
+---
+
+<div class="intro" data-intro aria-hidden="true" hidden>
+  <ol class="intro-code">
+    {
+      lines.map((line, index) => (
+        <li class="intro-line"><span class="intro-number">{index + 1}</span><code>{line.trimStart().startsWith("//") || line.trimStart().startsWith("/**") || line.trimStart().startsWith("*") ? <span class="intro-comment">{line}</span> : line}</code></li>
+      ))
+    }
+  </ol>
+</div><!-- /intro -->
