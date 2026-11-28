@@ -24,3 +24,7 @@
    cursor after it. Before its step the line is empty. */
 .intro-typed { display: inline-block; max-width: calc(var(--typed, 0) * 1ch); overflow: hidden; white-space: nowrap; vertical-align: bottom; }
 .intro[data-step="command"] .intro-command::after { content: ""; display: inline-block; width: 1ch; height: 1.2em; vertical-align: text-bottom; background: var(--ink); }
+
+/* From the face on, the editor gives way to the stage. */
+.intro-code, .intro-status, .intro-command { transition: opacity .3s ease; }
+.intro:is([data-step="face"], [data-step="eye"], [data-step="iris"], [data-step="desk"]) :is(.intro-code, .intro-status, .intro-command) { opacity: 0; }
