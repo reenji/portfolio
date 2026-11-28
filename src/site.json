@@ -28,7 +28,8 @@
         },
         "prompt": {
           "label": "Digite um comando",
-          "placeholder": "digite help e aperte Enter"
+          "placeholder": "digite help e aperte Enter",
+          "shown": "{command}: resposta mostrada no terminal"
         },
         "whoami": {
           "about": "sobre mim"
@@ -139,7 +140,8 @@
         },
         "prompt": {
           "label": "Type a command",
-          "placeholder": "type help and press Enter"
+          "placeholder": "type help and press Enter",
+          "shown": "{command}: answer shown in the terminal"
         },
         "whoami": {
           "about": "about me"

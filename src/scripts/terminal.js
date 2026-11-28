@@ -84,6 +84,13 @@ export function setupTerminal() {
   // The answer each command shows: its section, or none for the commands that act instead.
   const answerFor = ({ id, arg }) => byId.get(id === 'cat' ? `cat-${arg}` : id);
 
+  // Tells screen readers what a command did, through one polite live region that starts empty (a
+  // region added already filled is often not read).
+  const announcer = form?.querySelector('[data-announce]');
+  const say = (text) => {
+    if (announcer) announcer.textContent = text;
+  };
+
   // Prints a command that did not run: its line, as typed, and an error under it with help one
   // click away. Built from text nodes: what was typed is never read as HTML.
   const prompt = transcript.querySelector('.cmd-prompt')?.textContent ?? '';
@@ -104,7 +111,6 @@ export function setupTerminal() {
     line.append(promptText, ' ', typed);
     const message = document.createElement('p');
     message.className = 'cmd-error';
-    message.setAttribute('role', 'status');
     templates[error].split(/(\{word\}|\{help\})/).forEach((part) => {
       if (part === '{word}') message.append(word);
       else if (part === '{help}') {
@@ -119,6 +125,7 @@ export function setupTerminal() {
     });
     block.append(line, message);
     transcript.append(block);
+    say(message.textContent);
     block.scrollIntoView({ block: 'end' });
   };
 
@@ -147,6 +154,7 @@ export function setupTerminal() {
     const section = answerFor(command);
     if (!section) return;
     show(section);
+    say((form?.dataset.shown ?? '').replace('{command}', text.trim()));
     if (matchMedia(REDUCE).matches) announce('idle');
     else type(section);
   };

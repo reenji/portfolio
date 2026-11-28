@@ -9,10 +9,12 @@ const { lang } = Astro.props as { lang: Locale };
 const { prompt: copy, errors } = copyFor(lang).terminal;
 ---
 
-<form class="prompt" data-prompt data-error-unknown={errors.unknown} data-error-missing={errors.missing} data-error-bad={errors.bad}>
+<form class="prompt" data-prompt data-error-unknown={errors.unknown} data-error-missing={errors.missing} data-error-bad={errors.bad} data-shown={copy.shown}>
   <label class="prompt-label" for="prompt-input"><span class="cmd-prompt" translate="no">{person.name}@dev ~</span> <span class="sr-only">{copy.label}</span></label>
   <span class="prompt-field">
     <input id="prompt-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder={copy.placeholder} />
     <span class="prompt-cursor" aria-hidden="true"></span>
   </span>
+  <!-- What each command did, for screen readers: empty until a command runs. -->
+  <p class="sr-only" data-announce aria-live="polite"></p>
 </form>
