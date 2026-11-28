@@ -15,6 +15,21 @@ export const picture = (page) => page.evaluate(() => {
   return { inked, print: `${width}x${height}:${print}` };
 });
 
+// Whether the still face shows, and the page's script errors.
+const fallback = async (open, desktop, url, init) => {
+  const page = await open(desktop);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.addInitScript(init);
+  await page.goto(url);
+  await page.waitForTimeout(300);
+  const still = await page.evaluate(() => {
+    const image = document.querySelector('.face-still');
+    return { shown: getComputedStyle(image).visibility === 'visible' && Number(getComputedStyle(image).opacity) === 1, drawn: document.querySelector('.face').classList.contains('is-drawn') };
+  });
+  return { ...still, errors };
+};
+
 // The face drawn in characters on its canvas, by the page script.
 export default async function face({ base, open, desktop }) {
   const page = await open(desktop);
@@ -64,4 +79,10 @@ export default async function face({ base, open, desktop }) {
   await calm.waitForFunction(() => document.querySelector('.face').classList.contains('is-drawn'));
   assert.ok((await picture(calm)).inked > 1000, 'With reduced motion the face is drawn');
   assert.equal(await changes(calm), false, 'With reduced motion the face stays still');
+
+  // A canvas that cannot draw (getContext gives null) leaves the still face, without an error.
+  const blind = await fallback(open, desktop, `${base}/`, () => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  assert.deepEqual(blind, { shown: true, drawn: false, errors: [] }, 'Without a canvas the still face stays, with no error');
 }
