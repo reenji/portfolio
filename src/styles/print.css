@@ -1,0 +1,12 @@
+/* Print and save as PDF: the whole page, still, dark on white. Loaded last, so these rules win
+   over the screen ones in every other stylesheet. */
+@media print {
+  /* Paper is white whatever the theme on screen: print with the light tokens. */
+  :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
+  .topbar, .skip-link, body::after { display: none; }
+  .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .skill, .log-row { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */
+  .btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+}
