@@ -10,6 +10,16 @@ const RAMP = '.,:;-=+*#@';
 const BREATH_MS = 4000;
 const FRAME_MS = 66;
 
+// What the eye is doing, for the rest of the desk (the status bar reads it): tracking, blinking
+// or still. It only announces a change.
+const STILL_AFTER_MS = 3000;
+let faceState = 'still';
+function announceFace(state) {
+  if (state === faceState) return;
+  faceState = state;
+  document.dispatchEvent(new CustomEvent('face:state', { detail: { state } }));
+}
+
 // The readouts beside the eye: where the cursor is in the window, from 0 to 1.
 function setupReadouts(figure) {
   const x = figure.querySelector('[data-readout="x"]');
@@ -42,9 +52,13 @@ function setupReadouts(figure) {
     line.setAttribute('y2', String(pointer.clientY));
     overlay.classList.add('is-on');
   };
+  let resting = 0;
   addEventListener('pointermove', (event) => {
     pointer = event;
     if (!queued) queued = requestAnimationFrame(write);
+    announceFace('tracking');
+    clearTimeout(resting);
+    resting = setTimeout(() => announceFace('still'), STILL_AFTER_MS);
   }, { passive: true });
 }
 
