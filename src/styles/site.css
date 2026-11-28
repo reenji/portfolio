@@ -93,8 +93,6 @@ html:not(.js) .theme-toggle { display: none; }
 
 /* About: the text lights up word by word as it scrolls into view */
 .about-text { max-width: 30ch; margin: 0; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.16; letter-spacing: -.035em; }
-.about-text .w { color: var(--trace); transition: color .25s ease; }
-.about-text .w.is-on { color: var(--ink); }
 
 .skills-section { padding-top: 0; }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px 24px; }
@@ -198,7 +196,6 @@ html:not(.js) .theme-toggle { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .about-text .w { color: var(--ink); }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
@@ -207,7 +204,6 @@ html:not(.js) .theme-toggle { display: none; }
   /* Paper is white whatever the theme on screen: print with the light tokens. */
   :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
   .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .about-text .w { color: var(--ink); transition: none; }
   .skill, .log-row, #sobre { break-inside: avoid; }
   h2 { break-after: avoid; }
   /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */

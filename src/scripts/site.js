@@ -146,46 +146,11 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-// "About me" lights up word by word: it starts as the text enters from the bottom and is done
-// when its end reaches 70% of the screen height.
-function setupScrub() {
-  const paragraph = document.querySelector('[data-scrub]');
-  if (!paragraph) return;
-  const words = paragraph.textContent.trim().split(/\s+/).map((word) => {
-    const span = document.createElement('span');
-    span.className = 'w';
-    span.textContent = word;
-    return span;
-  });
-  paragraph.replaceChildren(...words.flatMap((span, index) => (index ? [' ', span] : [span])));
-  if (reduceMotion) {
-    words.forEach((span) => span.classList.add('is-on'));
-    return;
-  }
-  let queued = false;
-  const paint = () => {
-    queued = false;
-    const box = paragraph.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (innerHeight * 0.9 - box.top) / (box.height + innerHeight * 0.2)));
-    const lit = Math.round(progress * words.length);
-    words.forEach((span, index) => span.classList.toggle('is-on', index < lit));
-  };
-  const schedule = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(paint);
-  };
-  paint();
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-}
-
 // .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
 setupLanguage();
 setupNotFound();
 splitTitles();
-setupScrub();
 requestAnimationFrame(() => {
   root.classList.add('is-ready');
   setupIris();
