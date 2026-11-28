@@ -79,19 +79,13 @@
         "status": "aberto a propostas",
         "role": "Desenvolvedor de software",
         "intro": "Construo apps com IA e realidade aumentada, junto com o backend que eles usam. Meu projeto principal é o Jarvis, um assistente de IA para desktop que já tem cinco versões publicadas.",
-        "works": "Ver trabalhos",
-        "cv": "Baixar currículo (PDF)",
-        "contact": "Falar comigo",
         "eye": "Olho cuja íris é desenhada com o histórico do Git deste site",
         "caption": "Cada traço é um arquivo alterado num dos {commits} commits deste repositório, de {first} a {last}. Quanto maior o traço, maior a mudança."
       },
       "about": {
-        "title": "Sobre mim",
         "text": "Entre outubro e novembro de 2026, levei o Jarvis da versão 0.1.0 à 0.3.2. No caminho, ele ganhou um site em português e inglês e uma plataforma de contas e pagamentos com Stripe e Pix."
       },
       "skills": {
-        "title": "Skills e ferramentas",
-        "note": "Usadas nos projetos desta página",
         "groups": [
           { "id": "linguagens", "title": "Linguagens", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
           { "id": "web", "title": "Web", "items": ["Astro", "HTML e CSS", "Acessibilidade", "Sites em português e inglês"] },
@@ -187,19 +181,13 @@
         "status": "open to offers",
         "role": "Software developer",
         "intro": "I build AI and augmented reality apps, along with the backend they run on. My main project is Jarvis, a desktop AI assistant that has shipped five versions so far.",
-        "works": "See my work",
-        "cv": "Download résumé (PDF)",
-        "contact": "Get in touch",
         "eye": "An eye whose iris is drawn from this site's Git history",
         "caption": "Each stroke is a file changed in one of this repository's {commits} commits, from {first} to {last}. The longer the stroke, the bigger the change."
       },
       "about": {
-        "title": "About me",
         "text": "Between October and November 2026, I took Jarvis from version 0.1.0 to 0.3.2. Along the way it got a site in Portuguese and English, and an accounts and payments platform with Stripe and Pix."
       },
       "skills": {
-        "title": "Skills and tools",
-        "note": "Used in the projects on this page",
         "groups": [
           { "id": "linguagens", "title": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
           { "id": "web", "title": "Web", "items": ["Astro", "HTML and CSS", "Accessibility", "Sites in Portuguese and English"] },
