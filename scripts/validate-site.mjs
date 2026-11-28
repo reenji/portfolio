@@ -6,6 +6,7 @@ import checkFace from './smoke/face.mjs';
 import checkFonts from './smoke/fonts.mjs';
 import { locales, pages, slugs } from './smoke/helpers.mjs';
 import checkInline from './smoke/inline.mjs';
+import checkIntro from './smoke/intro.mjs';
 import checkIris from './smoke/iris.mjs';
 import checkLinks from './smoke/links.mjs';
 import checkPages from './smoke/pages.mjs';
@@ -18,8 +19,9 @@ checkIris();
 checkProjects();
 checkTerminal();
 checkFace();
+checkIntro();
 const anchors = checkLinks();
 checkInline();
 checkFonts();
 
-console.log(`Site smoke tests passed: ${pages.length} pages in ${locales.length} languages, ${slugs.length} projects, ${anchors} in-page anchors, the iris, the terminal's answers, the face, the CSP hash and the fonts.`);
+console.log(`Site smoke tests passed: ${pages.length} pages in ${locales.length} languages, ${slugs.length} projects, ${anchors} in-page anchors, the iris, the terminal's answers, the face, the opening, the CSP hash and the fonts.`);

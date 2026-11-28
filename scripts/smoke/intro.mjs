@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { decodeHtml, locales, page, read } from './helpers.mjs';
+
+// How many lines of src/lib/iris.js the opening's editor shows.
+export const INTRO_LINES = 24;
+
+// The opening: an editor with this repository's own iris.js, hidden until the page script runs
+// it, and hidden from screen readers, who get the page itself.
+export default function checkIntro() {
+  const source = read(resolve('src', 'lib', 'iris.js')).split('\n').slice(0, INTRO_LINES);
+  for (const { lang } of locales) {
+    const home = page(lang, '/').html;
+    const intro = home.match(/<div\b(?=[^>]*\bclass="intro")(?=[^>]*\bdata-intro\b)(?=[^>]*\baria-hidden="true")(?=[^>]*\bhidden\b)[^>]*>[\s\S]*?<!-- \/intro -->/)?.[0];
+    assert.ok(intro, `${lang} home has the hidden opening`);
+    const rows = [...intro.matchAll(/<li class="intro-line"><span class="intro-number">(\d+)<\/span><code>([\s\S]*?)<\/code><\/li>/g)];
+    assert.equal(rows.length, INTRO_LINES, `${lang} opening shows the first ${INTRO_LINES} lines of iris.js`);
+    rows.forEach(([, number, code], index) => {
+      assert.equal(Number(number), index + 1, `${lang} opening numbers line ${index + 1}`);
+      assert.equal(decodeHtml(code.replace(/<[^>]+>/g, '')), source[index], `${lang} opening shows line ${index + 1} as written`);
+    });
+  }
+}
