@@ -1,0 +1,10 @@
+/* The desk: the terminal portfolio's own pieces, on the tokens in tokens.css. Order: top bar. */
+
+/* ---------- top bar: the frame's top edge, with the name on the left and the tools on the right ---------- */
+.topbar { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; padding: 0 var(--pad); border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 400 var(--t-1)/1 var(--mono); }
+.topbar-name { font: 600 var(--t-2)/1 var(--sans); letter-spacing: -.01em; }
+.topbar-tools { display: flex; align-items: center; gap: 20px; }
+.topbar-github { color: var(--muted); transition: color .2s ease; }
+.topbar-github:hover, .topbar-github:focus-visible { color: var(--ink); }
+.topbar .lang { gap: 12px; }
+.topbar .theme-toggle { margin: 0 -8px 0 0; }
