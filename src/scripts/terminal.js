@@ -91,11 +91,27 @@ export function setupTerminal() {
     else type(section);
   };
 
+  // What was typed, oldest first; place is where up and down are in it (its length: the new line).
+  const history = [];
+  let place = 0;
+
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const text = input.value;
     input.value = '';
-    if (text.trim()) run(text);
+    if (!text.trim()) return;
+    history.push(text);
+    place = history.length;
+    run(text);
+  });
+
+  // Up and down walk the history, as in a shell; past the newest the line is empty again.
+  input?.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    if (!history.length) return;
+    event.preventDefault();
+    place = Math.max(0, Math.min(history.length, place + (event.key === 'ArrowUp' ? -1 : 1)));
+    input.value = history[place] ?? '';
   });
 
   reset();
