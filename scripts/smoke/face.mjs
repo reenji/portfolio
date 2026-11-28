@@ -16,7 +16,7 @@ export default function checkFace() {
     const still = figure.match(/<img\b[^>]*\bclass="face-still"[^>]*>/)?.[0];
     assert.equal(attribute(still ?? '', /<img\b[^>]*>/, 'src'), '/rosto.svg', `${lang} face has the still image`);
     assert.ok(attribute(still ?? '', /<img\b[^>]*>/, 'alt'), `${lang} still face has alt text`);
-    if (lang === 'pt-BR') {
+    {
       const copy = site.locales[lang].face;
       assert.equal(attribute(still, /<img\b[^>]*>/, 'alt'), copy.alt, `${lang} still face describes itself`);
       assert.equal(decodeHtml(figure.match(/<figcaption class="face-caption">([\s\S]*?)<\/figcaption>/)?.[1] ?? '').trim(), copy.caption, `${lang} face has its caption`);

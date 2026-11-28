@@ -192,6 +192,10 @@
         "projects": "projects",
         "releases": "published versions"
       },
+      "face": {
+        "alt": "reenji's face drawn in dots of light, from the forehead to the tip of the nose",
+        "caption": "the face, in dots taken from a photo"
+      },
       "desk": {
         "terminal": "Terminal session",
         "panel": "Commit panel"
