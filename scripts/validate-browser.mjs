@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { desktop, overflowPast, root, serve, site, slugs, startBrowser } from './browser/harness.mjs';
+import desk from './browser/desk.mjs';
 import landing from './browser/landing.mjs';
 import language from './browser/language.mjs';
 import notFound from './browser/notfound.mjs';
@@ -28,6 +29,7 @@ try {
   await theme(ctx);
   await type(ctx);
   await topbar(ctx);
+  await desk(ctx);
   await language(ctx);
   await opening(ctx);
   await project(ctx);
