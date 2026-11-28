@@ -100,18 +100,6 @@
           { "id": "infra", "title": "Infra e testes", "items": ["Cloudflare Pages", "GitHub Actions", "Docker e Nginx", "Playwright"] }
         ]
       },
-      "contact": {
-        "title": "Contato",
-        "heading": "Vamos conversar?",
-        "email": "E-mail",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "cv": "Currículo",
-        "cvLink": "PDF"
-      },
-      "footer": {
-        "builtWith": "Feito com Astro"
-      },
       "project": {
         "back": "Voltar para trabalhos",
         "year": "Ano",
@@ -219,18 +207,6 @@
           { "id": "ia", "title": "AI", "items": ["Gemini Live", "Gemini API"] },
           { "id": "infra", "title": "Infrastructure and testing", "items": ["Cloudflare Pages", "GitHub Actions", "Docker and Nginx", "Playwright"] }
         ]
-      },
-      "contact": {
-        "title": "Contact",
-        "heading": "Let's talk",
-        "email": "Email",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "cv": "Résumé",
-        "cvLink": "PDF"
-      },
-      "footer": {
-        "builtWith": "Built with Astro"
       },
       "project": {
         "back": "Back to work",

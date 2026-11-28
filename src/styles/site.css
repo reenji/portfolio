@@ -1,4 +1,4 @@
-/* Portfolio styles. Order: base, language and theme, hero and iris, sections, project pages, contact,
+/* Portfolio styles. Order: base, language and theme, hero and iris, sections, project pages,
    404, narrow screens, motion. The tokens live in tokens.css. No inline styles anywhere: the CSP
    forbids them, so delays come from data attributes and per-letter indexes are set from script
    (CSSOM). */
@@ -133,19 +133,6 @@ html:not(.js) .theme-toggle { display: none; }
 .log-date code { color: var(--ink); font: 500 14px var(--mono); }
 .log-text { margin: 2px 0 0; }
 
-/* ---------- contact: a dark block with the name across the bottom ---------- */
-.contact { position: relative; overflow: hidden; padding: clamp(112px, 14vw, 200px) var(--pad) 0; border-top: 1px solid var(--line); color: var(--ink); }
-.contact-title { margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(56px, 10vw, 168px); font-weight: 600; line-height: .9; letter-spacing: -.06em; }
-.contact-main { display: inline-block; margin-bottom: clamp(48px, 6vw, 80px); color: var(--muted); font-size: clamp(24px, 3.4vw, 54px); font-weight: 500; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .16em; overflow-wrap: anywhere; transition: color .3s ease, text-decoration-color .3s ease; }
-.contact-main:hover { color: var(--ink); text-decoration-color: var(--ink); }
-.contact-links { max-width: 760px; margin: 0; padding: 0; list-style: none; }
-.contact-links li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
-.contact-links li:last-child { border-bottom: 1px solid var(--line); }
-.contact-links span { color: var(--muted); }
-.contact-links .link { text-decoration-color: var(--trace); }
-.wordmark { margin: clamp(72px, 10vw, 140px) 0 0 -.03em; color: var(--line); font-size: 31vw; font-weight: 700; line-height: .74; letter-spacing: -.075em; white-space: nowrap; user-select: none; }
-.legal { position: absolute; inset: auto var(--pad) 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--muted); font-size: 14px; }
-
 /* ---------- 404 ---------- */
 .not-found { display: grid; align-content: center; justify-items: start; min-height: 100svh; padding: 96px var(--pad); }
 .not-found svg { width: clamp(160px, 22vw, 260px); height: auto; color: var(--ink); }
@@ -221,14 +208,10 @@ html:not(.js) .theme-toggle { display: none; }
   :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
   .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
   .about-text .w { color: var(--ink); transition: none; }
-  .skill, .log-row, #sobre, .contact { break-inside: avoid; }
+  .skill, .log-row, #sobre { break-inside: avoid; }
   h2 { break-after: avoid; }
   /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */
   .btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-  .contact { background: none; color: var(--ink); }
-  .contact-main { color: var(--ink); }
-  .contact-links span { color: var(--muted); }
-  .legal { position: static; margin: 48px 0 0; color: var(--muted); }
 }
 
 /* Numbers keep their width while they count. The font shorthand resets this, so the counters
