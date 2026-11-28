@@ -21,6 +21,11 @@
         "light": "Tema claro"
       },
       "terminal": {
+        "errors": {
+          "unknown": "comando não encontrado: {word}. Digite {help} para ver os comandos.",
+          "missing": "{word}: falta um argumento. Digite {help} para ver como usar.",
+          "bad": "argumento inválido: {word}. Digite {help} para ver as opções."
+        },
         "prompt": {
           "label": "Digite um comando",
           "placeholder": "digite help e aperte Enter"

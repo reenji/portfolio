@@ -192,4 +192,14 @@ export default async function terminal({ base, open, site, slugs, desktop }) {
   assert.deepEqual([missing.echo, missing.message.includes('cat'), missing.help], ['cat', true, true], 'A missing argument prints an error');
   const bad = await error('lang fr');
   assert.deepEqual([bad.echo, bad.message.includes('fr'), bad.help], ['lang fr', true, true], 'A wrong argument prints an error');
+
+  // The errors speak the page's language.
+  for (const [path, lang] of [['/', 'pt-BR']]) {
+    const copy = site.locales[lang].terminal.errors;
+    await page.goto(base + path);
+    const fill = (template, word) => template.replace('{word}', word).replace('{help}', 'help');
+    assert.equal((await error('vim')).message, fill(copy.unknown, 'vim'), `${lang} unknown command error`);
+    assert.equal((await error('cat')).message, fill(copy.missing, 'cat'), `${lang} missing argument error`);
+    assert.equal((await error('tema azul')).message, fill(copy.bad, 'azul'), `${lang} wrong argument error`);
+  }
 }

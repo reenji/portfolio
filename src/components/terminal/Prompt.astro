@@ -4,12 +4,12 @@ import type { Locale } from "../../i18n/paths";
 
 // The prompt that closes the terminal: the same prompt as every command line, then a field to type
 // a command. The page script runs what is typed; without it the field has nothing to do, so it is
-// hidden (terminal.css).
+// hidden (terminal.css). The error lines the script prints come from here, in the page's language.
 const { lang } = Astro.props as { lang: Locale };
-const copy = copyFor(lang).terminal.prompt;
+const { prompt: copy, errors } = copyFor(lang).terminal;
 ---
 
-<form class="prompt" data-prompt>
+<form class="prompt" data-prompt data-error-unknown={errors.unknown} data-error-missing={errors.missing} data-error-bad={errors.bad}>
   <label class="prompt-label" for="prompt-input"><span class="cmd-prompt" translate="no">{person.name}@dev ~</span> <span class="sr-only">{copy.label}</span></label>
   <span class="prompt-field">
     <input id="prompt-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder={copy.placeholder} />
