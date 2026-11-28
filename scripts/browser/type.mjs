@@ -28,4 +28,11 @@ export default async function type({ base, open, desktop }) {
   // The type scale: --t-1 to --t-6 are 13, 15, 18, 24, 40 and 72 px.
   const scale = await page.evaluate(() => [1, 2, 3, 4, 5, 6].map((step) => getComputedStyle(document.documentElement).getPropertyValue(`--t-${step}`).trim()));
   assert.deepEqual(scale, ['13px', '15px', '18px', '24px', '40px', '72px'], 'The type scale has six steps');
+
+  // Every number on the page keeps its width while it counts: the commit counter, the project
+  // years and the history dates.
+  await page.goto(`${base}/`);
+  for (const selector of ['[data-count]', '.work-meta']) {
+    assert.equal(await page.evaluate((css) => getComputedStyle(document.querySelector(css)).fontVariantNumeric, selector), 'tabular-nums', `${selector} uses tabular numbers`);
+  }
 }

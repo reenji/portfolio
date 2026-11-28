@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 /* scroll-padding-top keeps anchor targets and focused elements clear of the fixed navigation. */
 html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font: 400 var(--t-2)/1.6 var(--mono); -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font: 400 var(--t-2)/1.6 var(--mono); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 img, svg { display: block; }
@@ -87,7 +87,7 @@ html:not(.js) .theme-toggle { display: none; }
 .iris-eye.is-blinking .iris-blink { animation: blink .36s ease-in-out; }
 @keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(.03); } }
 .eye-caption { max-width: 50ch; margin: 6px auto 0; color: var(--muted); text-align: center; font: 400 var(--t-1)/1.6 var(--mono); }
-.eye-caption b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.eye-caption b { color: var(--ink); font-weight: 500; }
 
 /* ---------- technologies band ---------- */
 .marquee { position: relative; overflow: hidden; padding: clamp(18px, 2.4vw, 30px) 0; border-block: 1px solid var(--line); }
@@ -159,7 +159,7 @@ html:not(.js) .theme-toggle { display: none; }
 .log-row::before { content: ""; position: absolute; top: 20px; bottom: -6px; left: 6px; width: 2px; background: var(--ink); }
 .log-row:last-child::before { display: none; }
 .log-dot { position: absolute; top: 6px; left: 0; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); }
-.log-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.log-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; color: var(--muted); font-size: 14px; }
 .log-date code { color: var(--ink); font: 500 14px var(--mono); }
 .log-text { margin: 2px 0 0; }
 
@@ -286,3 +286,7 @@ html:not(.js) .theme-toggle { display: none; }
   .contact-links span { color: var(--muted); }
   .legal { position: static; margin: 48px 0 0; color: var(--muted); }
 }
+
+/* Numbers keep their width while they count. The font shorthand resets this, so the counters
+   are named here too, at the end of the file. */
+[data-count], .work-meta, .log-date { font-variant-numeric: tabular-nums; }
