@@ -103,3 +103,11 @@ html:not(.js) .prompt { display: none; }
 @media (min-width: 900px) {
   .cmd, .cmd-echo { scroll-margin-top: 16px; }
 }
+
+/* On the desk the prompt stays at the foot of the terminal area while the transcript scrolls
+   under it, so there is always a field to type in. */
+@media (min-width: 900px) {
+  .prompt { position: sticky; bottom: 0; z-index: 1; padding-top: 12px; padding-bottom: 16px; border-top: 1px solid var(--line); background: var(--bg); }
+  /* A link focused near the foot of the area is scrolled clear of the prompt. */
+  .terminal { scroll-padding-bottom: 72px; }
+}
