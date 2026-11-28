@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 
-// Printing, or saving as PDF, gives the whole page, parts not yet scrolled to included. Browsers
-// leave dark backgrounds out of print by default, so the contact text has to print dark.
+// Printing, or saving as PDF, gives the whole transcript: the terminal area stops scrolling inside
+// and grows to its content, every answer prints, dark on white, and the top bar is left out.
+// Browsers leave dark backgrounds out of print by default, so nothing may rely on one.
 export default async function print({ base, open, desktop }) {
   const page = await open(desktop);
   await page.goto(`${base}/`);
@@ -14,19 +15,19 @@ export default async function print({ base, open, desktop }) {
       }
       return true;
     };
-    const ink = (element) => getComputedStyle(element).color === 'rgb(23, 23, 23)';
+    const ink = (element) => Boolean(element) && getComputedStyle(element).color === 'rgb(23, 23, 23)';
+    const terminal = document.querySelector('#terminal');
     return {
-      works: [...document.querySelectorAll('.work')].every(opaque),
-      skills: [...document.querySelectorAll('.skill')].every(opaque),
-      about: [...document.querySelectorAll('.about-text .w')].every(ink),
-      contact: opaque(document.querySelector('.contact-title')) && ink(document.querySelector('.contact-title')) && ink(document.querySelector('.contact-main')),
-      button: ink(document.querySelector('.hero .btn')),
-      controls: getComputedStyle(document.querySelector('.marquee-toggle')).display === 'none',
+      whole: getComputedStyle(terminal).overflowY === 'visible' && terminal.scrollHeight <= terminal.clientHeight + 1,
+      answers: [...document.querySelectorAll('#terminal .cmd')].every(opaque),
+      dark: ink(document.querySelector('.whoami-name')) && ink(document.querySelector('.whoami-about')) && ink(document.querySelector('.cmd-input')) && ink(document.querySelector('#cmd-links a')),
+      paper: getComputedStyle(document.body).backgroundColor === 'rgb(250, 250, 248)' || getComputedStyle(document.body).backgroundColor === 'rgb(255, 255, 255)',
+      topbar: getComputedStyle(document.querySelector('[data-topbar]')).display === 'none',
     };
   });
   assert.deepEqual(
     inPrint,
-    { works: true, skills: true, about: true, contact: true, button: true, controls: true },
-    'Printing shows the work, the skills, the whole about text, a dark contact and button, and no pause button',
+    { whole: true, answers: true, dark: true, paper: true, topbar: true },
+    'Printing shows the whole transcript, dark on white, without the top bar',
   );
 }
