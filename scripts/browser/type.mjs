@@ -9,6 +9,15 @@ export default async function type({ base, open, desktop }) {
     assert.match(family, /^"?Geist Mono"?,/, `${path} body text is in Geist Mono`);
   }
 
+  // Geist Sans is kept for the name and the project titles; every other heading is mono.
+  const familyOf = (target, selector) => target.evaluate((css) => getComputedStyle(document.querySelector(css)).fontFamily, selector);
+  await page.goto(`${base}/`);
+  for (const selector of ['.nav-brand', '.name', '.work-title']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
+  assert.match(await familyOf(page, '.h2'), /^"?Geist Mono"?,/, 'Section headings are in Geist Mono');
+  await page.goto(`${base}/projetos/jarvis/`);
+  assert.match(await familyOf(page, '.case-title'), /^"?Geist"?,/, 'The project title is in Geist Sans');
+  assert.match(await familyOf(page, '.case-section h2'), /^"?Geist Mono"?,/, 'Project section headings are in Geist Mono');
+
   // 15 px on the desk, 14 px below 900 px wide, where the desk becomes a scrolling session.
   const size = (target) => target.evaluate(() => getComputedStyle(document.body).fontSize);
   assert.equal(await size(page), '15px', 'Body text is 15 px on the desk');
