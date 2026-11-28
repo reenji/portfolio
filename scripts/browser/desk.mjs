@@ -56,7 +56,6 @@ export default async function desk({ base, open, site, desktop }) {
   for (const [path, lang] of [['/', 'pt-BR'], ['/en/', 'en']]) {
     await wide.goto(base + path);
     assert.equal(await wide.locator('#terminal-title').textContent(), site.locales[lang].desk.terminal, `${lang} terminal is named`);
-    if (lang === 'en') continue;
     assert.equal(await wide.getAttribute('section.panel', 'aria-labelledby'), 'panel-title', `${lang} panel points to its name`);
     assert.equal(await wide.locator('#panel-title').textContent(), site.locales[lang].desk.panel, `${lang} panel is named`);
   }
