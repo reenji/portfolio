@@ -45,18 +45,32 @@ export function setupFace() {
     figure.classList.add('is-drawn');
   };
 
+  // It only moves while it is seen: on screen, in a visible tab.
   let last = 0;
+  let onScreen = true;
+  let running = 0;
+  const seen = () => onScreen && document.visibilityState !== 'hidden';
   const frame = (time) => {
+    running = 0;
+    if (!seen()) return;
     if (time - last >= FRAME_MS) {
       last = time;
       draw(time);
     }
-    requestAnimationFrame(frame);
+    running = requestAnimationFrame(frame);
+  };
+  const play = () => {
+    if (!running && seen()) running = requestAnimationFrame(frame);
   };
 
   fit();
   draw();
-  requestAnimationFrame(frame);
+  play();
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    play();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', play);
   // A new size (window, layout, rotation) redraws at that size.
   new ResizeObserver(() => {
     fit();
