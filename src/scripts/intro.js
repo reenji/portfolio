@@ -105,8 +105,16 @@ export function setupIntro() {
     },
   };
 
+  // A key, a click, a tap or a scroll skips to the desk. Tab is left alone: it moves the focus.
+  const skipOnKey = (event) => {
+    if (event.key === 'Tab' || event.key === 'Shift') return;
+    end();
+  };
+  const skips = [['keydown', skipOnKey], ['pointerdown', () => end()], ['wheel', () => end()], ['touchstart', () => end()]];
+
   const end = () => {
     timers.forEach(clearTimeout);
+    skips.forEach(([type, listener]) => removeEventListener(type, listener, true));
     stage.replaceChildren();
     intro.hidden = true;
     intro.classList.remove('is-leaving');
@@ -114,6 +122,7 @@ export function setupIntro() {
   };
 
   intro.hidden = false;
+  skips.forEach(([type, listener]) => addEventListener(type, listener, { capture: true, passive: true }));
   for (const step of INTRO_STEPS) {
     timers.push(setTimeout(() => {
       intro.dataset.step = step.id;
