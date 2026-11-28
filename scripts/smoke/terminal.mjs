@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { decodeHtml, locales, page, site, slugs, text } from './helpers.mjs';
+import { join } from 'node:path';
+import { attribute, decodeHtml, locales, page, read, site, slugs, text } from './helpers.mjs';
 
 // One command's output on the home: section.cmd#cmd-<id>, up to its closing tag.
 export function command(html, id) {
@@ -43,5 +44,24 @@ export default function checkTerminal() {
     for (const copy of [name, ui.hero.role, ui.hero.intro, ui.about.text]) assert.ok(whoami.includes(copy), `${lang} whoami prints: ${copy}`);
     // The "about me" text comes under a comment line, as in a shell script.
     assert.ok(whoami.includes(`# ${ui.terminal.whoami.about} ${ui.about.text}`), `${lang} whoami puts the about text under its comment`);
+  }
+
+  // fetch: the git numbers behind the iris, then the projects and their published versions, each
+  // a key and its value. No made-up numbers: they match the iris and the project files.
+  for (const { lang, folder } of locales) {
+    const home = page(lang, '/').html;
+    const fetch = command(home, 'fetch');
+    const value = (key) => fetch.match(new RegExp(`<div class="fetch-row" data-key="${key}">\\s*<dt>[^<]+</dt>\\s*<dd>([\\s\\S]*?)</dd>`))?.[1];
+    const svg = home.match(/<svg\b[^>]*\bdata-iris\b[^>]*>/)[0];
+    assert.equal(Number(value('commits')), Number(attribute(svg, /<svg\b[^>]*>/, 'data-commits')), `${lang} fetch counts the commits the iris draws`);
+    assert.equal(Number(value('changes')), Number(attribute(svg, /<svg\b[^>]*>/, 'data-changes')), `${lang} fetch counts the changes the iris draws`);
+    const dates = ['first', 'last'].map((key) => value(key)?.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/)?.[1]);
+    assert.ok(dates[0] && dates[1] && dates[0] <= dates[1], `${lang} fetch shows the first and last commit dates, in order (${dates})`);
+    assert.equal(Number(value('projects')), slugs.length, `${lang} fetch counts the projects`);
+    const releases = slugs.reduce((total, slug) => {
+      const head = read(join('src', 'content', 'projects', folder, `${slug}.md`)).match(/^---\n([\s\S]*?)\n---/)[1];
+      return total + (head.match(/\bversion:\s*\S/g) ?? []).length;
+    }, 0);
+    assert.equal(Number(value('releases')), releases, `${lang} fetch counts the published versions in the project files`);
   }
 }
