@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 
 const { lang, project, next } = Astro.props as { lang: Locale; project: Project; next: Project };
 const ui = copyFor(lang);
-const { title, summary, year, status, cover, coverAlt, stack, links, history } = project.data;
+const { title, summary, year, status, cover, coverAlt, coverCredit, stack, links, history } = project.data;
 const { Content } = await render(project.entry);
 ---
 
@@ -67,6 +67,7 @@ const { Content } = await render(project.entry);
       cover && (
         <figure class="case-media frame" data-reveal>
           <img src={cover} alt={coverAlt} decoding="async" fetchpriority="high" />
+          {coverCredit && <figcaption class="cover-credit">{coverCredit}</figcaption>}
         </figure>
       )
     }
