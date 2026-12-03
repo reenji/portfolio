@@ -4,7 +4,9 @@
   /* Paper is white whatever the theme on screen: print with the parchment tokens on white. */
   :root, html[data-theme="escuro"] { color-scheme: light; --bg: #ffffff; --paper: #ffffff; --ink: #2a1c13; --muted: #6a5242; --accent: #7b1e2b; --gold: #7a5a17; --line: #c6ae80; --rule: #8a6a32; --select-bg: #7b1e2b; --select-ink: #ffffff; }
   .topbar, .skip-link, .masthead-nav, body::before, body::after { display: none; }
-  .js.is-ready [data-reveal], .js [data-rise] { opacity: 1; transform: none; transition: none; }
+  /* Paper never waits for an entrance: whatever was still fading in, or mid-transition, prints
+     at once. !important because the motion rules are more specific and carry transitions. */
+  [data-reveal], [data-rise], .iris-pupil, .iris-eye path[data-tone] { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
   .masthead { padding-top: 0; }
   .chapter, .work, .log-row, .ledger, .craft { break-inside: avoid; }
   h2 { break-after: avoid; }

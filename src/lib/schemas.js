@@ -20,6 +20,8 @@ export const projectSchema = z
     // An image under public/projects/, with its description for screen readers.
     cover: z.string().startsWith('/projects/').optional(),
     coverAlt: z.string().optional(),
+    // Who the cover belongs to, shown under it, e.g. "Foto: Rokid" for a maker's product photo.
+    coverCredit: z.string().optional(),
     stack: z.array(z.string()).default([]),
     links: z.array(z.object({ label: z.string().min(1), href: webAddress })).default([]),
     // Newest first. A version, a text, or both. Strict: inside { }, an unquoted comma ends the

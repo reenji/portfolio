@@ -111,6 +111,7 @@ const lastYear = stats.last?.slice(0, 4) ?? "";
               {data.cover ? (
                 <div class="work-cover">
                   <img src={data.cover} alt={data.coverAlt ?? ""} loading="lazy" decoding="async" />
+                  {data.coverCredit && <p class="cover-credit">{data.coverCredit}</p>}
                 </div>
               ) : (
                 <div class="work-cover work-cover-blank" aria-hidden="true">
