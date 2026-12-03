@@ -1,9 +1,0 @@
----
-import { person } from "../../i18n/copy";
-
-// The line that opens each answer of the terminal: the prompt, then the command as typed. It is
-// the answer's heading, so the transcript reads as a list of commands.
-const { id, input } = Astro.props as { id: string; input: string };
----
-
-<h2 class="cmd-line" id={`cmd-${id}-title`}><span class="cmd-prompt" translate="no">{person.name}@dev ~</span> <code class="cmd-input" translate="no">{input}</code></h2>

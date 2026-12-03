@@ -6,7 +6,20 @@
     "linkedin": "",
     "cv": ""
   },
-  "tools": ["TypeScript", "Python", "Astro", "Supabase", "Postgres", "Deno", "Stripe", "Gemini Live", "Cloudflare", "GitHub Actions", "Docker", "Playwright"],
+  "tools": [
+    "TypeScript",
+    "Python",
+    "Astro",
+    "Supabase",
+    "Postgres",
+    "Deno",
+    "Stripe",
+    "Gemini Live",
+    "Cloudflare",
+    "GitHub Actions",
+    "Docker",
+    "Playwright"
+  ],
   "locales": {
     "pt-BR": {
       "meta": {
@@ -18,55 +31,13 @@
         "language": "Idioma"
       },
       "theme": {
-        "light": "Tema claro"
-      },
-      "terminal": {
-        "errors": {
-          "unknown": "comando não encontrado: {word}. Digite {help} para ver os comandos.",
-          "missing": "{word}: falta um argumento. Digite {help} para ver como usar.",
-          "bad": "argumento inválido: {word}. Digite {help} para ver as opções."
-        },
-        "prompt": {
-          "label": "Digite um comando",
-          "placeholder": "digite help e aperte Enter",
-          "shown": "{command}: resposta mostrada no terminal"
-        },
-        "whoami": {
-          "about": "sobre mim"
-        },
-        "projetos": {
-          "count": "{n} projetos",
-          "hint": "abra um com cat projetos/<nome>.md"
-        },
-        "cat": {
-          "year": "ano",
-          "status": "situação",
-          "stack": "stack",
-          "links": "links",
-          "open": "abrir a página do projeto"
-        }
-      },
-      "help": {
-        "help": "esta lista",
-        "whoami": "quem eu sou e o que faço",
-        "fetch": "os números do histórico do Git",
-        "projetos": "a lista de projetos",
-        "cat": "um projeto: resumo, ficha e histórico",
-        "stack": "linguagens e ferramentas",
-        "links": "onde me encontrar",
-        "tema": "troca o tema",
-        "lang": "troca o idioma",
-        "clear": "limpa o terminal"
+        "dark": "Tema escuro"
       },
       "links": {
         "email": "e-mail",
         "github": "github",
         "linkedin": "linkedin",
         "cv": "currículo"
-      },
-      "stack": {
-        "languages": "linguagens: stack --linguagens",
-        "tools": "ferramentas: stack --ferramentas"
       },
       "fetch": {
         "commits": "commits",
@@ -75,18 +46,6 @@
         "last": "último commit",
         "projects": "projetos",
         "releases": "versões publicadas"
-      },
-      "intro": {
-        "skip": "Pular a abertura"
-      },
-      "face": {
-        "alt": "O rosto de reenji desenhado em pontos de luz, da testa à ponta do nariz",
-        "caption": "o rosto, em pontos tirados de uma foto",
-        "pointer": "cursor"
-      },
-      "desk": {
-        "terminal": "Sessão do terminal",
-        "panel": "Painel de commits"
       },
       "topbar": {
         "label": "Atalhos",
@@ -105,11 +64,54 @@
       },
       "skills": {
         "groups": [
-          { "id": "linguagens", "title": "Linguagens", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
-          { "id": "web", "title": "Web", "items": ["Astro", "HTML e CSS", "Acessibilidade", "Sites em português e inglês"] },
-          { "id": "backend", "title": "Backend e dados", "items": ["Supabase e Postgres", "Edge Functions em Deno", "APIs REST com OpenAPI", "Stripe"] },
-          { "id": "ia", "title": "IA", "items": ["Gemini Live", "API do Gemini"] },
-          { "id": "infra", "title": "Infra e testes", "items": ["Cloudflare Pages", "GitHub Actions", "Docker e Nginx", "Playwright"] }
+          {
+            "id": "linguagens",
+            "title": "Linguagens",
+            "items": [
+              "TypeScript",
+              "JavaScript",
+              "Python",
+              "SQL"
+            ]
+          },
+          {
+            "id": "web",
+            "title": "Web",
+            "items": [
+              "Astro",
+              "HTML e CSS",
+              "Acessibilidade",
+              "Sites em português e inglês"
+            ]
+          },
+          {
+            "id": "backend",
+            "title": "Backend e dados",
+            "items": [
+              "Supabase e Postgres",
+              "Edge Functions em Deno",
+              "APIs REST com OpenAPI",
+              "Stripe"
+            ]
+          },
+          {
+            "id": "ia",
+            "title": "IA",
+            "items": [
+              "Gemini Live",
+              "API do Gemini"
+            ]
+          },
+          {
+            "id": "infra",
+            "title": "Infra e testes",
+            "items": [
+              "Cloudflare Pages",
+              "GitHub Actions",
+              "Docker e Nginx",
+              "Playwright"
+            ]
+          }
         ]
       },
       "project": {
@@ -126,6 +128,21 @@
         "title": "Esta página não existe.",
         "description": "O endereço pode ter mudado. Os trabalhos continuam na página inicial.",
         "home": "Voltar ao início"
+      },
+      "home": {
+        "overline": "Portfólio de software",
+        "nav": "Seções",
+        "sections": {
+          "about": "Do autor",
+          "works": "Obras",
+          "ledger": "Registro",
+          "crafts": "Ofícios",
+          "letters": "Correspondência"
+        },
+        "plate": "Gravura",
+        "open": "Ler a obra",
+        "ledgerNote": "Contas tiradas do histórico do Git deste site e das fichas dos projetos.",
+        "colophon": "Composto em Cormorant Garamond, Crimson Pro e Cinzel."
       }
     },
     "en": {
@@ -138,55 +155,13 @@
         "language": "Language"
       },
       "theme": {
-        "light": "Light theme"
-      },
-      "terminal": {
-        "errors": {
-          "unknown": "command not found: {word}. Type {help} to see the commands.",
-          "missing": "{word}: missing argument. Type {help} to see how to use it.",
-          "bad": "invalid argument: {word}. Type {help} to see the options."
-        },
-        "prompt": {
-          "label": "Type a command",
-          "placeholder": "type help and press Enter",
-          "shown": "{command}: answer shown in the terminal"
-        },
-        "whoami": {
-          "about": "about me"
-        },
-        "projetos": {
-          "count": "{n} projects",
-          "hint": "open one with cat projetos/<name>.md"
-        },
-        "cat": {
-          "year": "year",
-          "status": "status",
-          "stack": "stack",
-          "links": "links",
-          "open": "open the project page"
-        }
-      },
-      "help": {
-        "help": "this list",
-        "whoami": "who I am and what I do",
-        "fetch": "the numbers from the Git history",
-        "projetos": "the list of projects",
-        "cat": "one project: summary, facts and history",
-        "stack": "languages and tools",
-        "links": "where to find me",
-        "tema": "switches the theme",
-        "lang": "switches the language",
-        "clear": "clears the terminal"
+        "dark": "Dark theme"
       },
       "links": {
         "email": "email",
         "github": "github",
         "linkedin": "linkedin",
         "cv": "résumé"
-      },
-      "stack": {
-        "languages": "languages: stack --languages",
-        "tools": "tools: stack --tools"
       },
       "fetch": {
         "commits": "commits",
@@ -195,18 +170,6 @@
         "last": "last commit",
         "projects": "projects",
         "releases": "published versions"
-      },
-      "intro": {
-        "skip": "Skip the opening"
-      },
-      "face": {
-        "alt": "reenji's face drawn in dots of light, from the forehead to the tip of the nose",
-        "caption": "the face, in dots taken from a photo",
-        "pointer": "pointer"
-      },
-      "desk": {
-        "terminal": "Terminal session",
-        "panel": "Commit panel"
       },
       "topbar": {
         "label": "Shortcuts",
@@ -225,11 +188,54 @@
       },
       "skills": {
         "groups": [
-          { "id": "linguagens", "title": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL"] },
-          { "id": "web", "title": "Web", "items": ["Astro", "HTML and CSS", "Accessibility", "Sites in Portuguese and English"] },
-          { "id": "backend", "title": "Backend and data", "items": ["Supabase and Postgres", "Deno Edge Functions", "REST APIs with OpenAPI", "Stripe"] },
-          { "id": "ia", "title": "AI", "items": ["Gemini Live", "Gemini API"] },
-          { "id": "infra", "title": "Infrastructure and testing", "items": ["Cloudflare Pages", "GitHub Actions", "Docker and Nginx", "Playwright"] }
+          {
+            "id": "linguagens",
+            "title": "Languages",
+            "items": [
+              "TypeScript",
+              "JavaScript",
+              "Python",
+              "SQL"
+            ]
+          },
+          {
+            "id": "web",
+            "title": "Web",
+            "items": [
+              "Astro",
+              "HTML and CSS",
+              "Accessibility",
+              "Sites in Portuguese and English"
+            ]
+          },
+          {
+            "id": "backend",
+            "title": "Backend and data",
+            "items": [
+              "Supabase and Postgres",
+              "Deno Edge Functions",
+              "REST APIs with OpenAPI",
+              "Stripe"
+            ]
+          },
+          {
+            "id": "ia",
+            "title": "AI",
+            "items": [
+              "Gemini Live",
+              "Gemini API"
+            ]
+          },
+          {
+            "id": "infra",
+            "title": "Infrastructure and testing",
+            "items": [
+              "Cloudflare Pages",
+              "GitHub Actions",
+              "Docker and Nginx",
+              "Playwright"
+            ]
+          }
         ]
       },
       "project": {
@@ -246,6 +252,21 @@
         "title": "This page doesn't exist.",
         "description": "The address may have changed. The work is still on the home page.",
         "home": "Back to home"
+      },
+      "home": {
+        "overline": "A software portfolio",
+        "nav": "Sections",
+        "sections": {
+          "about": "About the author",
+          "works": "Works",
+          "ledger": "The ledger",
+          "crafts": "Crafts",
+          "letters": "Correspondence"
+        },
+        "plate": "Plate",
+        "open": "Read the work",
+        "ledgerNote": "Figures taken from this site’s Git history and the project files.",
+        "colophon": "Set in Cormorant Garamond, Crimson Pro and Cinzel."
       }
     }
   }

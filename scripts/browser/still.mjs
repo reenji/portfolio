@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-// With reduced motion, or without JavaScript, the whole transcript is there at once: every answer
-// opaque, the name still, the about text in the page's ink.
+// With reduced motion, or without JavaScript, the whole broadsheet is there at once: every
+// chapter and plate opaque, the name still, the about text in the page's ink.
 export default async function still({ base, open, desktop }) {
   for (const [label, options] of [['reduced motion', { reducedMotion: 'reduce' }], ['no JavaScript', { javaScriptEnabled: false }]]) {
     const page = await open({ ...desktop, ...options });
@@ -13,16 +13,15 @@ export default async function still({ base, open, desktop }) {
         }
         return true;
       };
-      // Lit text is the page's own ink, whatever the theme.
-      const pageInk = getComputedStyle(document.body).color;
-      const name = document.querySelector('.whoami-name');
+      const name = document.querySelector('.masthead-name');
+      const chapters = [...document.querySelectorAll('.chapter')];
       return {
-        answers: document.querySelectorAll('#terminal .cmd').length > 0 && [...document.querySelectorAll('#terminal .cmd')].every(opaque),
+        chapters: chapters.length === 5 && chapters.every((chapter) => [...chapter.querySelectorAll('[data-reveal]')].every(opaque)),
         name: Boolean(name) && opaque(name) && getComputedStyle(name).transform === 'none',
-        projects: [...document.querySelectorAll('#cmd-projetos .ls-row')].every(opaque),
-        about: Boolean(document.querySelector('.whoami-about')) && getComputedStyle(document.querySelector('.whoami-about')).color === pageInk,
+        works: [...document.querySelectorAll('.work')].every(opaque),
+        about: getComputedStyle(document.querySelector('.about-intro')).color === getComputedStyle(document.body).color,
       };
     });
-    assert.deepEqual(shown, { answers: true, name: true, projects: true, about: true }, `With ${label} every answer, the name, the projects and the about text show at once`);
+    assert.deepEqual(shown, { chapters: true, name: true, works: true, about: true }, `With ${label} every chapter, the name, the works and the about text show at once`);
   }
 }

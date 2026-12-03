@@ -1,54 +1,198 @@
 ---
 import Iris from "../../components/Iris.astro";
-import Face from "../../components/desk/Face.astro";
-import Intro from "../../components/desk/Intro.astro";
-import Fetch from "../../components/terminal/Fetch.astro";
-import Help from "../../components/terminal/Help.astro";
-import Links from "../../components/terminal/Links.astro";
-import ProjectCat from "../../components/terminal/ProjectCat.astro";
-import Projects from "../../components/terminal/Projects.astro";
-import Prompt from "../../components/terminal/Prompt.astro";
-import Stack from "../../components/terminal/Stack.astro";
-import Whoami from "../../components/terminal/Whoami.astro";
+import Ornament from "../../components/Ornament.astro";
 import Base from "../../layouts/Base.astro";
-import { copyFor } from "../../i18n/copy";
-import { localeStaticPaths, type Locale } from "../../i18n/paths";
+import { copyFor, person } from "../../i18n/copy";
+import { localePath, localeStaticPaths, type Locale } from "../../i18n/paths";
+import { fitBucket } from "../../lib/fit.js";
 import { projectsFor } from "../../lib/projects";
+import { siteIris } from "../../lib/site-iris.js";
+import { stackGroups } from "../../lib/stack.js";
+import { fetchStats } from "../../lib/stats.js";
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
 
+// The home, set as a Victorian broadsheet: a masthead with the name, then numbered chapters.
+// Every figure on it comes from the Git history or the project files; nothing is made up.
 const { lang } = Astro.props as { lang: Locale };
 const ui = copyFor(lang);
+const home = ui.home;
 const projects = await projectsFor(lang);
+// The name was drawn for six letters; a longer one is sized by its longest word.
+const nameFit = fitBucket(person.name, 6);
+
+const roman = (value: number) =>
+  [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce(
+    (out, [step, glyph]) => {
+      while (out.rest >= (step as number)) {
+        out.text += glyph;
+        out.rest -= step as number;
+      }
+      return out;
+    },
+    { text: "", rest: value },
+  ).text;
+
+const chapters = [
+  { id: "autor", title: home.sections.about },
+  { id: "obras", title: home.sections.works },
+  { id: "registro", title: home.sections.ledger },
+  { id: "oficios", title: home.sections.crafts },
+  { id: "correspondencia", title: home.sections.letters },
+] as const;
+const chapter = Object.fromEntries(chapters.map(({ id, title }, index) => [id, { title, numeral: roman(index + 1) }]));
+
+const stats = fetchStats(siteIris, projects);
+const format = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const date = (iso: string | null) => (iso ? format.format(new Date(`${iso}T00:00:00Z`)) : "");
+const ledger: { key: keyof typeof ui.fetch; value: string; datetime?: string }[] = [
+  { key: "commits", value: String(stats.commits) },
+  { key: "changes", value: String(stats.changes) },
+  { key: "first", value: date(stats.first), datetime: stats.first ?? undefined },
+  { key: "last", value: date(stats.last), datetime: stats.last ?? undefined },
+  { key: "projects", value: String(stats.projects) },
+  { key: "releases", value: String(stats.releases) },
+];
+
+const { languages, tools } = stackGroups(ui.skills.groups);
+const crafts = [languages, ...tools].filter((group): group is NonNullable<typeof group> => Boolean(group));
+
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const letters = [
+  person.email && { key: "email" as const, href: `mailto:${person.email}`, text: person.email },
+  person.github && { key: "github" as const, href: person.github, text: bare(person.github) },
+  person.linkedin && { key: "linkedin" as const, href: person.linkedin, text: bare(person.linkedin) },
+  person.cv && { key: "cv" as const, href: person.cv, text: bare(person.cv) },
+].filter((row): row is { key: keyof typeof ui.links; href: string; text: string } => Boolean(row));
+const lastYear = stats.last?.slice(0, 4) ?? "";
 ---
 
-<Base lang={lang} path="/" desk>
-  <!-- The panel over the terminal: the commit iris and its caption. -->
-  <section class="panel" data-region="panel" aria-labelledby="panel-title">
-    <h2 class="sr-only" id="panel-title">{ui.desk.panel}</h2>
+<Base lang={lang} path="/">
+  <header class="masthead">
+    <Ornament class="masthead-ornament" />
+    <p class="overline" data-rise="1">{home.overline}</p>
+    <h1 class="masthead-name" data-fit={nameFit} data-rise="1" translate="no">{person.name}</h1>
+    <p class="masthead-role" data-rise="2">{ui.hero.role}</p>
+    <nav class="masthead-nav" aria-label={home.nav} data-rise="3">
+      <ol>
+        {
+          chapters.map(({ id, title }, index) => (
+            <li>
+              <a href={`#${id}`}>
+                <span class="numeral" aria-hidden="true">{roman(index + 1)}.</span> {title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <Ornament class="masthead-ornament" />
+  </header>
+
+  <section class="chapter about" id="autor" aria-labelledby="autor-title">
+    <div class="about-text" data-reveal>
+      <h2 class="chapter-title" id="autor-title"><span class="numeral">{chapter.autor.numeral}.</span> {chapter.autor.title}</h2>
+      <p class="about-intro dropcap">{ui.hero.intro}</p>
+      <p class="about-more">{ui.about.text}</p>
+    </div>
     <Iris lang={lang} />
   </section>
 
-  <!-- The face, in its own column on the wide desk. -->
-  <Face lang={lang} />
+  <section class="chapter" id="obras" aria-labelledby="obras-title">
+    <h2 class="chapter-title" id="obras-title" data-reveal><span class="numeral">{chapter.obras.numeral}.</span> {chapter.obras.title}</h2>
+    <ol class="works">
+      {
+        projects.map(({ slug, data }, index) => (
+          <li class="work" data-reveal>
+            <article class="work-card frame">
+              <p class="work-numeral" aria-hidden="true">{home.plate} {roman(index + 1)}</p>
+              {data.cover ? (
+                <div class="work-cover">
+                  <img src={data.cover} alt={data.coverAlt ?? ""} loading="lazy" decoding="async" />
+                </div>
+              ) : (
+                <div class="work-cover work-cover-blank" aria-hidden="true">
+                  <Ornament kind="fleuron" />
+                </div>
+              )}
+              <h3 class="work-title">
+                <a href={localePath(lang, `/projetos/${slug}/`)}>{data.title}</a>
+              </h3>
+              <p class="work-summary">{data.summary}</p>
+              <dl class="work-facts">
+                <div>
+                  <dt>{ui.project.year}</dt>
+                  <dd>{data.year}</dd>
+                </div>
+                {data.status && (
+                  <div>
+                    <dt>{ui.project.status}</dt>
+                    <dd>{data.status}</dd>
+                  </div>
+                )}
+                {data.stack.length > 0 && (
+                  <div>
+                    <dt>{ui.project.stack}</dt>
+                    <dd translate="no">{data.stack.join(", ")}</dd>
+                  </div>
+                )}
+              </dl>
+              <p class="work-open" aria-hidden="true">{home.open} →</p>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  <!-- The terminal area: the transcript of the answers, in the order a visitor would type them. -->
-  <!-- A scroll region from 900 px, so it takes keyboard focus (tabindex) and has a name. -->
-  <div id="terminal" class="terminal" data-region="terminal" role="region" tabindex="0" aria-labelledby="terminal-title">
-    <h2 class="sr-only" id="terminal-title">{ui.desk.terminal}</h2>
-    <div class="transcript">
-      <Whoami lang={lang} />
-      <Fetch lang={lang} projects={projects} />
-      <Projects lang={lang} projects={projects} />
-      {projects.map((project) => <ProjectCat lang={lang} project={project} />)}
-      <Stack lang={lang} />
-      <Links lang={lang} />
-      <Help lang={lang} />
+  <section class="chapter ledger-chapter" id="registro" aria-labelledby="registro-title">
+    <h2 class="chapter-title" id="registro-title" data-reveal><span class="numeral">{chapter.registro.numeral}.</span> {chapter.registro.title}</h2>
+    <dl class="ledger frame" data-reveal>
+      {
+        ledger.map(({ key, value, datetime }) => (
+          <div class="ledger-row" data-key={key}>
+            <dt>{ui.fetch[key]}</dt>
+            <dd>{datetime ? <time datetime={datetime}>{value}</time> : value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="ledger-note" data-reveal>{home.ledgerNote}</p>
+  </section>
+
+  <section class="chapter" id="oficios" aria-labelledby="oficios-title">
+    <h2 class="chapter-title" id="oficios-title" data-reveal><span class="numeral">{chapter.oficios.numeral}.</span> {chapter.oficios.title}</h2>
+    <div class="crafts" data-reveal>
+      {
+        crafts.map(({ id, title, items }) => (
+          <div class="craft" data-group={id}>
+            <h3>{title}</h3>
+            <ul>{items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))
+      }
     </div>
-    <Prompt lang={lang} />
-  </div>
+  </section>
 
-  <Intro lang={lang} />
+  <section class="chapter" id="correspondencia" aria-labelledby="correspondencia-title">
+    <h2 class="chapter-title" id="correspondencia-title" data-reveal><span class="numeral">{chapter.correspondencia.numeral}.</span> {chapter.correspondencia.title}</h2>
+    <ul class="letters" data-reveal>
+      {
+        letters.map(({ key, href, text }) => (
+          <li class="letter" data-key={key}>
+            <span class="letter-key">{ui.links[key]}</span>
+            <a class="link" href={href} translate="no">{text}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <footer class="colophon">
+    <Ornament kind="fleuron" />
+    <p>{home.colophon}</p>
+    <p class="colophon-mark"><span translate="no">{person.name}</span>{lastYear && <> · {lastYear}</>}</p>
+  </footer>
 </Base>

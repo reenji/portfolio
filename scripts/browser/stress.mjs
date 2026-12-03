@@ -21,7 +21,7 @@ export default async function stress({ open, overflowPast }) {
       const page = await open({ viewport: { width: 1280, height: 800 }, ...options });
       await page.goto(`${base}/`);
       const spill = await page.evaluate(() => {
-        const name = document.querySelector('.whoami-name');
+        const name = document.querySelector('.masthead-name');
         return name.scrollWidth - name.clientWidth;
       });
       assert.ok(spill <= 1, `"${STRESS_NAME}" stays in its column at 1280 px${label} (${spill}px over)`);

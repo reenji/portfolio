@@ -11,7 +11,7 @@ export default function checkPages() {
     assert.match(html, new RegExp(`<html lang="${lang}"`), `${path} declares its language`);
     assert.ok(html.match(/<title>([^<]+)<\/title>/)?.[1].trim(), `${path} has a title`);
     assert.ok(attribute(html, /<meta name="description"[^>]*>/, 'content'), `${path} has a description`);
-    assert.equal(attribute(html, /<meta name="color-scheme"[^>]*>/, 'content'), 'dark light', `${path} announces both colour schemes, dark first`);
+    assert.equal(attribute(html, /<meta name="color-scheme"[^>]*>/, 'content'), 'light dark', `${path} announces both colour schemes, light first`);
     assert.equal(attribute(html, /<meta property="og:locale"[^>]*>/, 'content'), entry.ogLocale, `${path} Open Graph locale matches the page`);
 
     const canonical = attribute(html, /<link\b[^>]*rel="canonical"[^>]*>/, 'href');
