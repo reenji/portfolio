@@ -71,7 +71,10 @@
               "TypeScript",
               "JavaScript",
               "Python",
-              "SQL"
+              "SQL",
+              "C#",
+              "C++",
+              "Rust"
             ]
           },
           {
@@ -99,7 +102,11 @@
             "title": "IA",
             "items": [
               "Gemini Live",
-              "API do Gemini"
+              "API do Gemini",
+              "Codex",
+              "Claude",
+              "Hermes",
+              "Agentes autônomos"
             ]
           },
           {
@@ -142,7 +149,7 @@
         "plate": "Gravura",
         "open": "Ler a obra",
         "ledgerNote": "Contas tiradas do histórico do Git deste site e das fichas dos projetos.",
-        "colophon": "Composto em Cormorant Garamond, Crimson Pro e Cinzel."
+        "colophon": "DEV software"
       }
     },
     "en": {
@@ -195,7 +202,10 @@
               "TypeScript",
               "JavaScript",
               "Python",
-              "SQL"
+              "SQL",
+              "C#",
+              "C++",
+              "Rust"
             ]
           },
           {
@@ -223,7 +233,11 @@
             "title": "AI",
             "items": [
               "Gemini Live",
-              "Gemini API"
+              "Gemini API",
+              "Codex",
+              "Claude",
+              "Hermes",
+              "Autonomous agents"
             ]
           },
           {
@@ -266,7 +280,7 @@
         "plate": "Plate",
         "open": "Read the work",
         "ledgerNote": "Figures taken from this site’s Git history and the project files.",
-        "colophon": "Set in Cormorant Garamond, Crimson Pro and Cinzel."
+        "colophon": "Software DEV"
       }
     }
   }
