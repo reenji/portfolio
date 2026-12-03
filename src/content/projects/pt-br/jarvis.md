@@ -18,4 +18,4 @@ history:
   - { date: "2026-10-07", version: v0.1.0, text: "Primeira versão do app" }
 ---
 
-O Jarvis conversa por voz ou texto, pesquisa na web, trabalha com arquivos e transforma materiais em apresentações editáveis. Ele usa o Gemini Live e só mexe na tela e no computador quando o usuário deixa. Tem instaladores para Windows, macOS e Linux.
+Além de conversar e montar apresentações, o Jarvis pesquisa na web e trabalha com arquivos. Usa o Gemini Live e só mexe na tela e no computador quando o usuário deixa. Tem instalador para Windows, macOS e Linux.

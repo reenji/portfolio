@@ -9,4 +9,4 @@ coverAlt: Óculos de realidade aumentada Rokid Max 2, pretos, vistos de cima e d
 coverCredit: "Foto: Rokid"
 ---
 
-Um app para os óculos de realidade aumentada Rokid Max 2, ainda em desenvolvimento.
+Ainda está em desenvolvimento, sem versão publicada.

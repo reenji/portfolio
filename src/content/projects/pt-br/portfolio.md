@@ -16,4 +16,4 @@ history:
   - { date: "2026-11-27", text: "Primeiro commit" }
 ---
 
-É o site que você está lendo. Sai em português e inglês, escolhe o idioma pelo país de quem visita e não carrega nada de fora: fontes, imagens e scripts vêm do próprio site, com uma política de segurança (CSP) que não permite código inline. O olho do topo é desenhado na hora do build a partir do histórico do Git deste repositório, um traço por arquivo alterado. Cada página passa por testes de HTML e de navegador antes de ir ao ar.
+O site escolhe o idioma pelo país de quem visita e não carrega nada de outro servidor. Fontes, imagens e scripts saem dele mesmo, e a política de segurança (CSP) proíbe código inline. O olho do topo é desenhado no build a partir do histórico do Git deste repositório, com um traço por arquivo alterado. Antes de ir ao ar, cada página passa por testes de HTML e de navegador.

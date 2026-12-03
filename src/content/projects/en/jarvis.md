@@ -18,4 +18,4 @@ history:
   - { date: "2026-10-07", version: v0.1.0, text: "First version of the app" }
 ---
 
-Jarvis talks by voice or text, searches the web, works with files and turns material into editable presentations. It runs on Gemini Live and only touches the screen and the computer when the user allows it. There are installers for Windows, macOS and Linux.
+Besides talking and building presentations, Jarvis searches the web and works with files. It runs on Gemini Live and only touches the screen and the computer when the user lets it. It has installers for Windows, macOS and Linux.
