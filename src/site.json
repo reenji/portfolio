@@ -60,7 +60,7 @@
         "caption": "Cada traço é um arquivo alterado num dos {commits} commits deste repositório, de {first} a {last}. Quanto maior o traço, maior a mudança."
       },
       "about": {
-        "text": "Entre outubro e novembro de 2026, levei o Jarvis da versão 0.1.0 à 0.3.2. No caminho, ele ganhou um site em português e inglês e uma plataforma de contas e pagamentos com Stripe e Pix."
+        "text": "Entre outubro e novembro de 2026, levei o Jarvis da versão 0.1.0 à 0.3.2. Nesse tempo ele ganhou um site em português e inglês e uma plataforma de contas e pagamentos com Stripe e Pix, que hoje está fora do ar."
       },
       "skills": {
         "groups": [
@@ -191,7 +191,7 @@
         "caption": "Each stroke is a file changed in one of this repository's {commits} commits, from {first} to {last}. The longer the stroke, the bigger the change."
       },
       "about": {
-        "text": "Between October and November 2026, I took Jarvis from version 0.1.0 to 0.3.2. Along the way it got a site in Portuguese and English, and an accounts and payments platform with Stripe and Pix."
+        "text": "Between October and November 2026, I took Jarvis from version 0.1.0 to 0.3.2. In that time it got a site in Portuguese and English and an accounts and payments platform with Stripe and Pix, which is now offline."
       },
       "skills": {
         "groups": [
@@ -279,7 +279,7 @@
         },
         "plate": "Plate",
         "open": "Read the work",
-        "ledgerNote": "Figures taken from this site’s Git history and the project files.",
+        "ledgerNote": "Figures taken from this site's Git history and the project files.",
         "colophon": "Software DEV"
       }
     }

@@ -9,4 +9,4 @@ coverAlt: Black Rokid Max 2 augmented reality glasses, seen from above and to th
 coverCredit: "Photo: Rokid"
 ---
 
-An app for the Rokid Max 2 augmented reality glasses, still in development.
+Still in development, with no version released yet.

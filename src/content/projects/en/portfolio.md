@@ -16,4 +16,4 @@ history:
   - { date: "2026-11-27", text: "First commit" }
 ---
 
-It is the site you are reading. It ships in Portuguese and English, picks the language from the visitor's country and loads nothing from elsewhere: fonts, images and scripts come from the site itself, under a security policy (CSP) that allows no inline code. The eye at the top is drawn at build time from this repository's Git history, one stroke per changed file. Every page goes through HTML and browser tests before it goes live.
+The site picks its language from the visitor's country and loads nothing from another server. Fonts, images and scripts come from the site itself, and its security policy (CSP) forbids inline code. The eye at the top is drawn at build time from this repository's Git history, one stroke per changed file. Every page goes through HTML and browser tests before it goes live.
