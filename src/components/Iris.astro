@@ -4,6 +4,8 @@ import type { Locale } from "../i18n/paths";
 import { IRIS_GEOMETRY } from "../lib/iris.js";
 import { siteIris as iris } from "../lib/site-iris.js";
 
+// The commit iris, set as an engraved medallion: an all-seeing eye in an oval cameo frame, with
+// rays behind it like a steel engraving. The strokes are still one per changed file.
 const { lang } = Astro.props as { lang: Locale };
 const ui = copyFor(lang);
 const { cx, cy, outer, pupil, lids, viewBox } = IRIS_GEOMETRY;
@@ -16,44 +18,58 @@ const sameYear = iris.first?.slice(0, 4) === iris.last?.slice(0, 4);
 const [beforeCount, afterCount] = iris.first && iris.last
   ? ui.hero.caption.replace("{first}", longDate(iris.first, !sameYear)).replace("{last}", longDate(iris.last, true)).split("{commits}")
   : ["", ""];
+
+// Engraved rays fanning out from the pupil to the frame, alternating long and short.
+const RAYS = 72;
+const rays = Array.from({ length: RAYS }, (_, index) => {
+  const angle = (index / RAYS) * Math.PI * 2;
+  const from = outer + 14;
+  const to = index % 2 ? outer + 120 : outer + 210;
+  const point = (r: number) => `${(cx + Math.cos(angle) * r).toFixed(1)} ${(cy + Math.sin(angle) * r * 0.62).toFixed(1)}`;
+  return `M${point(from)}L${point(to)}`;
+}).join("");
 ---
 
 {
   iris.commits > 0 && (
-    <figure class="hero-eye" data-rise="1">
-      <svg
-        class="iris-eye"
-        viewBox={viewBox}
-        role="img"
-        aria-label={ui.hero.eye}
-        data-iris
-        data-commits={iris.commits}
-        data-changes={iris.changes}
-      >
-        <defs>
-          <clipPath id="iris-lids">
-            <path d={lids} />
-          </clipPath>
-        </defs>
-        <g class="iris-blink">
-          <g clip-path="url(#iris-lids)">
-            <g class="iris-look">
-              <g fill="none" stroke="currentColor" stroke-linecap="round">
-                {iris.paths.map(({ tone, d, opacity, width }) => <path data-tone={tone} d={d} stroke-opacity={opacity} stroke-width={width} />)}
-              </g>
-              <circle cx={cx} cy={cy} r={(pupil + (outer - pupil) * 0.38).toFixed(1)} fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2" />
-              <circle cx={cx} cy={cy} r={outer} fill="none" stroke="currentColor" stroke-width="3" />
-              <circle cx={cx} cy={cy} r={outer - 7} fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" />
-              <g class="iris-pupil">
-                <circle cx={cx} cy={cy} r={pupil} fill="currentColor" />
-                <circle class="iris-glint" cx={cx - 30} cy={cy - 32} r="14" />
-                <circle class="iris-glint" cx={cx + 24} cy={cy + 26} r="5" fill-opacity=".55" />
+    <figure class="medallion hero-eye" data-rise="2">
+      <div class="medallion-frame">
+        <svg
+          class="iris-eye"
+          viewBox={viewBox}
+          role="img"
+          aria-label={ui.hero.eye}
+          data-iris
+          data-commits={iris.commits}
+          data-changes={iris.changes}
+        >
+          <defs>
+            <clipPath id="iris-lids">
+              <path d={lids} />
+            </clipPath>
+          </defs>
+          <path class="medallion-rays" d={rays} fill="none" stroke="currentColor" stroke-width="1.4" />
+          <g class="iris-blink">
+            <path class="iris-white" d={lids} />
+            <g clip-path="url(#iris-lids)">
+              <g class="iris-look">
+                <g fill="none" stroke="currentColor" stroke-linecap="round">
+                  {iris.paths.map(({ tone, d, opacity, width }) => <path data-tone={tone} d={d} stroke-opacity={opacity} stroke-width={width} />)}
+                </g>
+                <circle cx={cx} cy={cy} r={(pupil + (outer - pupil) * 0.38).toFixed(1)} fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2" />
+                <circle cx={cx} cy={cy} r={outer} fill="none" stroke="currentColor" stroke-width="3" />
+                <circle cx={cx} cy={cy} r={outer - 7} fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" />
+                <g class="iris-pupil">
+                  <circle cx={cx} cy={cy} r={pupil} fill="currentColor" />
+                  <circle class="iris-glint" cx={cx - 30} cy={cy - 32} r="14" />
+                  <circle class="iris-glint" cx={cx + 24} cy={cy + 26} r="5" fill-opacity=".55" />
+                </g>
               </g>
             </g>
+            <path class="iris-outline" pathLength="1" d={lids} fill="none" stroke="currentColor" stroke-width="3" />
           </g>
-          <path class="iris-outline" pathLength="1" d={lids} fill="none" stroke="currentColor" stroke-width="2" />
-        </g>
-      </svg>
+        </svg>
+      </div>
       <figcaption class="eye-caption">
         {beforeCount}<b data-count={iris.commits}>{iris.commits}</b>{afterCount}
       </figcaption>

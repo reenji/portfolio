@@ -39,13 +39,8 @@ export function serve(dir) {
 export async function startBrowser() {
   const browser = await chromium.launch();
   const errors = [];
-  // Pages open as a returning visitor of the session, who has seen the opening: it would cover
-  // what the other checks look at. The opening's own checks ask for it with { intro: true }.
-  async function open(options = {}, { intro = false } = {}) {
+  async function open(options = {}) {
     const context = await browser.newContext(options);
-    if (!intro) await context.addInitScript(() => {
-      try { sessionStorage.setItem('intro-vista', '1'); } catch {}
-    });
     const page = await context.newPage();
     page.on('pageerror', (error) => errors.push(`${page.url()}: ${error.message}`));
     return page;

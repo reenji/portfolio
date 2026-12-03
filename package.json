@@ -10,7 +10,6 @@
     "check": "astro check",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
     "iris": "node scripts/update-iris.mjs",
-    "rosto": "node scripts/build-face.mjs",
     "social-card": "node scripts/build-social-card.mjs",
     "test:locale": "node scripts/validate-locale-middleware.mjs",
     "test:smoke": "node scripts/validate-site.mjs",

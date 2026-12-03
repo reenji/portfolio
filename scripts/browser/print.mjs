@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 
-// Printing, or saving as PDF, gives the whole transcript: the terminal area stops scrolling inside
-// and grows to its content, every answer prints, dark on white, and the top bar is left out.
-// Browsers leave dark backgrounds out of print by default, so nothing may rely on one.
+// Printing, or saving as PDF, gives the whole broadsheet in sepia ink on white, every chapter
+// shown, and without the top bar or the contents line. Even from the dark theme.
 export default async function print({ base, open, desktop }) {
   const page = await open(desktop);
+  await page.addInitScript(() => { try { localStorage.setItem('tema', 'escuro'); } catch {} });
   await page.goto(`${base}/`);
   await page.waitForFunction(() => document.documentElement.classList.contains('is-ready'));
   await page.emulateMedia({ media: 'print' });
@@ -15,20 +15,14 @@ export default async function print({ base, open, desktop }) {
       }
       return true;
     };
-    const ink = (element) => Boolean(element) && getComputedStyle(element).color === 'rgb(23, 23, 23)';
-    const terminal = document.querySelector('#terminal');
+    const ink = (element) => Boolean(element) && getComputedStyle(element).color === 'rgb(42, 28, 19)';
     return {
-      whole: getComputedStyle(terminal).overflowY === 'visible' && terminal.scrollHeight <= terminal.clientHeight + 1,
-      // On the desk some answers wait for their command; paper gets them all.
-      answers: [...document.querySelectorAll('#terminal .cmd')].every((section) => opaque(section) && section.getBoundingClientRect().height > 0),
-      dark: ink(document.querySelector('.whoami-name')) && ink(document.querySelector('.whoami-about')) && ink(document.querySelector('.cmd-input')) && ink(document.querySelector('#cmd-links a')),
-      paper: getComputedStyle(document.body).backgroundColor === 'rgb(250, 250, 248)' || getComputedStyle(document.body).backgroundColor === 'rgb(255, 255, 255)',
+      chapters: [...document.querySelectorAll('.chapter [data-reveal], .chapter .medallion')].every((element) => opaque(element) && element.getBoundingClientRect().height > 0),
+      dark: ink(document.querySelector('.masthead-name')) && ink(document.querySelector('.about-intro')) && ink(document.querySelector('.work-title')),
+      paper: getComputedStyle(document.body).backgroundColor === 'rgb(255, 255, 255)',
       topbar: getComputedStyle(document.querySelector('[data-topbar]')).display === 'none',
+      nav: getComputedStyle(document.querySelector('.masthead-nav')).display === 'none',
     };
   });
-  assert.deepEqual(
-    inPrint,
-    { whole: true, answers: true, dark: true, paper: true, topbar: true },
-    'Printing shows the whole transcript, dark on white, without the top bar',
-  );
+  assert.deepEqual(inPrint, { chapters: true, dark: true, paper: true, topbar: true, nav: true }, 'Printing shows every chapter in sepia ink on white, without the top bar');
 }

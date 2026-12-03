@@ -1,29 +1,15 @@
-/* Print and save as PDF: the whole page, still, dark on white. Loaded last, so these rules win
-   over the screen ones in every other stylesheet. */
+/* Print and save as PDF: the whole page, still, sepia ink on white. Loaded last, so these rules
+   win over the screen ones in every other stylesheet. */
 @media print {
-  /* Paper is white whatever the theme on screen: print with the light tokens. */
-  :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --muted: #6e6e6e; --trace: #858585; --line: #eaeaea; --select-bg: #171717; --select-ink: #ffffff; }
-  .topbar, .skip-link, body::after { display: none; }
-  .js.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .log-row { break-inside: avoid; }
+  /* Paper is white whatever the theme on screen: print with the parchment tokens on white. */
+  :root, html[data-theme="escuro"] { color-scheme: light; --bg: #ffffff; --paper: #ffffff; --ink: #2a1c13; --muted: #6a5242; --accent: #7b1e2b; --gold: #7a5a17; --line: #c6ae80; --rule: #8a6a32; --select-bg: #7b1e2b; --select-ink: #ffffff; }
+  .topbar, .skip-link, .masthead-nav, body::before, body::after { display: none; }
+  .js.is-ready [data-reveal], .js [data-rise] { opacity: 1; transform: none; transition: none; }
+  .masthead { padding-top: 0; }
+  .chapter, .work, .log-row, .ledger, .craft { break-inside: avoid; }
   h2 { break-after: avoid; }
+  .work-card:hover { transform: none; }
+  .work-cover img, .case-media img { filter: none; }
   /* Browsers leave backgrounds out of print by default, so what sat on a dark fill prints dark. */
   .btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-}
-
-/* The transcript on paper: the desk stops being one screen and the terminal stops scrolling
-   inside, so every answer prints, one after the other, in the order a visitor would type them. */
-@media print {
-  .desk { display: block; height: auto; }
-  .desk .terminal { overflow: visible; }
-  .panel { border-bottom: 0; }
-  .cmd { break-inside: avoid-page; }
-  .cmd-line { break-after: avoid; }
-  .ls-cover { display: none; }
-}
-
-/* Every answer prints, also those still waiting for their command on the desk. */
-@media print {
-  .cmd[hidden], .stack-part[hidden] { display: block; }
-  .prompt { display: none; }
 }

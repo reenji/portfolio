@@ -8,7 +8,7 @@ const requiredHeaders = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-FcaIHxO/Z5YoPbnhssLIL/sY8PMD7RgqcFU1nO4ATW0='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'",
+  'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-rAEwDErQrGy3yNECHkdKHVrXtesho7xA+EfC4+oly5E='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'",
 };
 
 for (const [name, value] of Object.entries(requiredHeaders)) {

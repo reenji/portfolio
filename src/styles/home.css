@@ -1,0 +1,104 @@
+/* The home as a Victorian broadsheet: the masthead, then the numbered chapters (about the author,
+   works, the ledger, crafts, correspondence) and the colophon. On the tokens in tokens.css. */
+
+/* ---------- masthead ---------- */
+.masthead { max-width: var(--measure); margin: 0 auto; padding: calc(56px + clamp(40px, 7vw, 88px)) var(--pad) clamp(40px, 6vw, 72px); text-align: center; }
+.masthead-ornament { margin-block: 0 clamp(20px, 3vw, 32px); }
+.masthead-ornament:last-child { margin-block: clamp(28px, 4vw, 44px) 0; transform: scaleY(-1); }
+.overline { margin: 0 0 clamp(8px, 1.5vw, 16px); color: var(--accent); font: 600 clamp(12px, 1.2vw, 14px)/1.4 var(--caps); letter-spacing: .32em; text-transform: uppercase; }
+.masthead-name {
+  --size: clamp(72px, 15vw, 184px);
+  margin: 0; padding-block: .04em .1em; border-block: 3px double var(--rule);
+  font: italic 600 var(--size)/.95 var(--serif); letter-spacing: -.005em; overflow-wrap: anywhere;
+}
+/* A longer name: its longest word fits the column. */
+.masthead-name[data-fit] { font-size: min(var(--size), calc(min(100vw - 2 * var(--pad), var(--measure) - 2 * var(--pad)) * 1.75 / var(--fit))); }
+.masthead-role { margin: clamp(14px, 2vw, 22px) 0 0; font: 500 clamp(14px, 1.6vw, 18px)/1.4 var(--caps); letter-spacing: .26em; text-transform: uppercase; }
+.masthead-nav ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 4px; margin: clamp(22px, 3vw, 32px) 0 0; padding: 0; list-style: none; }
+.masthead-nav li + li::before { content: "·"; margin-right: 4px; color: var(--rule); }
+.masthead-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font: italic 400 19px/1.2 var(--serif); transition: color .25s ease; }
+.masthead-nav a:hover { color: var(--accent); }
+.masthead-nav .numeral { margin-right: .35em; }
+.numeral { color: var(--accent); font: 600 .8em/1 var(--caps); letter-spacing: .04em; font-style: normal; }
+
+/* ---------- chapters ---------- */
+.chapter { max-width: var(--measure); margin: 0 auto; padding: clamp(56px, 8vw, 104px) var(--pad) 0; }
+/* The chapter head: centred between two double rules. */
+.chapter-title { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin: 0 0 clamp(32px, 5vw, 56px); font-size: clamp(34px, 4.6vw, 56px); font-style: italic; line-height: 1.05; text-align: center; }
+.chapter-title::before, .chapter-title::after { content: ""; flex: 1; min-width: 24px; height: 5px; border-block: 1px solid var(--rule); }
+/* Narrow phones: smaller heads and shorter rules, so "V. Correspondência" fits 320 px. */
+@media (max-width: 479px) {
+  .chapter-title { gap: 10px; font-size: 31px; }
+  .chapter-title::before, .chapter-title::after { min-width: 12px; }
+}
+.about .chapter-title { justify-content: flex-start; text-align: left; }
+.about .chapter-title::before { display: none; }
+
+/* About the author: the text with a drop capital, the medallion beside it. */
+.about { display: grid; gap: clamp(48px, 6vw, 72px); align-items: center; }
+.about-text { min-width: 0; }
+.about-intro { margin-bottom: 20px; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; }
+.about-more { margin: 0; color: var(--muted); font-style: italic; }
+.dropcap::first-letter { float: left; margin: .1em .14em 0 0; padding: .1em .14em .02em; border: 1px solid var(--rule); background: var(--paper); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line); color: var(--accent); font: 600 3.2em/.8 var(--caps); }
+.about .medallion { padding: 28px; }
+@media (min-width: 900px) {
+  .about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* ---------- works: each project in a framed plate ---------- */
+.works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(24px, 3vw, 36px); margin: 0; padding: 0; list-style: none; }
+.work { min-width: 0; }
+.work-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 30px 28px 26px; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.work-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--rule), 0 14px 28px -18px rgba(60, 30, 10, .45); }
+.work-card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.work-numeral { margin: 0 0 16px; color: var(--accent); font: 600 12px/1 var(--caps); letter-spacing: .24em; text-align: center; text-transform: uppercase; }
+.work-cover { margin: 0 0 20px; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); outline: 1px solid var(--line); outline-offset: 3px; background: var(--bg); }
+.work-cover img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4) saturate(.8) contrast(1.05); transition: filter .5s ease, transform .8s var(--ease); }
+/* A work without a cover gets an empty engraved plate, so the plates line up. */
+.work-cover-blank { display: grid; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--line) 7px 8px); opacity: .9; }
+.work-cover-blank .fleuron { width: 64px; padding: 10px 14px; background: var(--paper); box-sizing: content-box; }
+.work-card:hover .work-cover img { filter: none; transform: scale(1.03); }
+.work-title { margin: 0 0 10px; font-size: clamp(28px, 2.6vw, 34px); font-style: italic; line-height: 1.05; }
+/* The title link covers the whole plate, so the plate is one target. */
+.work-title a::after { content: ""; position: absolute; inset: 0; }
+.work-title a:focus-visible { outline: none; }
+.work-summary { margin-bottom: 18px; }
+.work-facts { display: grid; gap: 6px; margin: auto 0 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; }
+.work-facts div { display: flex; gap: 10px; align-items: baseline; }
+.work-facts dt { flex: none; color: var(--muted); font: 600 11px/1.4 var(--caps); letter-spacing: .14em; text-transform: uppercase; }
+.work-facts dd { margin: 0; }
+.work-open { margin: 0; color: var(--accent); font: 600 12px/1 var(--caps); letter-spacing: .16em; text-transform: uppercase; }
+
+/* ---------- the ledger: figures with dotted leaders, like a catalogue ---------- */
+.ledger { max-width: 640px; margin: 0 auto; padding: 32px clamp(24px, 4vw, 44px); }
+.ledger-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; }
+.ledger-row dt { order: 0; font: italic 400 19px/1.3 var(--serif); }
+.ledger-row::after { content: ""; order: 1; flex: 1; min-width: 24px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+.ledger-row dd { order: 2; margin: 0; color: var(--accent); font: 600 16px/1.3 var(--caps); letter-spacing: .04em; text-align: right; }
+@media (max-width: 599px) {
+  .ledger-row dt { font-size: 17px; }
+  .ledger-row dd { font-size: 13px; }
+}
+.ledger-note { max-width: 52ch; margin: 18px auto 0; color: var(--muted); font-size: 16px; font-style: italic; text-align: center; }
+
+/* ---------- crafts ---------- */
+.crafts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--line); }
+.craft { padding: 22px 24px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.craft h3 { margin: 0 0 14px; color: var(--accent); font: 600 13px/1.4 var(--caps); letter-spacing: .16em; text-transform: uppercase; }
+.craft ul { margin: 0; padding: 0; list-style: none; }
+.craft li { position: relative; padding: 3px 0 3px 18px; }
+.craft li::before { content: ""; position: absolute; top: .72em; left: 2px; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+/* ---------- correspondence ---------- */
+.letters { display: grid; justify-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.letter { display: grid; gap: 4px; }
+.letter-key { color: var(--muted); font: 600 12px/1.4 var(--caps); letter-spacing: .2em; text-transform: uppercase; }
+.letter .link { font: italic 500 clamp(24px, 3vw, 32px)/1.2 var(--serif); }
+
+/* ---------- colophon ---------- */
+.colophon { display: grid; justify-items: center; gap: 10px; max-width: var(--measure); margin: clamp(72px, 10vw, 120px) auto 0; padding: 32px var(--pad) 48px; border-top: 3px double var(--rule); color: var(--muted); text-align: center; }
+.colophon p { margin: 0; font-size: 16px; font-style: italic; }
+.colophon .colophon-mark { color: var(--ink); font: 600 12px/1.4 var(--caps); font-style: normal; letter-spacing: .22em; text-transform: uppercase; }
+
+/* Figures keep their width; after the font shorthands above, which reset it. */
+.ledger-row dd { font-variant-numeric: tabular-nums lining-nums; }

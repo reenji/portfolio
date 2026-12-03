@@ -1,12 +1,8 @@
 // Page behaviour for every page: theme, language choice, the English 404, and the motion
-// of the approved prototype. Nothing here is needed to read the page: without this script, or
+// of the Victorian broadsheet. Nothing here is needed to read the page: without this script, or
 // with reduced motion, everything is shown at once. Values set at run time go through CSSOM
-// (element.style), which the CSP allows; the markup itself carries no inline styles. The areas
-// of the new desk live in their own modules, imported here into one bundled script.
+// (element.style), which the CSP allows; the markup itself carries no inline styles.
 
-import { setupFace } from './face.js';
-import { setupIntro } from './intro.js';
-import { setupTerminal } from './terminal.js';
 import { setupTheme } from './theme.js';
 
 const root = document.documentElement;
@@ -75,7 +71,7 @@ function splitTitles() {
 }
 
 // The eye: outline drawn, iris swept clockwise while the commit counter runs, then the pupil and
-// a blink. Afterwards it follows the cursor over the hero and blinks when the cursor reaches it.
+// a blink. Afterwards it follows the cursor over its chapter and blinks when the cursor reaches it.
 function setupIris() {
   const eye = document.querySelector('[data-iris]');
   if (!eye) return;
@@ -118,7 +114,7 @@ function setupIris() {
   setTimeout(blink, start + sweep + 450);
 
   const look = eye.querySelector('.iris-look');
-  const hero = eye.closest('.hero') ?? document.body;
+  const hero = eye.closest('.chapter') ?? document.body;
   hero.addEventListener('pointermove', (event) => {
     const box = eye.getBoundingClientRect();
     const x = Math.max(-1, Math.min(1, (event.clientX - (box.left + box.width / 2)) / (box.width / 2)));
@@ -149,11 +145,7 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-// .is-ready first: it is what lifts the CSS fallback that shows the opening if this script fails.
 setupTheme();
-setupTerminal();
-setupFace();
-setupIntro();
 setupLanguage();
 setupNotFound();
 splitTitles();

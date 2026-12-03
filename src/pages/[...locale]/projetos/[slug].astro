@@ -28,10 +28,10 @@ const { Content } = await render(project.entry);
 
 <Base lang={lang} path={`/projetos/${project.slug}/`} pageTitle={`${title}, ${person.name}`} pageDescription={summary}>
   <article class="case">
-    <a class="back" href={`${localePath(lang, "/")}#cmd-projetos`}>{ui.project.back}</a>
+    <a class="back" href={`${localePath(lang, "/")}#obras`}>{ui.project.back}</a>
     <h1 class="case-title" data-split>{title}</h1>
     <p class="case-lead" data-rise="2">{summary}</p>
-    <dl class="facts" data-rise="3">
+    <dl class="facts frame" data-rise="3">
       <div>
         <dt>{ui.project.year}</dt>
         <dd>{year}</dd>
@@ -65,7 +65,7 @@ const { Content } = await render(project.entry);
     </dl>
     {
       cover && (
-        <figure class="case-media" data-reveal>
+        <figure class="case-media frame" data-reveal>
           <img src={cover} alt={coverAlt} decoding="async" fetchpriority="high" />
         </figure>
       )

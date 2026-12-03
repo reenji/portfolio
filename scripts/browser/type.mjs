@@ -1,38 +1,39 @@
 import assert from 'node:assert/strict';
 
-// The terminal reads in Geist Mono: body text on the home, a project page and the English home.
+// The Victorian type stack: Crimson Pro for reading, Cormorant Garamond for the name and the
+// headings, Cinzel for small capitals (the top bar, labels and numerals).
 export default async function type({ base, open, desktop }) {
   const page = await open(desktop);
   for (const path of ['/', '/projetos/jarvis/', '/en/']) {
     await page.goto(base + path);
     const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
-    assert.match(family, /^"?Geist Mono"?,/, `${path} body text is in Geist Mono`);
+    assert.match(family, /^"?Crimson Pro"?,/, `${path} body text is in Crimson Pro`);
   }
 
-  // Geist Sans is kept for the name and the project titles; every other heading is mono.
   const familyOf = (target, selector) => target.evaluate((css) => getComputedStyle(document.querySelector(css)).fontFamily, selector);
   await page.goto(`${base}/`);
-  for (const selector of ['.topbar-name', '.whoami-name']) assert.match(await familyOf(page, selector), /^"?Geist"?,/, `${selector} is in Geist Sans`);
-  assert.match(await familyOf(page, '.cmd-line'), /^"?Geist Mono"?,/, 'The command lines are in Geist Mono');
+  for (const selector of ['.masthead-name', '.chapter-title', '.work-title']) assert.match(await familyOf(page, selector), /^"?Cormorant Garamond"?,/, `${selector} is in Cormorant Garamond`);
+  for (const selector of ['.topbar-name', '.overline', '.chapter-title .numeral', '.craft h3']) assert.match(await familyOf(page, selector), /^"?Cinzel"?,/, `${selector} is in Cinzel`);
+  // The fonts really load, from the site itself.
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/"/g, '')))].sort();
+  });
+  assert.deepEqual(loaded, ['Cinzel', 'Cormorant Garamond', 'Crimson Pro'], 'The three families load');
   await page.goto(`${base}/projetos/jarvis/`);
-  assert.match(await familyOf(page, '.case-title'), /^"?Geist"?,/, 'The project title is in Geist Sans');
-  assert.match(await familyOf(page, '.case-section h2'), /^"?Geist Mono"?,/, 'Project section headings are in Geist Mono');
+  assert.match(await familyOf(page, '.case-title'), /^"?Cormorant Garamond"?,/, 'The project title is in Cormorant Garamond');
+  assert.match(await familyOf(page, '.case-section h2'), /^"?Cinzel"?,/, 'Project section headings are in Cinzel');
 
-  // 15 px on the desk, 14 px below 900 px wide, where the desk becomes a scrolling session.
+  // 18 px for reading on a desk, 17 px on phones.
   const size = (target) => target.evaluate(() => getComputedStyle(document.body).fontSize);
-  assert.equal(await size(page), '15px', 'Body text is 15 px on the desk');
+  assert.equal(await size(page), '18px', 'Body text is 18 px on a desk');
   const phone = await open({ viewport: { width: 390, height: 844 } });
   await phone.goto(`${base}/`);
-  assert.equal(await size(phone), '14px', 'Body text is 14 px on phones');
+  assert.equal(await size(phone), '17px', 'Body text is 17 px on phones');
 
-  // The type scale: --t-1 to --t-6 are 13, 15, 18, 24, 40 and 72 px.
-  const scale = await page.evaluate(() => [1, 2, 3, 4, 5, 6].map((step) => getComputedStyle(document.documentElement).getPropertyValue(`--t-${step}`).trim()));
-  assert.deepEqual(scale, ['13px', '15px', '18px', '24px', '40px', '72px'], 'The type scale has six steps');
-
-  // Every number on the page keeps its width while it counts: the commit counter and the fetch
-  // numbers.
+  // Every figure keeps its width: the commit counter and the ledger.
   await page.goto(`${base}/`);
-  for (const selector of ['[data-count]', '.fetch dd']) {
-    assert.equal(await page.evaluate((css) => getComputedStyle(document.querySelector(css)).fontVariantNumeric, selector), 'tabular-nums', `${selector} uses tabular numbers`);
+  for (const selector of ['[data-count]', '.ledger dd']) {
+    assert.match(await page.evaluate((css) => getComputedStyle(document.querySelector(css)).fontVariantNumeric, selector), /tabular-nums/, `${selector} uses tabular numbers`);
   }
 }
